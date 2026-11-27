@@ -450,34 +450,6 @@
 **Note:** Probably the same strapline as R-087, which you dropped on 1 November 2026 because it could not be reproduced (brief #186). This task suggests you are seeing it again, or a different case, so ask when and at what width it happens before digging in. (inferred — confirm) R-087's notes: the blur comes from the scroll-tied Home interaction "Hero Fade Out", and a second, empty copy of it exists. D-017 applies to scroll animation changes.
 **Re-test (4 November 2026, brief #268):** reproduced at every width, including on first load (`blur(5px)` stuck). Cause and fix options in STATUS, 4 November 2026 entry. R-087 is the same fault.
 
-### R-174 · Estimate page
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-173 (pricing in the estimator), R-199 (remove the start-button-to-steps-bar animation), R-171 (hero: heart logo top right and smaller, no intro text, Q&A above the fold; in progress) and R-224 (assessment, CTA buttons and forms).
-**Task:** 43612497 in your boss list
-**From:** your task list, added 20 November 2026 (brief #590).
-**Done when:** a list of what's needed on the estimate page is agreed with Michael and each part written as its own item. (inferred — confirm)
-**Note:** The task is just 'Estimate page' (a heading, or unfinished), so I haven't guessed the work. Nearby items: R-171, R-172, R-173, R-199.
-
-### R-206 · Perf-list version tweaks
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-222 (brand logos animation), R-223 (Estimate page: no lite switch, pill in the way) and R-183 (Our promise and Your website sections in the lite version).
-**Task:** 43612478 in your boss list
-**From:** your task list, added 20 November 2026 (brief #590).
-**Done when:** the changes you want to the performance (lite/low) version are made and checked on a weak device, on published staging. (inferred — confirm)
-**Note:** 'Perf-list' read as the Perf-Lite version and its stylesheet (typo, inferred — confirm); what to tweak isn't said, so ask or list candidates (R-157, R-149). Related: R-102, R-123.
-
-### R-222 · Lite version: the brand logos animation isn't working
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Task:** 43612479 in your boss list (under "Perf-list version tweaks", R-206)
-**From:** your task list, added 19 November 2026; a subtask the boss write-up missed, added in the roadmap review, 24 November 2026.
-**Done when:** the brand logos marquee plays in the lite version too, checked on published staging. (inferred — confirm)
-
-### R-223 · Lite version: the Estimate page doesn't need the performance tuning, and the "full version" pill is in the way
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Task:** 43612481 in your boss list (under "Perf-list version tweaks", R-206)
-**From:** your task list, added 19 November 2026; a subtask the boss write-up missed, added in the roadmap review, 24 November 2026.
-**Done when:** the Estimate page never switches to the lite version or shows the pill, checked on published staging. (inferred — confirm)
-
 ### R-164 · Add more logos to the brand carousel. Make them all white SVG's
 **State:** planned · **Evidence:** none · **Acceptance:** pending
 **Review (Michael, roadmap review 24 November 2026):** still wanted (in progress in boss).
@@ -501,6 +473,50 @@
 **From:** your task list, added 20 November 2026 (brief #590).
 **Done when:** the 404 page and the form success page each show an 'extreme' Faulty Terminal background, and both load quickly, on published staging. (inferred — confirm)
 **Note:** 'Extreme' means a more intense look than the home page terminal; options first (D-007). Reuse the instant version from R-016. Related: R-190, R-191.
+
+### R-174 · Estimate page
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-173 (pricing in the estimator), R-199 (remove the start-button-to-steps-bar animation), R-171 (hero: heart logo top right and smaller, no intro text, Q&A above the fold; in progress) and R-224 (assessment, CTA buttons and forms).
+**Task:** 43612497 in your boss list
+**From:** your task list, added 20 November 2026 (brief #590).
+**Done when:** a list of what's needed on the estimate page is agreed with Michael and each part written as its own item. (inferred — confirm)
+**Note:** The task is just 'Estimate page' (a heading, or unfinished), so I haven't guessed the work. Nearby items: R-171, R-172, R-173, R-199.
+
+### R-206 · Perf-list version tweaks
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-222 (brand logos animation), R-223 (Estimate page: no lite switch, pill in the way) and R-183 (Our promise and Your website sections in the lite version).
+**Task:** 43612478 in your boss list
+**From:** your task list, added 20 November 2026 (brief #590).
+**Done when:** the changes you want to the performance (lite/low) version are made and checked on a weak device, on published staging. (inferred — confirm)
+**Note:** 'Perf-list' read as the Perf-Lite version and its stylesheet (typo, inferred — confirm); what to tweak isn't said, so ask or list candidates (R-157, R-149). Related: R-102, R-123.
+
+### R-220 · Typography. Big apercu titles, smaller folio list entries
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Review (Michael, roadmap review 24 November 2026):** still to do.
+**Task:** 43612533 in your boss list
+**From:** your task list, added 24 November 2026 (brief #595).
+**Done when:** the main titles are set large in Apercu and the folio (portfolio) list entries are smaller, on published staging at desktop and phone, with you agreeing the sizes. (inferred — confirm)
+**Note:** Read as: 'apercu' is the site's Apercu font; titles go bigger and the portfolio list entries smaller (inferred — confirm). Options first (D-007). No new class without approval; longhand only (D-006). Related: R-054, R-183, R-221.
+
+### R-217 · Stagger anims for mobile about section
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Review (Michael, roadmap review 24 November 2026):** confirmed still to do.
+**Task:** 43612530 in your boss list
+**From:** your task list, added 24 November 2026 (brief #595).
+**Done when:** the About section at phone width has staggered entrance animations for its text and elements, on published staging on a phone. (inferred — confirm)
+**Note:** Read as the About sequence's phone version, which may be unpinned (R-216) (inferred — confirm). Related: R-188 (stagger on 'Our promise'), R-149, R-216.
+
+### R-222 · Lite version: the brand logos animation isn't working
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Task:** 43612479 in your boss list (under "Perf-list version tweaks", R-206)
+**From:** your task list, added 19 November 2026; a subtask the boss write-up missed, added in the roadmap review, 24 November 2026.
+**Done when:** the brand logos marquee plays in the lite version too, checked on published staging. (inferred — confirm)
+
+### R-223 · Lite version: the Estimate page doesn't need the performance tuning, and the "full version" pill is in the way
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Task:** 43612481 in your boss list (under "Perf-list version tweaks", R-206)
+**From:** your task list, added 19 November 2026; a subtask the boss write-up missed, added in the roadmap review, 24 November 2026.
+**Done when:** the Estimate page never switches to the lite version or shows the pill, checked on published staging. (inferred — confirm)
 
 ### R-084 · Missing closing quote svg on the Travel Ledger testimonial *(accepted by Michael in boss, 31 Oct 2026)*
 **State:** built (1 November 2026, brief #168) · **Evidence:** verified (live: published staging, Chrome on the Mac Studio, 1467px wide, by script; not by eye) · **Acceptance:** accepted (31 October 2026)
@@ -668,13 +684,6 @@ Related: R-035 (marquee typography), R-098 (gap above the pricing cards), R-032,
 **Done when:** the separator's first grow animation has a better feel, agreed by Michael from options, on published staging at desktop. (inferred — confirm)
 **Note:** 'Initial' read as the grow when the page first loads or the first separator scrolls in (inferred — confirm). Options first (D-007): show two or three motion ideas and Michael picks. Related: R-034.
 
-### R-191 · Better Faulty Terminal logo resolve
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Task:** 43612501 in your boss list
-**From:** your task list, added 20 November 2026 (brief #590).
-**Done when:** the Faulty Terminal's logo comes into focus more crisply and attractively, agreed by Michael, on published staging. (inferred — confirm)
-**Note:** 'Resolve' read as the moment the terminal noise settles into the logo (inferred — confirm). Options first (D-007). Related: R-189, R-190.
-
 ### R-181 · Hero Folio Wall Explorer.
 **State:** planned · **Evidence:** none · **Acceptance:** pending
 **Review (Michael, roadmap review 24 November 2026):** still wanted, probably phase two.
@@ -682,6 +691,13 @@ Related: R-035 (marquee typography), R-098 (gap above the pricing cards), R-032,
 **From:** your task list, added 20 November 2026 (brief #590).
 **Done when:** a tool for exploring the hero and folio-wall animation exists (a lab page or overlay) and Michael can use it to try settings. (inferred — confirm)
 **Note:** The task title in your list is 'Hero Folio Wall Explorer' (boss inbox); the brief called it 'Hero anim explorer'. What it should let you change is not stated, so ask before building (inferred — confirm). Not for the live site: lab only. Related: R-161, R-150.
+
+### R-191 · Better Faulty Terminal logo resolve
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Task:** 43612501 in your boss list
+**From:** your task list, added 20 November 2026 (brief #590).
+**Done when:** the Faulty Terminal's logo comes into focus more crisply and attractively, agreed by Michael, on published staging. (inferred — confirm)
+**Note:** 'Resolve' read as the moment the terminal noise settles into the logo (inferred — confirm). Options first (D-007). Related: R-189, R-190.
 
 ### R-183 · Our promise and Your website sections look terrible
 **State:** planned · **Evidence:** none · **Acceptance:** pending
@@ -808,14 +824,6 @@ Related: R-035 (marquee typography), R-098 (gap above the pricing cards), R-032,
 **From:** your task list, added 24 November 2026 (brief #595).
 **Done when:** you've seen two or three zoom levels for the folio wall at the start of the hero and chosen one, which is then set, on published staging at desktop. (inferred — confirm)
 **Note:** An experiment: offer a few starting zoom levels as options (D-007). Related: R-181 (Hero Folio Wall Explorer), R-086, R-021, R-154.
-
-### R-220 · Typography. Big apercu titles, smaller folio list entries
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Review (Michael, roadmap review 24 November 2026):** still to do.
-**Task:** 43612533 in your boss list
-**From:** your task list, added 24 November 2026 (brief #595).
-**Done when:** the main titles are set large in Apercu and the folio (portfolio) list entries are smaller, on published staging at desktop and phone, with you agreeing the sizes. (inferred — confirm)
-**Note:** Read as: 'apercu' is the site's Apercu font; titles go bigger and the portfolio list entries smaller (inferred — confirm). Options first (D-007). No new class without approval; longhand only (D-006). Related: R-054, R-183, R-221.
 
 ### R-221 · Hero layout experiment.
 **State:** in progress (layout chosen 24 November 2026; built as a test on Michael's side, not yet published) · **Evidence:** Michael's screenshots in chat, 24 November 2026 · **Acceptance:** layout accepted by Michael ("I think i'm sold - it starts to make sense of the typographic structure elsewhere"); build pending
@@ -1326,14 +1334,6 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **From:** your task list, added 24 November 2026 (brief #595).
 **Done when:** at phone width the Home sections scroll normally instead of being pinned, and making the font size larger no longer breaks the layout, on published staging on a phone with a larger text size. (inferred — confirm)
 **Note:** Read as: unpin the pinned sections (About, pricing and similar) at phone width, and make the animations work without pinning (inferred — confirm which sections; options first, D-007). This is a big change to the scroll animations: see the D-017 notes. Related: R-121, R-126, R-127, R-129, R-131, R-217.
-
-### R-217 · Stagger anims for mobile about section
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Review (Michael, roadmap review 24 November 2026):** confirmed still to do.
-**Task:** 43612530 in your boss list
-**From:** your task list, added 24 November 2026 (brief #595).
-**Done when:** the About section at phone width has staggered entrance animations for its text and elements, on published staging on a phone. (inferred — confirm)
-**Note:** Read as the About sequence's phone version, which may be unpinned (R-216) (inferred — confirm). Related: R-188 (stagger on 'Our promise'), R-149, R-216.
 
 ## Phase 4 · Estimate page
 *From your "Adjust Estimator" group. Before launch prep, because "Test forms" and the GA4 form event need the final forms. Copy last, once the screens have settled (you planned the copy pass for after the UI).*

@@ -2759,3 +2759,7 @@ Written in from Michael's task list in boss. The order is his; the runner only m
 - Michael moved R-189 before R-174 (dragged its task in boss).
 - Michael moved R-206 before R-220 (dragged its task in boss).
 
+## 30 November 2026, 10:40 — boss runner *(Michael's roadmap order, R-120)*
+Written in from Michael's task list in boss. The order is his; the runner only moves the items. If a move breaks a dependency, tell him; don't undo it.
+- Michael moved R-174 before R-164 (dragged its task in boss).
+

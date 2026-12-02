@@ -5,6 +5,14 @@
 
 
 
+
+## 2 December 2026 (night) — Claude with Michael — Colour lab: terminal controls removed, pop-out window added (R-228)
+- **Changed:** the lab's own Faulty Terminal controls are gone (the "Terminal look" section, its CSS and overlay, and the terminal values in the saved state), because Faulty Terminal v1.14.0 has its own GRADE controls. The lab now has a ⧉ button that pops the panel out into its own browser window, copied from the FT debug panel's pop-out (named window, session flag, style clone, the next page finds the window by name and moves the panel back in; shift-click for always-on-top Picture-in-Picture). Window name `mwp-lab-panel`, so it can sit beside the FT debug panel. `src/lab/index.js`, `dist/lab.min.js` (18.7 kB, 7 kB gzipped) and `docs/colour-lab.md` updated.
+- **Checked how:** headless Chromium against a stand-in page: panel pops out, colours and sliders work inside the popup, a page reload brings the panel back into the same popup with the values kept, closing the popup returns the panel to the page, no errors; run on both the source and the built file. Not checked: Safari, Firefox, Picture-in-Picture, or both panels popped out together on staging.
+- **Not done:** the lab is still not loaded on the site (phase 2); the site footer still pins Faulty Terminal v1.13.6 (v1.14.0 is a separate change). Nothing published or committed.
+- **Needs Michael:** try it (load `dist/lab.min.js` on staging with `?lab&ft-debug`, pop both out, reload and navigate); commit; confirm D-030.
+- **Next useful action:** the loader from `docs/colour-lab.md`, pinned to a commit, then pick the light scheme.
+
 ## 27 November 2026 (night) — Claude with Michael — Colour lab moved into the repo for phase 2 (R-228, D-030)
 - **Changed:** the light-mode colour panel (inverse start, whole-palette sliders, Faulty Terminal filter and overlay with blend modes, "keep changes on refresh") is now `src/lab/index.js`, built `dist/lab.min.js`, written up in `docs/colour-lab.md`. New roadmap item R-228 (phase 6) and decision D-030 (proposed).
 - **Webflow:** the six registered scripts and the loader used for testing (MWPLab1 to 6, MWPLabLoader) are removed from the site and deleted. Nothing about the lab is left on staging or the live domain. Michael's site code boxes were not touched.

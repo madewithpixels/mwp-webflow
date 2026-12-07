@@ -6,6 +6,13 @@
 
 
 
+
+## 2 December 2026 (late night) — Claude with Michael — Colour lab loader added to the site (R-228)
+- **Changed:** registered inline script **MWPLab 1.0.0** applied in the site footer (the only change in Webflow). It loads `dist/lab.min.js` from jsDelivr, pinned to commit `282afdc`, and only on a `*.webflow.io` host with `?lab` or the session flag. Inert on the live domain. Michael's site code boxes, MWPPerf and TunerLoader were not touched.
+- **Checked how:** the pinned URL serves the new file (pop-out strings present, overlay gone; checked by reading it, not by hash: my shell and Chrome link couldn't reach jsDelivr). Not yet seen running on staging.
+- **Needs Michael:** publish to staging, open `/?lab&ft-debug`, pop both panels out, reload and click through pages. To change the lab later: push, then update the commit in MWPLab (new version).
+- **Not published.**
+
 ## 2 December 2026 (night) — Claude with Michael — Colour lab: terminal controls removed, pop-out window added (R-228)
 - **Changed:** the lab's own Faulty Terminal controls are gone (the "Terminal look" section, its CSS and overlay, and the terminal values in the saved state), because Faulty Terminal v1.14.0 has its own GRADE controls. The lab now has a ⧉ button that pops the panel out into its own browser window, copied from the FT debug panel's pop-out (named window, session flag, style clone, the next page finds the window by name and moves the panel back in; shift-click for always-on-top Picture-in-Picture). Window name `mwp-lab-panel`, so it can sit beside the FT debug panel. `src/lab/index.js`, `dist/lab.min.js` (18.7 kB, 7 kB gzipped) and `docs/colour-lab.md` updated.
 - **Checked how:** headless Chromium against a stand-in page: panel pops out, colours and sliders work inside the popup, a page reload brings the panel back into the same popup with the values kept, closing the popup returns the panel to the page, no errors; run on both the source and the built file. Not checked: Safari, Firefox, Picture-in-Picture, or both panels popped out together on staging.

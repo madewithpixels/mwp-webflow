@@ -1,0 +1,635 @@
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css" />
+<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js" defer></script>
+<script>
+  // Portfolio + estimate pages fade the terminal in; elsewhere wait up to 5s for the Hero interaction's does-ripple before the fallback fade
+  window.FaultyTerminalConfig = Object.assign({ warmStart: false }, location.pathname.startsWith('/portfolio/') || /^\/estimate\/?$/.test(location.pathname) ? { reveal: 'fade' } : { revealFallback: 5000 });
+  // Character size: the Webflow variable "FT cell size" (Logo collection, per breakpoint; higher = bigger), applied by the snippet below.
+</script>
+<!-- faulty-terminal 1.14.0 (pinned, SRI). Keep the version in step with the faulty-terminal repo (webflow/faulty-terminal-loader.html).
+     The snippet before it takes the cell size from the Webflow variable "FT cell size" (Logo collection, breakpoint modes);
+     it runs before the deferred engine, and a terminal with its own data-ft-cell-px keeps it. -->
+<script>
+  document.querySelectorAll('[data-faulty-terminal],[class*="faulty-terminal"]').forEach(function (el) {
+    if (!el.hasAttribute('data-ft-cell-px')) el.setAttribute('data-ft-cell-px', 'var(--_logo---ft-cell-size)');
+  });
+</script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/gh/madewithpixels/faulty-terminal@v1.14.0/dist/faulty-terminal.min.js"
+  integrity="sha384-m0pVPqIZLZArWDo6Xe/o3LjMkJ55iH30XnwGNFlz4TdDlSGV6zg8rAxo9eMI7Di0"
+  crossorigin="anonymous"
+  data-faulty-terminal-version="1.14.0"
+  onerror="
+    console.error('faulty-terminal 1.14.0: CDN script failed to load; .faulty-terminal elements will stay empty.');
+    window.dispatchEvent(new CustomEvent('faulty-terminal:cdn-error', { detail: { version: '1.14.0' } }));
+  "
+></script>
+<script>
+  // Lenis smooth scroll (lenis.min.js is deferred, so start it once deferred scripts have run)
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof Lenis === 'undefined') return;
+    window.lenis = new Lenis({
+      autoRaf: true,
+      autoToggle: true,
+      anchors: true,
+      allowNestedScroll: true,
+      naiveDimensions: true,
+      stopInertiaOnNavigate: true,
+    });
+  });
+
+  // Folio list hover preview (fine pointers only). The row under the pointer is worked out on every pointer move and scroll
+  // frame (trackpad scrolling never moves the pointer, so the browser's own :hover lags). The row's look is the Designer's
+  // "is-hovered" combo class on Folio List Link (edit it there); the script only adds / removes that class.
+  (function () {
+    'use strict';
+
+    // Only enable on devices with a hover-capable pointer
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return;
+    }
+
+    // ─── SETTINGS ──────────────────────────────────────────────────────────────
+    const PREVIEW_W = MWP.tune('folio-preview-width-px', 400);
+    const PREVIEW_GAP = MWP.tune('folio-preview-pointer-gap-px', 16);
+    const FADE_MS = MWP.tune('folio-preview-fade-ms', 150); // box fade in/out
+    const SWAP_MS = MWP.tune('folio-preview-image-swap-ms', 120); // image cross-fade when moving between items
+    const SCALE_FROM = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : MWP.tune('folio-preview-start-scale', 0.97);
+
+    // ─── FOLIO LIST ────────────────────────────────────────────────────────────
+    const folioItems = document.querySelectorAll('.folio-list-link');
+    if (!folioItems.length) return;
+
+    // The one rule Webflow's UI can't express (it needs :not): while the script is in charge, the browser's own :hover on a row
+    // the pointer is no longer really over (trackpad scroll) shows nothing. The look itself is the Designer's is-hovered class.
+    const css = document.createElement('style');
+    css.textContent = ['html.mwp-folio-js .folio-list-link:hover:not(.is-hovered){padding-left:0;background-color:transparent;font-style:normal}', '@media (min-width:1920px){html.mwp-folio-js .folio-list-link:hover:not(.is-hovered){padding-left:2rem}}'].join('\n');
+    document.head.appendChild(css);
+    document.documentElement.classList.add('mwp-folio-js');
+
+    const preview = document.createElement('div');
+    preview.style.cssText = ['position:fixed', 'left:0', 'top:0', 'pointer-events:none', 'z-index:9998', `width:${PREVIEW_W}px`, 'box-shadow:0 8px 32px rgba(0,0,0,0.3)', 'overflow:hidden', 'opacity:0', 'visibility:hidden', `transform:scale(${SCALE_FROM})`, 'will-change:opacity,transform'].join(';');
+
+    const previewImg = document.createElement('img');
+    previewImg.alt = '';
+    previewImg.style.cssText = `width:100%;height:auto;display:block;transition:opacity ${SWAP_MS}ms ease-out;`;
+    preview.appendChild(previewImg);
+    document.body.appendChild(preview);
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let known = false; // has the pointer position been seen yet?
+    let current = null; // src of the item currently hovered
+    let active = null; // the .folio-list-link under the pointer
+    let isShown = false;
+
+    function positionPreview() {
+      const flipX = mouseX + PREVIEW_GAP + PREVIEW_W > window.innerWidth;
+      const x = flipX ? mouseX - PREVIEW_GAP - PREVIEW_W : mouseX + PREVIEW_GAP;
+
+      const previewH = preview.offsetHeight || 200;
+      const flipY = mouseY + previewH / 2 > window.innerHeight;
+      const y = flipY ? mouseY - previewH : mouseY - previewH / 2;
+
+      preview.style.left = `${x}px`;
+      preview.style.top = `${Math.max(0, y)}px`;
+    }
+
+    function show() {
+      isShown = true;
+      preview.style.transition = `opacity ${FADE_MS}ms ease-out, transform ${FADE_MS}ms ease-out, visibility 0s linear 0s`;
+      preview.style.visibility = 'visible';
+      preview.style.opacity = '1';
+      preview.style.transform = 'scale(1)';
+      // Insert inside the existing folio preview show(), immediately after scaling it to 1.
+      // The preview code calls show() only when opening or swapping to the loaded project image.
+      if (location.origin === 'https://madewithpixels-dev.webflow.io' && active?.dataset.track) {
+        window.MWPMaps?.preview(active.dataset.track, active, { x: mouseX, y: mouseY });
+      }
+    }
+
+    function hide() {
+      isShown = false;
+      preview.style.transition = `opacity ${FADE_MS}ms ease-in, transform ${FADE_MS}ms ease-in, visibility 0s linear ${FADE_MS}ms`;
+      preview.style.opacity = '0';
+      preview.style.transform = `scale(${SCALE_FROM})`;
+      preview.style.visibility = 'hidden';
+    }
+
+    // Resolve once the image is decoded, so it never appears half-loaded
+    // (decode() can stall in some browsers, so once the file has loaded it waits at most 150ms for it)
+    const loaded = {};
+    function load(src) {
+      if (!loaded[src]) {
+        loaded[src] = new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(resolve);
+            setTimeout(resolve, 150);
+          };
+          img.onerror = resolve;
+          img.src = src;
+        });
+      }
+      return loaded[src];
+    }
+
+    // Warm the cache when the list comes near the viewport
+    const list = folioItems[0].closest('.folio-list-container') || folioItems[0];
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          folioItems.forEach((item) => {
+            const src = item.closest('li')?.dataset.preview;
+            if (src) load(src);
+          });
+        },
+        { rootMargin: '600px 0px' },
+      );
+      io.observe(list);
+    }
+
+    function enter(src) {
+      current = src;
+
+      // Same image as last time: just bring the box back
+      if (previewImg.getAttribute('src') === src) {
+        previewImg.style.opacity = '1';
+        positionPreview();
+        show();
+        return;
+      }
+
+      // Moving between items: dip the old image out while the new one decodes
+      if (isShown) previewImg.style.opacity = '0';
+
+      load(src).then(() => {
+        if (current !== src) return; // pointer has already moved on
+        previewImg.src = src;
+        previewImg.style.opacity = '1';
+        positionPreview();
+        show();
+      });
+    }
+
+    function leave() {
+      current = null;
+      hide();
+    }
+
+    function setActive(link) {
+      if (link === active) return;
+      if (active) active.classList.remove('is-hovered');
+      active = link;
+      if (!link) return leave();
+      link.classList.add('is-hovered');
+      const src = link.closest('li')?.dataset.preview;
+      src ? enter(src) : leave();
+    }
+
+    // What's under the pointer right now (the preview itself ignores the pointer)
+    function hitTest() {
+      if (!known) return;
+      const el = document.elementFromPoint(mouseX, mouseY);
+      setActive((el && el.closest('.folio-list-link')) || null);
+      if (isShown) positionPreview();
+    }
+    let queued = false;
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        hitTest();
+      });
+    }
+    function track(e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      known = true;
+      queue();
+    }
+
+    document.addEventListener('mousemove', track, { passive: true });
+    window.addEventListener('wheel', track, { passive: true }); // trackpad scrolls don't move the pointer, but say where it is
+    MWP.onScroll(queue);
+    // Pointer left the window
+    document.addEventListener('mouseout', (e) => {
+      if (e.relatedTarget) return;
+      known = false;
+      setActive(null);
+    });
+  })();
+
+  // Home: remember the scroll position when leaving (the project back button and the page wipe return to it)
+  if (location.pathname === '/') {
+    window.addEventListener('pagehide', function () {
+      try {
+        sessionStorage.setItem('mwp-home-y', String(Math.round(window.scrollY)));
+      } catch (e) {}
+    });
+  }
+
+  // Back button with reduced motion (the page wipe handles it otherwise): back to Home where the visitor left it, else the portfolio section
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-back]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const nav = window.navigation;
+        const prev = nav && nav.currentEntry && nav.entries()[nav.currentEntry.index - 1];
+        if (prev && new URL(prev.url).pathname === '/') history.back();
+        else location.href = '/#portfolio';
+      });
+    });
+  });
+
+  // Scroll magnet (desktop): sections with the attribute data-snap catch a downward scroll at their start, keeping its speed
+  // and absorbing the trackpad's leftover coasting; a slow scroll that stops just short of (or just past) a start glides the
+  // last bit. data-snap="" catches at the top; a number lands that many screen heights in (data-snap="1").
+  // Off for reduced motion and while the menu is open; menu jumps are never caught.
+  (function () {
+    'use strict';
+    // --- SETTINGS ---
+    var CATCH = MWP.tune('magnet-catch-on-1-or-0', 1) !== 0; // false = settle only (v1 behaviour)
+    var QUIET_MS = MWP.tune('magnet-coast-absorb-ms', 220); // after a catch, coasting is absorbed until the wheel has been quiet this long (ms),
+    // or until a NEW scroll starts (the wheel speeds up again) - then scrolling is free again
+    var ABSORB_MAX = MWP.tune('magnet-absorb-limit-ms', 2500); // safety: never hold for longer than this (ms)
+    var MIN_GLIDE = MWP.tune('magnet-glide-shortest-s', 0.35); // catch deceleration time limits (s) - the actual time matches the incoming speed
+    var MAX_GLIDE = MWP.tune('magnet-glide-longest-s', 1.1);
+    var AHEAD = MWP.tune('magnet-settle-zone-before-screens', 0.35); // settle zone before a section (screen heights)
+    var PAST = MWP.tune('magnet-settle-zone-after-screens', 0.2); // settle zone after a section start (screen heights)
+    var REST_MS = MWP.tune('magnet-settle-wait-ms', 140); // settle: how long the scroll must be still first
+    var MIN_WIDTH = 992; // only at this width and up
+    // ---
+    var desktop = window.matchMedia('(min-width: ' + MIN_WIDTH + 'px)');
+    var reduce = MWP.reduce;
+    var armed = false,
+      down = false,
+      lastY = window.scrollY,
+      timer = 0,
+      gliding = false;
+    var moving = false,
+      startY = 0;
+    var absorbing = false,
+      absorbStart = 0,
+      lastWheel = 0,
+      lastDelta = 0,
+      glideDone = true;
+
+    function easeOut(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+    function active() {
+      var l = window.lenis;
+      return desktop.matches && !reduce.matches && !(l && l.isStopped);
+    }
+    function starts() {
+      // absolute scroll position of each data-snap section's start (a GSAP pin's .pin-spacer if it has one)
+      var out = [];
+      document.querySelectorAll('[data-snap]').forEach(function (el) {
+        if (!el.offsetHeight) return; // hidden at this breakpoint
+        var p = el.parentElement,
+          h = p && p.classList.contains('pin-spacer') ? p : el;
+        var at = parseFloat(el.getAttribute('data-snap')) || 0; // optional: land this many screen heights INTO the section
+        out.push(window.scrollY + h.getBoundingClientRect().top + at * window.innerHeight);
+      });
+      return out;
+    }
+
+    // ---- 1. CATCH ----
+    function onLenisScroll(l) {
+      if (!CATCH || !armed || absorbing || gliding || !active()) return;
+      var x = l.animatedScroll,
+        target = l.targetScroll;
+      if (!(target > x + 1)) return; // only while heading down
+      var hit = null;
+      starts().forEach(function (s) {
+        if (x < s - 1 && target > s + 1 && (hit === null || s < hit)) hit = s;
+      });
+      if (hit === null) return;
+      // keep the incoming speed: an ease-out curve starts at 3 x (distance / time), so pick the time that matches
+      var dist = hit - x,
+        v = Math.abs(l.velocity || 0) * 60; // px per second
+      var dur = v > 1 ? (3 * dist) / v : MAX_GLIDE; // seconds
+      dur = Math.min(MAX_GLIDE, Math.max(MIN_GLIDE, dur));
+      armed = false;
+      absorbing = true;
+      glideDone = false;
+      absorbStart = lastWheel = performance.now();
+      lastDelta = Infinity;
+      if (location.origin === 'https://madewithpixels-dev.webflow.io') {
+        window.dispatchEvent(
+          new CustomEvent('mwp:scroll-motion', {
+            detail: {
+              kind: 'catch',
+              from: x,
+              position: hit,
+              durationMs: dur * 1000,
+              incomingPxPerSecond: v,
+            },
+          }),
+        );
+      }
+      l.scrollTo(hit, {
+        duration: dur,
+        easing: easeOut,
+        force: true,
+        onComplete: function () {
+          glideDone = true;
+        },
+      });
+      setTimeout(
+        function () {
+          glideDone = true;
+        },
+        dur * 1000 + 150,
+      ); // in case onComplete doesn't fire
+      requestAnimationFrame(release);
+    }
+    function release() {
+      var now = performance.now();
+      if (!absorbing) return; // a new scroll already released it
+      if (glideDone && (now - lastWheel > QUIET_MS || now - absorbStart > ABSORB_MAX)) {
+        absorbing = false;
+        return;
+      }
+      requestAnimationFrame(release);
+    }
+    // Wheel events reach this before Lenis (capture on window). While absorbing, the coasting is swallowed.
+    window.addEventListener(
+      'wheel',
+      function (e) {
+        if (absorbing) {
+          var d = Math.abs(e.deltaY);
+          // coasting only ever slows down; a wheel that speeds up again (once the catch has finished) is a new scroll
+          if (glideDone && d > lastDelta * 1.5 + 4) {
+            absorbing = false;
+          } else {
+            lastDelta = Math.min(lastDelta, d); // the slowest coasting seen - a new flick stands out against it
+            lastWheel = performance.now();
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return;
+          }
+        }
+        armed = true;
+        gliding = false;
+      },
+      { passive: false, capture: true },
+    );
+
+    // ---- 2. SETTLE ----
+    function check() {
+      moving = false;
+      if (!armed || !down || gliding || absorbing || !active()) return;
+      var vh = window.innerHeight,
+        y = window.scrollY,
+        best = null;
+      starts().forEach(function (s) {
+        var top = s - y; // the section start, measured from the screen top
+        var startedAbove = startY < s - 2; // never pull someone back who was already inside the section
+        if (startedAbove && top <= AHEAD * vh && top >= -PAST * vh && Math.abs(top) > 2) {
+          if (best === null || Math.abs(top) < Math.abs(best)) best = top;
+        }
+      });
+      if (best === null) return;
+      armed = false;
+      var dur = 0.45 + Math.min(1, Math.abs(best) / (Math.max(AHEAD, PAST) * vh)) * 0.45;
+      var l = window.lenis;
+      if (l && l.scrollTo) {
+        gliding = true;
+        l.scrollTo(y + best, {
+          duration: dur,
+          easing: MWP.ease,
+          onComplete: function () {
+            gliding = false;
+          },
+        });
+        setTimeout(
+          function () {
+            gliding = false;
+          },
+          dur * 1000 + 200,
+        );
+      } else {
+        window.scrollTo({ top: y + best, behavior: 'smooth' });
+      }
+    }
+    window.addEventListener(
+      'scroll',
+      function () {
+        var y = window.scrollY;
+        if (!moving) {
+          moving = true;
+          startY = lastY;
+        }
+        if (y !== lastY) down = y > lastY;
+        lastY = y;
+        clearTimeout(timer);
+        timer = setTimeout(check, REST_MS);
+      },
+      { passive: true },
+    );
+    window.addEventListener(
+      'touchmove',
+      function () {
+        armed = true;
+      },
+      { passive: true },
+    );
+    window.addEventListener('keydown', function (e) {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Spacebar', 'End', 'Home'].indexOf(e.key) > -1) armed = true;
+    });
+
+    MWP.lenis(function (l) {
+      l.on('scroll', onLenisScroll);
+    });
+  })();
+</script>
+<script>
+  // Menu closed when the page is left, and again on a back/forward-cache return (Back must not restore an open menu).
+  // The slate layer the section links put up while leaving is removed on a back/forward-cache return too.
+  (function () {
+    function closeMenu() {
+      var m = document.querySelector('[data-mwp-menu]');
+      if (m && m.open) m.open = false;
+    }
+    window.addEventListener('pagehide', closeMenu);
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) {
+        closeMenu();
+        var l = document.querySelectorAll('[data-mwp-leave]');
+        for (var i = 0; i < l.length; i++) l[i].remove();
+      }
+    });
+  })();
+
+  // Every page except Home: the menu's "#" section links go to those sections on Home (menu closes over a slate layer, then navigates; Home's slate arrival cover takes over)
+  (function () {
+    if (location.pathname === '/' || location.pathname === '') return;
+    var MAP = { About: '/#about', Pricing: '/#pricing', Work: '/#portfolio', Testimonials: '/#testimonials', Contact: '/#contact' };
+    function fix() {
+      var links = document.querySelectorAll('a[href="#"]');
+      for (var i = 0; i < links.length; i++) {
+        var to = MAP[(links[i].textContent || '').trim()];
+        if (to) {
+          links[i].setAttribute('href', to);
+          links[i].setAttribute('data-r145', '');
+        }
+      }
+    }
+    fix();
+    new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener(
+      'click',
+      function (e) {
+        var a = e.target.closest && e.target.closest('a[data-r145]');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var to = a.getAttribute('href');
+        var m = document.querySelector('[data-mwp-menu]');
+        var s = m && m.open && m.querySelector('summary');
+        if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.location.href = to;
+          return;
+        }
+        // Slate layer under the menu (same colour as Home's arrival cover): the bars slide out over it, never over the page.
+        // The header's Back / phone / email buttons are hidden for the same moment (the bars were covering them), so they don't pop in once the bars have gone.
+        // The burger (the menu's summary) fades out over the close time instead of vanishing when the page changes.
+        // All of it goes when the layer is removed (back/forward-cache return).
+        var c = document.createElement('div');
+        c.setAttribute('data-mwp-leave', '');
+        c.style.cssText = 'position:fixed;inset:0;z-index:997;background:var(--slate,#2b464e)';
+        c.innerHTML = '<style>.menu-button:not(summary){visibility:hidden !important}[data-mwp-menu] summary{opacity:0 !important;transition:opacity 500ms ease !important}</style>';
+        document.body.appendChild(c);
+        s.click();
+        setTimeout(function () {
+          window.location.href = to;
+        }, parseInt(m.getAttribute('data-mwp-close-duration'), 10) || 1000);
+      },
+      true,
+    );
+  })();
+
+  // Project pages, touch: a quick sideways swipe taps the next / previous arrow (so it gets the slide), and the content follows
+  // the finger. Ignores scrolls, pinches and swipes that start in a sideways-scrolling strip.
+  (function () {
+    if (location.pathname.indexOf('/portfolio/') !== 0) return;
+    var MIN = MWP.tune('swipe-minimum-distance-px', 60),
+      MAX_MS = MWP.tune('swipe-maximum-time-ms', 700),
+      x0,
+      y0,
+      t0,
+      ok = false;
+    function scrollsSideways(el) {
+      for (; el && el !== document.body; el = el.parentElement) {
+        if (el.scrollWidth > el.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true;
+      }
+      return false;
+    }
+    addEventListener(
+      'touchstart',
+      function (e) {
+        var t = e.touches[0];
+        ok = e.touches.length === 1 && !scrollsSideways(e.target);
+        x0 = t.clientX;
+        y0 = t.clientY;
+        t0 = Date.now();
+      },
+      { passive: true },
+    );
+    addEventListener(
+      'touchend',
+      function (e) {
+        if (!ok) return;
+        ok = false;
+        var t = e.changedTouches[0],
+          dx = t.clientX - x0,
+          dy = t.clientY - y0;
+        if (Date.now() - t0 > MAX_MS || Math.abs(dx) < MIN || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        var a = document.querySelector('a.project-nav_arrow[data-portfolio-nav="' + (dx < 0 ? 'next' : 'prev') + '"][href]');
+        if (a) {
+          a.setAttribute('data-mwp-swipe', dx < 0 ? '-1' : '1');
+          a.click();
+          a.removeAttribute('data-mwp-swipe');
+        }
+      },
+      { passive: true },
+    );
+  })();
+</script>
+<script>
+  /* Skip link (the link is in the Skip Link component; CSS in the Site head).
+     Target: [data-skip-target], else <main>; on a blank page the link removes itself.
+     The click is stopped here (preventDefault and stopPropagation) so Webflow's anchor smooth-scroll can't drag the page afterwards.
+     Where the menu has a link to the same target, that link is clicked so the nav jump lands it (pin-spacers, data-nav-offset);
+     otherwise Lenis, otherwise a plain jump. Focus moves to the target (tabindex -1, preventScroll) for screen readers. */
+  (function () {
+    function init() {
+      var link = document.querySelector('.mwp-skip-link');
+      if (!link || link.dataset.mwpSkip) return;
+      if (document.querySelector('.skip-embed script')) return; // the embed still carries its own copy
+      link.dataset.mwpSkip = '1';
+      var target = document.querySelector('[data-skip-target]') || document.querySelector('main');
+      if (!target) {
+        link.remove();
+        return;
+      }
+      if (!target.id) target.id = 'main-content';
+      link.setAttribute('href', '#' + target.id);
+      function land() {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var viaNav = document.querySelector('.mwp-css-nav_link[href="#' + target.id + '"]');
+        if (viaNav) {
+          viaNav.click();
+          setTimeout(land, 0);
+          return;
+        }
+        var base = target.closest('.pin-spacer') || target;
+        var y = base.getBoundingClientRect().top + window.scrollY;
+        if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo(0, y);
+        land();
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>
+
+<!-- Madewithpixels staging. Install in the site footer. -->
+<script>
+  (() => {
+    if (location.origin !== 'https://madewithpixels-dev.webflow.io' || !['/', '/estimate'].includes(location.pathname)) return;
+
+    const api = 'https://mwp-interaction-maps.madewithpixels.workers.dev';
+    const loader = document.createElement('script');
+    loader.src = api + '/maps.js';
+    loader.referrerPolicy = 'no-referrer';
+    loader.dataset.site = 'mwp-staging';
+    loader.dataset.endpoint = api;
+    loader.dataset.estimateSteps = 'project_type,website_size,brand_state,content_state,visual_assets,features,result';
+    loader.addEventListener(
+      'load',
+      () => {
+        if (new URLSearchParams(location.search).has('mwp-maps-test')) {
+          window.MWPMaps?.setCollectionEnabled(true);
+        }
+        const adapter = document.createElement('script');
+        adapter.src = api + '/webflow/staging.js';
+        adapter.referrerPolicy = 'no-referrer';
+        document.head.append(adapter);
+      },
+      { once: true },
+    );
+    document.head.append(loader);
+  })();
+</script>

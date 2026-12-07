@@ -1,0 +1,31 @@
+<!-- MWP Instant Website Estimate v4.6.3 (repo: madewithpixels/MWP-Instant-Website-Estimate, tag 4.6.3) -->
+<script>
+  /* Page-level overrides (read by the tool before it starts) */
+  window.MWP_PREFS = {
+    hideBackOnLast: true,
+    stageGraph: { heading: 'Your estimate:', sub: 'Answer the questions, the price updates as you go' }
+  };
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-instant-website-estimate@4.6.3/dist/mwp-estimate.min.css" />
+<script src="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-instant-website-estimate@4.6.3/dist/mwp-estimate.min.js"></script>
+<script>
+  // Menu: the "#" section links go to the Home page sections (belongs in the navbar component's links)
+  (function () {
+    var MAP = { About: '/#about', Pricing: '/#pricing', Work: '/#portfolio', Testimonials: '/#testimonials', Contact: '/#contact' };
+    function fix() {
+      var links = document.querySelectorAll('a.mwp-css-nav_link[href="#"]');
+      for (var i = 0; i < links.length; i++) {
+        var to = MAP[(links[i].textContent || '').trim()];
+        if (to) { links[i].setAttribute('href', to); links[i].setAttribute('data-r106', ''); }
+      }
+    }
+    fix();
+    new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-r106]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); e.stopPropagation();
+      window.location.href = a.getAttribute('href');
+    }, true);
+  })();
+</script>

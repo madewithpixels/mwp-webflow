@@ -22,6 +22,8 @@ Only on a `*.webflow.io` host, and only with `?lab` in the address. `?lab` sets 
 - It is its own bundle on purpose: it never joins the site or home bundles.
 
 ## How to switch it on (phase 2)
+**Done on 2 December 2026:** registered inline script MWPLab 1.0.0, applied in the site footer, pinned to commit `282afdc`. To ship a change to the lab, push it, then re-register MWPLab with the new commit and a new version number. Delete MWPLab in Webflow when the lab is no longer wanted.
+
 Add one registered inline script, in the footer, with this body (change the commit to the one that holds the `dist/lab.min.js` you want; pin to a commit, not `@main`, because jsDelivr caches branch names for hours):
 
 ```js

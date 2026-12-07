@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.cjs build",
     "watch": "node build.cjs watch",
-    "dev": "node build.cjs dev"
+    "dev": "node build.cjs dev",
+    "ship": "node ship.cjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

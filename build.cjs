@@ -34,7 +34,18 @@ const common = {
   target: ['safari15', 'chrome90', 'firefox90'],
 };
 const banner = (e) => `/* madewithpixels ${pkg.name} v${pkg.version} - src/${e.name}/index.${e.ext} */`;
-const jsOpts = (e) => ({ ...common, entryPoints: [{ in: e.in, out: e.out }], outdir: OUT, format: 'iife', banner: { js: banner(e) } });
+// The deployed bundles skip themselves if a copy of the same bundle has already run on the page. That is what lets a local copy
+// (served by `npm run dev`, loaded by the staging-only ?local switch) take over from the pinned jsDelivr copy without running twice.
+const GUARDED = new Set(['site', 'home', 'estimate']);
+const guardOpen = (e) => `\nif(!(window.__mwpLoaded=window.__mwpLoaded||{}).${e.name}){window.__mwpLoaded.${e.name}=1;`;
+const jsOpts = (e) => ({
+  ...common,
+  entryPoints: [{ in: e.in, out: e.out }],
+  outdir: OUT,
+  format: 'iife',
+  banner: { js: banner(e) + (GUARDED.has(e.name) ? guardOpen(e) : '') },
+  ...(GUARDED.has(e.name) ? { footer: { js: '}' } } : {}),
+});
 const cssOpts = (e) => ({ ...common, entryPoints: [{ in: e.in, out: e.out }], outdir: OUT, banner: { css: banner(e) } });
 const opts = (e) => (e.ext === 'js' ? jsOpts(e) : cssOpts(e));
 
@@ -50,6 +61,8 @@ function report() {
 
 (async () => {
   if (mode === 'build') {
+    // prove esbuild runs on this machine before clearing dist/ (a broken install must not wipe the built files)
+    await esbuild.build({ ...opts(entries[0]), write: false });
     fs.rmSync(OUT, { recursive: true, force: true });
     for (const e of entries) await esbuild.build(opts(e));
     report();

@@ -2,56 +2,90 @@
 
 The madewithpixels website's project record (SCOPE, ROADMAP, DECISIONS, STATUS, AGENTS) and its custom code.
 
-## Custom code: edit in `src/`, build into `dist/`
+## How the site loads its code (7 Dec 2026)
+
+The Webflow page boxes hold almost no code now. The custom JavaScript is built from this repo and served by jsDelivr:
+
+| Where in Webflow | What it loads | Source |
+|---|---|---|
+| Site settings, header (registered script) | `perf.min.js` (MWPPerf), its own bundle, runs first | `src/perf/` |
+| Site footer | `site.min.js`, every page | `src/site/` |
+| Home page footer | `home.min.js`, Home only | `src/home/` |
+
+Each tag is pinned to a commit id, for example `.../mwp-webflow@4d73d91/dist/home.min.js`. Never use `@latest` or a branch name. A new commit id means a new
+address, so jsDelivr and browsers never serve a stale file. The pre-paint scripts (arrival cover, page wipe head, logo hide) and all the CSS stay inline in
+the Webflow boxes on purpose, because they must run before first paint.
+
+The heatmap/clickmap tool is built separately with Codex. Its loader stays in the Site footer. The hook lines inside `folio-preview.js`, `scroll-magnet.js` and
+`scroll-order-and-menu-jump.js` (`MWPMaps`, `mwp:scroll-motion`, `mwp:navigation-jump`) are carried across unchanged: do not edit them.
+
+## The folders
 
 ```
 src/
-  perf/        every page, first     -> dist/perf.min.js  (MWPPerf tier script, R-102; its own bundle until switch-over)
+  perf/        every page, first     -> dist/perf.min.js
   site/        every page            -> dist/site.min.js
-  home/        Home page             -> dist/home.min.js + dist/home.min.css
-  estimate/    Estimate page         -> dist/estimate.min.js
-  portfolio/   project pages         -> dist/portfolio.min.css
+  home/        Home page             -> dist/home.min.js
+  estimate/    Estimate page         -> dist/estimate.min.js   (not used yet: the Estimate tool is its own repo)
+  portfolio/   project pages         -> dist/portfolio.min.css (not used yet)
+  lab/         colour lab            -> dist/lab.min.js        (only loaded by ?lab on staging)
+  _retired/    old source kept for reference, not built (folders starting with _ are skipped)
 dist/          the built, minified files (with .map source maps). Committed, because jsDelivr serves them from GitHub.
+snapshots/     copies of the Webflow code boxes before and after each change (rollback)
 build.cjs      the build script (esbuild)
+ship.cjs       build, commit, push and print the new tags
 ```
 
-A bundle is any folder in `src/` with an `index.js` and/or `index.css`. The index file lists, in order, which files go in
-(`import './ticker-marquee.js';` or `@import './contents-device.css';`). To add a script: put the file in the folder and add one line to the index.
+A bundle is any folder in `src/` with an `index.js` and/or `index.css`. The index file lists, in order, which files go in (`import './ticker.js';`).
+The order is the run order. To add a script: put the file in the folder and add one line to the index.
 
-### Everyday use
-One-off set-up (needs Node; check with `node -v`): in Terminal, in this folder, run `npm install`.
+## Set-up (once)
+
+Needs Node (check with `node -v`). In Terminal, in this folder: `npm install`.
+
+## Working on the code locally (VS Code or Claude Code)
+
+1. Open this folder in VS Code (or start Claude Code in it).
+2. In a terminal run `npm run dev`. It builds everything, rebuilds on every save in `src/`, and serves `dist/` at `http://localhost:5173/`
+   (for example `http://localhost:5173/home.min.js`). Leave it running. Stop it with Ctrl+C.
+3. Open the staging site with `?local` on the end: `https://madewithpixels-dev.webflow.io/?local`. From then on, in that browser tab session, staging loads
+   `site.min.js` (and `home.min.js` on the Home page) from your Mac instead of jsDelivr. Save a file, wait a moment, refresh, and you see the change.
+4. Add `?local=off` to go back to the live (jsDelivr) copies. Closing the tab also ends it.
+
+Things to know:
+- This only works on `*.webflow.io`, never on the live domain, and only on the machine running `npm run dev`. Other people and your phone still see the jsDelivr copies.
+- Use Chrome or Firefox. Safari blocks a secure page loading from `http://localhost`.
+- If `npm run dev` isn't running, the page quietly falls back to the jsDelivr copies.
+- The built files start with a one-line guard, so if both a local and a deployed copy of the same bundle arrive, only the first one runs.
+- The `?local` loader is a tiny registered script (LocalDev) applied to the Site header in Webflow. It does nothing on the live domain.
+
+## Putting a change live (staging first)
+
+1. Edit in `src/`. Check it with `npm run dev` and `?local`.
+2. In Terminal, in this folder: `npm run ship -- "what changed"`
+   It builds, commits everything, pushes, waits until jsDelivr serves the files, and prints the commit id and the exact tag lines.
+3. Put the new commit id into the Site footer tag and/or the Home footer tag in Webflow (or tell Claude the id and it switches them), publish to staging, and test.
+4. Only publish to the live domain once staging has been checked on Safari (Mac, iPad) and a trackpad.
+
+Rollback: put the previous commit id back in the tag. The old code boxes are in `snapshots/` if you ever need to go back to inline code.
+
+Manual alternative to `ship`: `npm run build`, then `git add -A`, `git commit -m "..."`, `git push`, then `git log --oneline -1` for the id.
+
+## Other commands
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Builds everything once into `dist/` |
-| `npm run watch` | Rebuilds each time you save a file in `src/` |
-| `npm run dev` | Same as watch, and serves `dist/` at `http://localhost:5173/` (e.g. `http://localhost:5173/home.min.js`) so a page on staging can load the newest build before anything is pushed |
+| `npm run build` | Builds everything once into `dist/` (clears `dist/` first) |
+| `npm run watch` | Rebuilds each time you save a file in `src/` (no server) |
+| `npm run dev` | `watch` plus the local server on port 5173 |
+| `npm run ship -- "message"` | Build, commit, push, wait for jsDelivr, print the tags |
 
-Commit `dist/` together with `src/`. The site does not load any of this yet: until the switch-over (R-055, D-002, D-003, D-023) the live code is still
-in Webflow's code boxes, and these files are the source being prepared for it.
+## Staging-only tools
 
-### Serving through jsDelivr (when the switch happens)
-Tag a release (`v0.1.0`, ...) and load the tagged files, for example
-`https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@v0.1.0/dist/home.min.js` (`defer`). Use a new tag per release so addresses never go stale.
+On `*.webflow.io` only (built into `src/site/dev-tools.js`): `?tune` loads the Webflow variable tuner, `?lab` loads the colour lab.
 
-### Where each source file came from (R-029)
-| File | Webflow code box it was copied from |
-|---|---|
-| `src/site/menu-contact-text.js` | Site settings, head: inline script "MenuContactText" 1.0.3 (R-105) |
-| `src/site/page-transition.js` | Site settings, footer: the project page slide transition (R-083, R-103) |
-| `src/home/contents-device.css`, `.js` | Home page, head: the contents device block, appended after the R-093 block (R-099, R-104). It was one HTML block with two `<style>` and one `<script>`; the original is kept in `archive/contents-device.html` |
-| `src/home/ticker-marquee.js` | Home page, footer: the ticker script |
-| `src/home/ticker-mask.js` | Home page, written by Codex for R-035; the exact box is not recorded |
-| `src/home/pricing-cta-mobile-arrow.js` | Home page, for R-101; the exact box is not recorded |
-| `src/home/contact-bubbles.js` | Home page, footer: the fourth `<script>` (R-079) |
-| `src/home/custom.js` | The original back-layer parallax. **Not in the Home bundle** until R-029 confirms the site still runs it |
-| `src/estimate/estimate-*.js` | Estimate page, footer: five inline scripts (R-106 to R-111) |
-| `src/portfolio/project-nav-arrows.css` | The Portfolio Nav component's second code embed (R-038) |
-
-**Not in the repo yet** (R-029): the larger blocks in the Home page head and footer and the Site head and footer. They are in `snapshots/custom-code.json`
-as one string each and still need splitting into files here.
-
-### Notes
-- The build targets Safari 15 (the iPad Air 2 runs iOS 15.8), so newer syntax is rewritten for it.
-- Each bundle runs inside its own wrapper, so top-level names no longer leak between scripts. Anything one script needs from another must be on `window`.
-- The Webflow code boxes are `<script>` blocks that run where they sit; a bundle loaded with `defer` runs after the page is parsed. Check load order and timing when each box is switched.
+## Notes
+- The build targets Safari 15 (the iPad Air 2 runs iOS 15.8), so newer syntax is rewritten for it. Safari 14 and older is not supported.
+- Each bundle runs inside its own wrapper, so top-level names don't leak between scripts. Anything one script needs from another must be on `window`.
+- The site and home bundles are loaded with `defer`, so they run after the page is parsed and before `DOMContentLoaded`, in page order: Lenis first, then `site`, then the heatmap loader.
+- The old table of where each source file originally came from is in `docs/source-provenance-2026-11.md`.

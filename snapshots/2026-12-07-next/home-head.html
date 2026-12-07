@@ -1,0 +1,902 @@
+<!-- Hold first paint until #portfolio is parsed (the back-navigation view transition needs the list title) -->
+<link rel="expect" href="#portfolio" blocking="render" />
+<!-- Hash arrivals from another page: slate cover until the menu script lands the page (4.5s failsafe); no view transition -->
+<script>
+  (function () {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!nav || nav.type !== 'navigate') return;
+    if (!/^#(about|pricing|portfolio|testimonials|contact)$/.test(location.hash)) return;
+    document.documentElement.classList.add('mwp-arriving');
+    window.addEventListener('pagereveal', function (e) {
+      if (e.viewTransition && e.viewTransition.skipTransition) e.viewTransition.skipTransition();
+    });
+  })();
+</script>
+<style>
+  html.mwp-arriving::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    background-color: var(--slate, #2b464e);
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    animation: mwp-arrive-failsafe 1ms linear calc(var(--_tuning---arrival-cover-failsafe-s, 4.5) * 1s) forwards;
+  }
+  html.mwp-arriving.mwp-landed::after {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes mwp-arrive-failsafe {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.mwp-arriving::after {
+      transition: none;
+    }
+  }
+
+  /* Testimonial Wall: reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .testi-wall {
+      height: auto;
+    }
+    .testi-wall_sticky {
+      position: relative;
+      height: auto;
+      overflow: visible;
+      display: block;
+    }
+    .testi-wall_stage {
+      display: none;
+    }
+    .testi-wall_quotes {
+      position: relative;
+      flex-direction: column;
+      row-gap: 1rem;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+    .testi-wall_quote {
+      position: relative;
+    }
+  }
+  /* Testimonial Wall: inner rows recede (the interaction animates the Testi Inner/Back variables) */
+  .testi-wall_half > .testi-wall_row {
+    position: relative;
+    z-index: 1;
+    will-change: transform;
+  }
+  /* one drop-shadow per outer row (cheaper than per tile) */
+  .testi-wall_half:first-child > .testi-wall_row:first-child,
+  .testi-wall_half:last-child > .testi-wall_row:last-child {
+    filter: drop-shadow(0 0.6svh 1.2svh rgba(0, 0, 0, 0.28));
+  }
+  .testi-wall_half:first-child > .testi-wall_row:last-child,
+  .testi-wall_half:last-child > .testi-wall_row:first-child {
+    z-index: 0;
+    filter: blur(var(--_animation---testi-inner-blur, 0px));
+  }
+  .testi-wall_half:first-child > .testi-wall_row:last-child .testi-wall_chip,
+  .testi-wall_half:last-child > .testi-wall_row:first-child .testi-wall_chip {
+    background-color: color-mix(in srgb, var(--coral-dark) var(--_animation---testi-inner-mix, 100%), var(--slate));
+  }
+  .testi-wall_half:first-child > .testi-wall_row:last-child .testi-wall_chip.is-teal,
+  .testi-wall_half:last-child > .testi-wall_row:first-child .testi-wall_chip.is-teal {
+    background-color: color-mix(in srgb, var(--teal) var(--_animation---testi-inner-mix, 100%), var(--slate));
+  }
+  .testi-wall_half:first-child > .testi-wall_row:last-child .testi-wall_chip.is-raspberry,
+  .testi-wall_half:last-child > .testi-wall_row:first-child .testi-wall_chip.is-raspberry {
+    background-color: color-mix(in srgb, var(--raspberry-dark) var(--_animation---testi-inner-mix, 100%), var(--slate));
+  }
+  /* Testimonial wall: shadow on the inner and middle rows too (outer rows already have it) */
+  @media (min-width: 992px) {
+    html:not([data-perf='low']:not([data-lite])):not([data-perf='mid'][data-input='touch']) .testi-wall_half:first-child > .testi-wall_row:last-child,
+    html:not([data-perf='low']:not([data-lite])):not([data-perf='mid'][data-input='touch']) .testi-wall_half:last-child > .testi-wall_row:first-child {
+      filter: drop-shadow(0 0.6svh 1.2svh rgba(0, 0, 0, 0.28)) blur(var(--_animation---testi-inner-blur, 0px));
+    }
+    html:not([data-perf='low']:not([data-lite])):not([data-perf='mid'][data-input='touch']) .testi-wall_stage > .testi-wall_row {
+      filter: drop-shadow(0 0.6svh 1.2svh rgba(0, 0, 0, 0.28));
+      will-change: transform;
+    }
+  }
+  /* Back rows: script-made copies of the inner rows' tiles */
+  .testi-wall_backrow {
+    --testi-back-reveal: 50%; /* TUNE: lower = tucked further under */
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: stretch;
+    column-gap: 2svh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--_animation---testi-back-show, 0);
+    filter: blur(calc(var(--_animation---testi-inner-blur, 0px) * 2));
+    transform-origin: 50% 50%;
+  }
+  .testi-wall_half:first-child .testi-wall_backrow {
+    transform: translateX(var(--_animation---testi-back-drift, 0%)) translateY(calc(var(--_animation---testi-back-show, 0) * var(--testi-back-reveal))) scale(0.8);
+  }
+  .testi-wall_half:last-child .testi-wall_backrow {
+    transform: translateX(var(--_animation---testi-back-drift, 0%)) translateY(calc(var(--_animation---testi-back-show, 0) * var(--testi-back-reveal) * -1)) scale(0.8);
+  }
+  .testi-wall_half > .testi-wall_row > .testi-wall_backrow.testi-wall_backrow > .testi-wall_chip.testi-wall_chip {
+    background-color: color-mix(in srgb, var(--coral) calc(var(--_animation---testi-inner-mix, 100%) / 2), var(--slate));
+  }
+  .testi-wall_half > .testi-wall_row > .testi-wall_backrow.testi-wall_backrow > .testi-wall_chip.testi-wall_chip.is-teal {
+    background-color: color-mix(in srgb, var(--teal) calc(var(--_animation---testi-inner-mix, 100%) / 2), var(--slate));
+  }
+  .testi-wall_half > .testi-wall_row > .testi-wall_backrow.testi-wall_backrow > .testi-wall_chip.testi-wall_chip.is-raspberry {
+    background-color: color-mix(in srgb, var(--raspberry) calc(var(--_animation---testi-inner-mix, 100%) / 2), var(--slate));
+  }
+  /* Testimonial quotes: pixel quote marks */
+  .testi-wall_blockquote {
+    --pixel-quote: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 47' shape-rendering='crispEdges'%3E%3Crect x='6' y='0' width='5' height='5'/%3E%3Crect x='12' y='0' width='5' height='5'/%3E%3Crect x='18' y='0' width='5' height='5'/%3E%3Crect x='0' y='6' width='5' height='5'/%3E%3Crect x='6' y='6' width='5' height='5'/%3E%3Crect x='12' y='6' width='5' height='5'/%3E%3Crect x='18' y='6' width='5' height='5'/%3E%3Crect x='24' y='6' width='5' height='5'/%3E%3Crect x='0' y='12' width='5' height='5'/%3E%3Crect x='6' y='12' width='5' height='5'/%3E%3Crect x='12' y='12' width='5' height='5'/%3E%3Crect x='18' y='12' width='5' height='5'/%3E%3Crect x='24' y='12' width='5' height='5'/%3E%3Crect x='0' y='18' width='5' height='5'/%3E%3Crect x='6' y='18' width='5' height='5'/%3E%3Crect x='12' y='18' width='5' height='5'/%3E%3Crect x='18' y='18' width='5' height='5'/%3E%3Crect x='24' y='18' width='5' height='5'/%3E%3Crect x='12' y='24' width='5' height='5'/%3E%3Crect x='18' y='24' width='5' height='5'/%3E%3Crect x='24' y='24' width='5' height='5'/%3E%3Crect x='12' y='30' width='5' height='5'/%3E%3Crect x='18' y='30' width='5' height='5'/%3E%3Crect x='24' y='30' width='5' height='5'/%3E%3Crect x='6' y='36' width='5' height='5'/%3E%3Crect x='12' y='36' width='5' height='5'/%3E%3Crect x='18' y='36' width='5' height='5'/%3E%3Crect x='0' y='42' width='5' height='5'/%3E%3Crect x='6' y='42' width='5' height='5'/%3E%3Crect x='12' y='42' width='5' height='5'/%3E%3C/svg%3E");
+    position: relative;
+  }
+  .testi-wall_blockquote::before,
+  .testi-wall_blockquote > em:first-child::after {
+    content: '';
+    width: 29px;
+    height: 47px;
+    background-color: #495f64; /* TUNE: mark colour */
+    -webkit-mask: var(--pixel-quote) no-repeat 0 0 / 100% 100%;
+    mask: var(--pixel-quote) no-repeat 0 0 / 100% 100%;
+  }
+  /* opening mark, hung in the left margin */
+  .testi-wall_blockquote::before {
+    display: block;
+    position: absolute;
+    right: 100%;
+    top: calc(0.97em - 42px); /* TUNE: raise the px value to lift it */
+    margin-right: 0.6em; /* TUNE: gap to the text */
+    transform: rotate(180deg);
+  }
+  /* closing mark */
+  .testi-wall_blockquote > em:first-child > br:last-child {
+    display: none;
+  }
+  .testi-wall_blockquote > .cite {
+    display: block;
+  }
+  .testi-wall_blockquote > em:first-child::after {
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+    top: 0.35em; /* TUNE: drop below the line top */
+    margin-left: 0.4em; /* TUNE: gap after the last word */
+    margin-bottom: -47px;
+  }
+
+  /* Menu open: page blur */
+  .mwp-nav-blur {
+    position: fixed;
+    inset: 0;
+    z-index: 997;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    -webkit-backdrop-filter: blur(4px) brightness(0.5);
+    backdrop-filter: blur(4px) brightness(0.5);
+  }
+  .mwp-nav-blur.is-on {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mwp-nav-blur {
+      transition: none;
+    }
+  }
+
+  /* Ticker highlight (.is-on is set by the footer script) */
+  .ticker__ch {
+    transition: color 0.2s ease;
+  }
+  .ticker__ch.is-on {
+    color: var(--raspberry);
+  }
+  .ticker__row {
+    cursor: grab;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .ticker__row.is-dragging {
+    cursor: grabbing;
+  }
+  /* the rows sit under the heading's clip, so the panel takes the drag (footer script) */
+  [data-sequence-state='mask'] .ticker__sticky,
+  [data-sequence-state='exit'] .ticker__sticky {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .ticker__sticky:has(.ticker__row.is-dragging) {
+    cursor: grabbing;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__ch {
+      transition: none;
+    }
+  }
+
+  /* Pricing CTA hover: !important beats the inline colours left by the scroll build */
+  .icon-arrow:hover .grad-bg-strip.segment-01,
+  .icon-arrow:focus .grad-bg-strip.segment-01 {
+    background-color: var(--raspberry) !important;
+  }
+  .icon-arrow:hover .grad-bg-strip.segment-02,
+  .icon-arrow:focus .grad-bg-strip.segment-02 {
+    background-color: var(--coral) !important;
+  }
+  .icon-arrow:hover .grad-bg-strip.segment-03,
+  .icon-arrow:focus .grad-bg-strip.segment-03 {
+    background-color: var(--teal) !important;
+  }
+
+  /* Pricing (desktop): hidden start state for the footer script's colour shapes (only with JS) */
+  @media (min-width: 992px) {
+    .pricing.js-form .pricing-block {
+      clip-path: inset(0px 0px 100% 0px round 0px 0px 0px 0px);
+      will-change: clip-path;
+    }
+  }
+</style>
+<!-- About sequence: promise, slate sweep and mask share a sticky stage -->
+<style>
+  [data-mwp-sequence] {
+    position: relative;
+  }
+  [data-sequence-phase] {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    pointer-events: none;
+  }
+  [data-mwp-slate-wipe] {
+    display: none;
+  }
+  [data-mwp-sequence]:not([data-mwp-sequence-ready]) > .about-section.top {
+    position: relative;
+    height: auto;
+    margin-bottom: 0;
+  }
+  [data-mwp-sequence]:not([data-mwp-sequence-ready]) .ticker {
+    height: auto;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  [data-mwp-sequence-ready] > .about-section.top {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  [data-mwp-sequence-ready] .ticker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    z-index: 2;
+    background-color: transparent;
+    background-image: none;
+  }
+  [data-mwp-sequence-ready] .ticker__sticky {
+    position: relative;
+    top: 0;
+    height: 100%;
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+  [data-mwp-sequence-ready] [data-mwp-slate-wipe] {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: -10%;
+    width: 220%;
+    height: 120%;
+    pointer-events: none;
+    transform: translateX(50%);
+    /* first 30svh fully clear (no faint edge on the left) */
+    background-image: linear-gradient(104deg, transparent 0 30svh, var(--slate, #2b464e) 42%, var(--slate, #2b464e) 100%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mwp-sequence-ready] {
+      height: auto !important;
+    }
+    [data-mwp-sequence-ready] > .about-section.top {
+      position: relative;
+      height: auto;
+    }
+    [data-mwp-sequence-ready] .ticker {
+      position: relative;
+      height: 100svh;
+    }
+    [data-mwp-sequence-ready] .ticker__sticky {
+      background-color: var(--slate, #2b464e);
+    }
+    [data-mwp-sequence-ready] [data-mwp-slate-wipe] {
+      display: none;
+    }
+    [data-mwp-sequence-ready] .about-top-track {
+      opacity: 1 !important;
+    }
+  }
+</style>
+<!-- No testimonial front-row shadow below 992px -->
+<style>
+  @media (max-width: 991px) {
+    .testi-wall_half:first-child > .testi-wall_row:first-child,
+    .testi-wall_half:last-child > .testi-wall_row:last-child {
+      filter: none;
+    }
+  }
+</style>
+<!-- Phones (below 768px): About top panel not sticky -->
+<style>
+  @media (max-width: 767px) {
+    [data-mwp-sequence-ready] > .about-section.top {
+      position: relative;
+      height: auto;
+    }
+  }
+</style>
+<!-- Formerly registered scripts -->
+<style>
+  /* Pricing CTA arrow: phones only */
+  @media screen and (min-width: 479px) {
+    .instant-quote-btn.mobile .grad-arrow-wrapper {
+      display: none !important;
+    }
+  }
+  @media screen and (max-width: 478px) {
+    .instant-quote-btn.mobile .button-inner > div:first-child {
+      grid-area: auto !important;
+    }
+  }
+  /* Upright tablets keep the tablet hero height */
+  @media (min-width: 480px) and (max-width: 767px) and (orientation: portrait) {
+    body {
+      --_structure---hero-height: 100svh;
+    }
+  }
+  /* Slate under the browser toolbar at the end of the page */
+  html {
+    background-color: var(--slate, #2b464e);
+  }
+</style>
+<script>
+  /* FT logo resolve, head part (faulty-terminal repo): hides .mwp-logo until resolved; defines window.mwpLogoPlace */
+  (function () {
+    var d = document,
+      h = d.documentElement;
+    try {
+      matchMedia('(prefers-reduced-motion: reduce)').matches || h.classList.add('ft-lr');
+    } catch (a) {}
+    var c = d.createElement('style');
+    ((c.textContent = 'html.ft-lr .mwp-logo{visibility:hidden;animation:ft-lr-safety 0s linear 10s forwards}@keyframes ft-lr-safety{to{visibility:visible}}'), d.head.appendChild(c));
+    var r = null;
+    window.mwpLogoPlace = function (a) {
+      var t = window.devicePixelRatio || 1,
+        n = getComputedStyle;
+      if (!r) {
+        var u = a.querySelector('.pixel');
+        r = { s: parseFloat(n(u).width) || 16, g: parseFloat(n(a).columnGap) || 2, r: parseFloat(n(u).borderTopLeftRadius) || 3 };
+      }
+      var m = Math.round(r.s * t),
+        f = Math.max(1, Math.round(r.g * t)),
+        i = m / t,
+        l = f / t,
+        o = i + l,
+        e = a.style;
+      ((e.gridTemplateColumns = 'repeat(9,' + i + 'px)'),
+        (e.gridTemplateRows = 'repeat(7,' + i + 'px)'),
+        (e.columnGap = e.rowGap = l + 'px'),
+        (e.width = 9 * o - l + 'px'),
+        (e.height = 7 * o - l + 'px'),
+        a.querySelectorAll('.pixel').forEach(function (p) {
+          ((p.style.width = p.style.height = i + 'px'), (p.style.borderRadius = Math.round(r.r * t) / t + 'px'));
+        }),
+        (e.translate = '0px 0px'));
+      var s = a.getBoundingClientRect();
+      return ((e.translate = Math.round(s.left * t) / t - s.left + 'px ' + (Math.round(s.top * t) / t - s.top) + 'px'), { pitch: o, size: i });
+    };
+  })();
+</script>
+<!-- Pricing on short screens (992px+ wide, under 750px tall) and on upright large tablets (992-1100px wide, portrait): the stacked layout. These repeat Webflow's under-992px pricing rules: if those change in the Designer, copy them here. Keep 750 and 1100 in step with the pricing script (footer). -->
+<style>
+  @media (min-width: 992px) and (max-height: 749px), (min-width: 992px) and (max-width: 1100px) and (orientation: portrait) {
+    .pricing {
+      height: auto;
+      margin-top: calc(var(--_tuning---about-bottom-hold-before-stacked-pricing-screens, 2) * 100lvh); /* reading time on the sticky About bottom panel before the cards slide over it (the desktop pricing pin gave this) */
+      padding-bottom: calc(var(--_structure---section-padding) * 3);
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .pricing-wrapper {
+      pointer-events: auto;
+      flex-flow: column;
+      justify-content: center;
+      align-items: flex-start;
+      height: auto;
+      min-height: 100lvh;
+      display: flex;
+    }
+    .pricing-block {
+      border-radius: 0px;
+      flex-flow: column;
+      flex: 0 0 auto;
+      align-self: center;
+      align-items: flex-start;
+      width: 100vw;
+      padding: 7.5vw 7.5vw 8vw;
+      display: flex;
+      position: relative;
+    }
+    .pricing-block.raspberry {
+      min-height: auto;
+    }
+    .pricing-block.teal {
+      align-self: center;
+    }
+    .pricing-strapline {
+      align-self: flex-start;
+    }
+    .price-block {
+      flex-flow: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      display: flex;
+      align-self: start !important;
+    }
+    .price-block.growth {
+      aspect-ratio: auto;
+      text-align: left;
+      background-color: rgba(0, 0, 0, 0);
+      border-radius: 0px;
+      justify-content: center;
+      align-self: flex-start;
+      align-items: flex-start;
+      width: 100%;
+      padding: 0px;
+      position: static;
+      inset: auto 0% 0%;
+    }
+    .price {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+    .pricing-cta {
+      width: 100%;
+      height: auto;
+      min-height: auto;
+      margin-top: var(--_structure---section-padding);
+      padding-right: var(--_structure---section-padding);
+      padding-left: var(--_structure---section-padding);
+      gap: 1rem;
+      border-top-left-radius: var(--_structure---border-radius);
+      border-top-right-radius: var(--_structure---border-radius);
+      border-bottom-left-radius: var(--_structure---border-radius);
+      border-bottom-right-radius: var(--_structure---border-radius);
+      padding-bottom: calc(var(--_structure---section-padding) / 1);
+      grid-template-rows: auto;
+      grid-template-columns: 1fr 1fr;
+      margin-left: auto;
+      margin-right: auto;
+      position: static;
+    }
+    .pricing-cta:focus {
+      background-color: color-mix(in hsl, var(--offwhite) 5%, var(--transparent) 95%);
+    }
+    /* the desktop pricing build (switched off here) leaves the arrow's colour strips shifted up out of view */
+    .pricing-cta .grad-bg-strip {
+      transform: none !important;
+    }
+    .instant-quote-btn {
+      margin-top: 0px;
+      font-size: clamp(1rem, 1.1em, 1.25rem);
+      bottom: 4rem;
+    }
+    .instant-quote-btn:where(.w-variant-11aecdbc-a782-fe05-9771-bb4e60cdd3fd) {
+      font-size: clamp(0.9rem, 1.1em, 1.25rem);
+      position: relative;
+      inset: auto;
+    }
+    .instant-quote-btn.mobile.about-cta {
+      display: none;
+    }
+    .section-clipping-mask {
+      height: auto;
+      padding-bottom: var(--_structure---section-padding);
+      pointer-events: auto;
+      position: static;
+    }
+  }
+</style>
+<!-- Formerly Code Embeds on the page -->
+<style>
+  /* Hero scroll cue, one loop on one clock (length: tuning variable Scroll Cue Sweep s, default 2.4):
+     "Scroll" rolls letter by letter (each letter drops out downwards as its copy drops in from above), then a soft white highlight sweeps across "for more".
+     The words, the font and the sweep's gradient (clipped to the text) are on the Scroll Cue Text classes in the Designer; the script below splits "Scroll" into letters and starts both together. */
+  .scroll-cue-text.is-sweep {
+    -webkit-background-clip: text;
+  }
+  .scroll-wrapper.is-running .scroll-cue-text.is-sweep {
+    animation: mwp-cue-sweep calc(var(--_tuning---scroll-cue-sweep-s, 2.4) * 1s) linear infinite;
+  }
+  @keyframes mwp-cue-sweep {
+    0% {
+      background-position: 100% 0;
+    }
+    32% {
+      background-position: 100% 0;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    82%,
+    100% {
+      background-position: 0% 0;
+    }
+  }
+  .mwp-roll-l {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .mwp-roll-i {
+    display: block;
+    transform: translateY(-50%);
+  }
+  .mwp-roll-i > span {
+    display: block;
+    height: 1em;
+  }
+  .scroll-wrapper.is-running .mwp-roll-i {
+    animation: mwp-cue-roll calc(var(--_tuning---scroll-cue-sweep-s, 2.4) * 1s) linear infinite;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+  /* the letter shown at rest is the lower copy; rolling to the upper copy (identical) makes the loop seamless */
+  @keyframes mwp-cue-roll {
+    0% {
+      transform: translateY(-50%);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    18%,
+    100% {
+      transform: translateY(0);
+    }
+  }
+  .mwp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-wrapper.is-running .scroll-cue-text.is-sweep,
+    .scroll-wrapper.is-running .mwp-roll-i {
+      animation: none;
+    }
+    .scroll-cue-text.is-sweep {
+      background: none;
+      color: rgba(230, 230, 230, 0.6);
+    }
+  }
+  /* Marquee exit reveal (desktop): angled mask driven by the "Ticker Exit Edge" variable (Marquee Exit Reveal interaction) */
+  @media (min-width: 992px) {
+    [data-mwp-sequence-ready] .ticker .ticker__sticky {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%), linear-gradient(104deg, #000 calc(var(--_animation---ticker-exit-edge, 135%) - 35%), transparent var(--_animation---ticker-exit-edge, 135%));
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%), linear-gradient(104deg, #000 calc(var(--_animation---ticker-exit-edge, 135%) - 35%), transparent var(--_animation---ticker-exit-edge, 135%));
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+  }
+  /* cqw fallback for Safari before 16: DO NOT REMOVE (hero text dropped to 16px; vw gives the same sizes) */
+  @supports not (font-size: 1cqw) {
+    .hero-container,
+    .ticker__mask,
+    .grad-arrow-wrapper {
+      font-size: 1vw;
+    }
+    .scroll-wrapper {
+      font-size: clamp(0.7rem, 1vw, 1.125rem);
+    }
+    @media (max-width: 991px) {
+      .hero-container h1 {
+        font-size: 10vw;
+      }
+      .hero-container .h1-line-01 {
+        font-size: 8.9vw;
+      }
+      .hero-container .h1-line-04 {
+        font-size: 11vw;
+      }
+    }
+    @media (max-width: 479px) {
+      .hero-container h1 {
+        font-size: 12.5vw;
+      }
+      .hero-container .h1-line-01 {
+        font-size: 11vw;
+      }
+      .hero-container .h1-line-04 {
+        font-size: 14vw;
+      }
+    }
+  }
+</style>
+<!-- Hero nav (desktop): sits top-right in the hero, slides to the left once the H1 has faded. The "Hero Nav Right" variable (1 = right, 0 = left) is animated by the Hero Nav Slide Desktop interaction; the script measures how far right is. No script = nav stays left. -->
+<style>
+  @media (min-width: 992px) {
+    .header .mwp-css-nav_inner > .mwp-css-nav_menu,
+    .header .mwp-css-nav_inner > .nav-block-wrapper {
+      transform: translateX(calc(var(--mwp-nav-shift, 0px) * var(--_animation---hero-nav-right, 0)));
+    }
+  }
+</style>
+<!-- No JavaScript (scripting: none): the scroll-pinned sections become a plain page. Reuses nothing from the JS build. Browsers without the scripting media feature (before Chrome 120, Safari 17, Firefox 113) skip it. CSS-only animation stands in for the scroll effects. The Instant Estimate needs JavaScript, so its links are hidden. -->
+<style>
+  @keyframes mwp-folio-drift {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: -35% 0;
+    }
+  }
+  @keyframes mwp-logo-scroll {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(20rem - 100%));
+    }
+  }
+  @keyframes mwp-rise {
+    from {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @media (scripting: none) {
+    /* menu: a dropdown, so anchor jumps stay visible (no JS to close a full-screen panel) */
+    .header .mwp-css-nav_inner > nav.mwp-css-nav_panel {
+      position: fixed !important;
+      inset: 7.5rem max(1rem, calc((100vw - 1200px) / 2)) auto auto !important;
+      width: min(20rem, calc(100vw - 2rem)) !important;
+      height: auto !important;
+      min-height: 0 !important;
+      grid-template-rows: auto !important;
+      max-height: calc(100svh - 9rem);
+      overflow-y: auto;
+      display: block !important;
+      background-color: var(--slate, #2b464e);
+      border-radius: 1.25rem;
+      box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
+    }
+    .header .mwp-css-nav_inner > .mwp-css-nav_menu:not([open]) ~ nav.mwp-css-nav_panel {
+      display: none !important;
+    }
+    .header .mwp-css-nav_inner > .mwp-css-nav_panel > [class^='menu-wipe'] {
+      display: none;
+    }
+    .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_primary {
+      height: auto !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 1.5rem 1rem !important;
+      box-sizing: border-box;
+      position: static;
+      gap: 1.5rem;
+    }
+    .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_links {
+      height: auto !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    /* 1. nav top right, clear of the heart */
+    .header .mwp-css-nav_inner > .mwp-css-nav_menu {
+      margin-left: auto;
+    }
+    /* 2. folio wall: one screen, overlapping rows drifting in the top third, heading bottom left */
+    .hero {
+      position: relative;
+    }
+    .folio-wall {
+      height: 100svh;
+      overflow: hidden;
+      background-color: var(--slate, #2b464e);
+    }
+    .folio-wall-blanker {
+      display: none;
+    }
+    .folio-wall_sticky {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      display: block;
+    }
+    .folio-wall_stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      row-gap: 0;
+      transform: rotate(-3deg) scale(1.08);
+      transform-origin: 0 0;
+    }
+    .folio-wall_row {
+      position: relative;
+      height: 17svh;
+      column-gap: 1.2svh;
+      flex: none;
+    }
+    .folio-wall_row + .folio-wall_row {
+      margin-top: -4svh;
+    }
+    .folio-wall_row:nth-child(n + 4) {
+      display: none;
+    }
+    .folio-wall_tile {
+      width: 17svh;
+      height: 17svh;
+      flex: none;
+      box-shadow: 0 0.6svh 1.2svh rgba(0, 0, 0, 0.28);
+    }
+    .folio-wall_row:nth-child(odd) {
+      animation: mwp-folio-drift 70s linear infinite alternate;
+    }
+    .folio-wall_row:nth-child(even) {
+      animation: mwp-folio-drift 70s linear infinite alternate-reverse;
+    }
+    .folio-wall_text {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-items: end;
+      justify-items: start;
+      padding: 0 6vw 8svh;
+    }
+    .folio-wall-strapline,
+    .folio-wall-strapline.mobile {
+      margin-top: 0.75rem;
+    }
+    /* 3. logo carousel: a vertical loop, no script */
+    .intro {
+      min-height: 0;
+    }
+    .intro_sticky {
+      position: static;
+      height: auto;
+      padding-block: 6rem;
+    }
+    .logo-mask {
+      height: 20rem;
+    }
+    .logo-track {
+      animation: mwp-logo-scroll 22s ease-in-out infinite alternate;
+    }
+    /* 4. about: slate panels hide what is beneath, no ticker */
+    .about-section.top,
+    .about-section.bottom {
+      position: relative;
+      z-index: 1;
+      background-color: var(--slate, #2b464e);
+      height: auto;
+    }
+    .ticker {
+      display: none;
+    }
+    /* 5. pricing: cards as tall as their content */
+    .pricing {
+      flex-direction: column;
+      height: auto;
+      min-height: 0;
+      margin-top: 0;
+      padding-bottom: 0;
+    }
+    .pricing-wrapper {
+      height: auto;
+      min-height: 0;
+      grid-template-rows: auto;
+      align-items: stretch;
+    }
+    .pricing-block {
+      height: auto;
+      min-height: 0;
+    }
+    .price-card-content {
+      height: auto;
+    }
+    .section-clipping-mask {
+      position: relative;
+      inset: auto;
+      height: auto;
+    }
+    .portfolio {
+      margin-top: 0;
+    }
+    /* 6. testimonials */
+    .testi-wall {
+      height: auto;
+    }
+    .testi-wall_sticky {
+      position: relative;
+      height: auto;
+      overflow: visible;
+      display: block;
+    }
+    .testi-wall_stage {
+      display: none;
+    }
+    .testi-wall_quotes {
+      position: relative;
+      flex-direction: column;
+      row-gap: 1rem;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+    .testi-wall_quote {
+      position: relative;
+    }
+    .testimonials-header {
+      margin-bottom: 3rem;
+    }
+    .testi-wall_blockquote {
+      padding-block: 2rem;
+    }
+    /* Instant Estimate needs JavaScript: remove its links and promo */
+    .instant-quote-btn,
+    .pricing-cta,
+    a[href='/estimate'] {
+      display: none !important;
+    }
+  }
+  /* CSS-only scroll effects */
+  @media (scripting: none) and (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+    @supports (animation-timeline: view()) {
+      .testi-wall_quote,
+      .pricing-block {
+        animation: mwp-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+  @media (scripting: none) and (prefers-reduced-motion: reduce) {
+    .folio-wall_row,
+    .logo-track {
+      animation: none;
+    }
+  }
+</style>

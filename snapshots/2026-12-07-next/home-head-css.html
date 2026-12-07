@@ -1,0 +1,55 @@
+<!-- Hold first paint until #portfolio is parsed (the back-navigation view transition needs the list title) -->
+<link rel="expect" href="#portfolio" blocking="render" />
+<!-- Hash arrivals from another page: slate cover until the menu script lands the page (4.5s failsafe); no view transition -->
+<script>
+  (function () {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!nav || nav.type !== 'navigate') return;
+    if (!/^#(about|pricing|portfolio|testimonials|contact)$/.test(location.hash)) return;
+    document.documentElement.classList.add('mwp-arriving');
+    window.addEventListener('pagereveal', function (e) {
+      if (e.viewTransition && e.viewTransition.skipTransition) e.viewTransition.skipTransition();
+    });
+  })();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@c59a228/dist/home.min.css">
+
+<script>
+  /* FT logo resolve, head part (faulty-terminal repo): hides .mwp-logo until resolved; defines window.mwpLogoPlace */
+  (function () {
+    var d = document,
+      h = d.documentElement;
+    try {
+      matchMedia('(prefers-reduced-motion: reduce)').matches || h.classList.add('ft-lr');
+    } catch (a) {}
+    var c = d.createElement('style');
+    ((c.textContent = 'html.ft-lr .mwp-logo{visibility:hidden;animation:ft-lr-safety 0s linear 10s forwards}@keyframes ft-lr-safety{to{visibility:visible}}'), d.head.appendChild(c));
+    var r = null;
+    window.mwpLogoPlace = function (a) {
+      var t = window.devicePixelRatio || 1,
+        n = getComputedStyle;
+      if (!r) {
+        var u = a.querySelector('.pixel');
+        r = { s: parseFloat(n(u).width) || 16, g: parseFloat(n(a).columnGap) || 2, r: parseFloat(n(u).borderTopLeftRadius) || 3 };
+      }
+      var m = Math.round(r.s * t),
+        f = Math.max(1, Math.round(r.g * t)),
+        i = m / t,
+        l = f / t,
+        o = i + l,
+        e = a.style;
+      ((e.gridTemplateColumns = 'repeat(9,' + i + 'px)'),
+        (e.gridTemplateRows = 'repeat(7,' + i + 'px)'),
+        (e.columnGap = e.rowGap = l + 'px'),
+        (e.width = 9 * o - l + 'px'),
+        (e.height = 7 * o - l + 'px'),
+        a.querySelectorAll('.pixel').forEach(function (p) {
+          ((p.style.width = p.style.height = i + 'px'), (p.style.borderRadius = Math.round(r.r * t) / t + 'px'));
+        }),
+        (e.translate = '0px 0px'));
+      var s = a.getBoundingClientRect();
+      return ((e.translate = Math.round(s.left * t) / t - s.left + 'px ' + (Math.round(s.top * t) / t - s.top) + 'px'), { pitch: o, size: i });
+    };
+  })();
+</script>
+

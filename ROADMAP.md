@@ -1592,6 +1592,13 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Done when:** every rule in `docs/css-audit-2026-11-12.md` section 2 and 3 is either moved into the Designer (with your approval for any new class, D-006 and D-007) or deleted, and what stays in code is only section 4 (the rules the Designer cannot hold). (inferred — confirm)
 **Note:** Report: `docs/css-audit-2026-11-12.md` (repo) and `claude/css-audit-2026-11-12.md` (project). Remaining jobs: take `.project-nav_arrow` out of the site-head spinning-border rule and delete the override in the Portfolio Nav code; move the image drag rule to the site head; delete the unused `-prev` / `-next` classes; delete `.--is-blurred`; fix the invalid `none` values in `.iwa-panel .mwp-result-panel`; then the simple site-head rules one at a time (folio list margin and background, the `transition: filter`, the `.icon-arrow` hover colours, the 1920px `align-self`). Not yet audited: the Home pricing hover colours against the Designer values, and component code other than Portfolio Nav (for example SB Header). Re-read the live custom code first, as it will have changed.
 
+### R-229 · Cloudflare Pages mirror as a fallback for the jsDelivr files
+**State:** planned (suggested 7 December 2026; Michael: "put 2 in the roadmap") · **Evidence:** none · **Acceptance:** pending
+**Task:** not yet in boss (add it there)
+**From:** chat with Claude, 7 December 2026, after the Site and Home CSS moved to jsDelivr link tags (`docs`: claude/css-via-jsdelivr-2026-12-07.md). Michael asked what the fallback options are if jsDelivr fails, noting its status page shows 100% uptime over 12 months, and offered his free Cloudflare account.
+**Done when:** (1) a Cloudflare Pages project deploys `dist/` from this repo to an address on Michael's own domain (name to be chosen); (2) the Site and Home stylesheet `<link>` tags carry an `onerror` that swaps to the Cloudflare copy if the jsDelivr file does not load; (3) `npm run ship` prints the paired tags and checks both copies answer; (4) tested on staging by blocking `cdn.jsdelivr.net`. (inferred - confirm)
+**Note:** Optional belt and braces, not a launch blocker. The stylesheets are render-blocking, so without a fallback a failed fetch leaves the custom CSS missing. Script bundles could get the same treatment later (fiddlier). Michael creates the Pages project in the Cloudflare dashboard and connects the repo; Claude does the build and tag side.
+
 ### R-056 · Fix pagespeed insights *(accepted by Michael in boss, 31 Oct 2026)*
 **State:** built (by Michael, 31 October 2026) · **Evidence:** none · **Acceptance:** accepted (31 October 2026)
 **Accepted by Michael in boss, 31 October 2026** — checked: Looked at brief #144's result.

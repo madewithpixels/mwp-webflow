@@ -450,6 +450,14 @@
 **Note:** Probably the same strapline as R-087, which you dropped on 1 November 2026 because it could not be reproduced (brief #186). This task suggests you are seeing it again, or a different case, so ask when and at what width it happens before digging in. (inferred — confirm) R-087's notes: the blur comes from the scroll-tied Home interaction "Hero Fade Out", and a second, empty copy of it exists. D-017 applies to scroll animation changes.
 **Re-test (4 November 2026, brief #268):** reproduced at every width, including on first load (`blur(5px)` stuck). Cause and fix options in STATUS, 4 November 2026 entry. R-087 is the same fault.
 
+### R-206 · Perf-list version tweaks
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-222 (brand logos animation), R-223 (Estimate page: no lite switch, pill in the way) and R-183 (Our promise and Your website sections in the lite version).
+**Task:** 43612478 in your boss list
+**From:** your task list, added 20 November 2026 (brief #590).
+**Done when:** the changes you want to the performance (lite/low) version are made and checked on a weak device, on published staging. (inferred — confirm)
+**Note:** 'Perf-list' read as the Perf-Lite version and its stylesheet (typo, inferred — confirm); what to tweak isn't said, so ask or list candidates (R-157, R-149). Related: R-102, R-123.
+
 ### R-174 · Estimate page
 **State:** planned · **Evidence:** none · **Acceptance:** pending
 **Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-173 (pricing in the estimator), R-199 (remove the start-button-to-steps-bar animation), R-171 (hero: heart logo top right and smaller, no intro text, Q&A above the fold; in progress) and R-224 (assessment, CTA buttons and forms).
@@ -481,14 +489,6 @@
 **From:** your task list, added 20 November 2026 (brief #590).
 **Done when:** the 404 page and the form success page each show an 'extreme' Faulty Terminal background, and both load quickly, on published staging. (inferred — confirm)
 **Note:** 'Extreme' means a more intense look than the home page terminal; options first (D-007). Reuse the instant version from R-016. Related: R-190, R-191.
-
-### R-206 · Perf-list version tweaks
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-222 (brand logos animation), R-223 (Estimate page: no lite switch, pill in the way) and R-183 (Our promise and Your website sections in the lite version).
-**Task:** 43612478 in your boss list
-**From:** your task list, added 20 November 2026 (brief #590).
-**Done when:** the changes you want to the performance (lite/low) version are made and checked on a weak device, on published staging. (inferred — confirm)
-**Note:** 'Perf-list' read as the Perf-Lite version and its stylesheet (typo, inferred — confirm); what to tweak isn't said, so ask or list candidates (R-157, R-149). Related: R-102, R-123.
 
 ### R-220 · Typography. Big apercu titles, smaller folio list entries
 **State:** planned · **Evidence:** none · **Acceptance:** pending

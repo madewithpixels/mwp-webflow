@@ -1,0 +1,184 @@
+// Folio list hover preview (fine pointers only). The row under the pointer is worked out on every pointer move and scroll
+// frame (trackpad scrolling never moves the pointer, so the browser's own :hover lags). The row's look is the Designer's
+// "is-hovered" combo class on Folio List Link (edit it there); the script only adds / removes that class.
+(function () {
+  'use strict';
+
+  // Only enable on devices with a hover-capable pointer
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    return;
+  }
+
+  // ─── SETTINGS ──────────────────────────────────────────────────────────────
+  const PREVIEW_W = MWP.tune('folio-preview-width-px', 400);
+  const PREVIEW_GAP = MWP.tune('folio-preview-pointer-gap-px', 16);
+  const FADE_MS = MWP.tune('folio-preview-fade-ms', 150); // box fade in/out
+  const SWAP_MS = MWP.tune('folio-preview-image-swap-ms', 120); // image cross-fade when moving between items
+  const SCALE_FROM = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : MWP.tune('folio-preview-start-scale', 0.97);
+
+  // ─── FOLIO LIST ────────────────────────────────────────────────────────────
+  const folioItems = document.querySelectorAll('.folio-list-link');
+  if (!folioItems.length) return;
+
+  // The one rule Webflow's UI can't express (it needs :not): while the script is in charge, the browser's own :hover on a row
+  // the pointer is no longer really over (trackpad scroll) shows nothing. The look itself is the Designer's is-hovered class.
+  const css = document.createElement('style');
+  css.textContent = ['html.mwp-folio-js .folio-list-link:hover:not(.is-hovered){padding-left:0;background-color:transparent;font-style:normal}', '@media (min-width:1920px){html.mwp-folio-js .folio-list-link:hover:not(.is-hovered){padding-left:2rem}}'].join('\n');
+  document.head.appendChild(css);
+  document.documentElement.classList.add('mwp-folio-js');
+
+  const preview = document.createElement('div');
+  preview.style.cssText = ['position:fixed', 'left:0', 'top:0', 'pointer-events:none', 'z-index:9998', `width:${PREVIEW_W}px`, 'box-shadow:0 8px 32px rgba(0,0,0,0.3)', 'overflow:hidden', 'opacity:0', 'visibility:hidden', `transform:scale(${SCALE_FROM})`, 'will-change:opacity,transform'].join(';');
+
+  const previewImg = document.createElement('img');
+  previewImg.alt = '';
+  previewImg.style.cssText = `width:100%;height:auto;display:block;transition:opacity ${SWAP_MS}ms ease-out;`;
+  preview.appendChild(previewImg);
+  document.body.appendChild(preview);
+
+  let mouseX = 0;
+  let mouseY = 0;
+  let known = false; // has the pointer position been seen yet?
+  let current = null; // src of the item currently hovered
+  let active = null; // the .folio-list-link under the pointer
+  let isShown = false;
+
+  function positionPreview() {
+    const flipX = mouseX + PREVIEW_GAP + PREVIEW_W > window.innerWidth;
+    const x = flipX ? mouseX - PREVIEW_GAP - PREVIEW_W : mouseX + PREVIEW_GAP;
+
+    const previewH = preview.offsetHeight || 200;
+    const flipY = mouseY + previewH / 2 > window.innerHeight;
+    const y = flipY ? mouseY - previewH : mouseY - previewH / 2;
+
+    preview.style.left = `${x}px`;
+    preview.style.top = `${Math.max(0, y)}px`;
+  }
+
+  function show() {
+    isShown = true;
+    preview.style.transition = `opacity ${FADE_MS}ms ease-out, transform ${FADE_MS}ms ease-out, visibility 0s linear 0s`;
+    preview.style.visibility = 'visible';
+    preview.style.opacity = '1';
+    preview.style.transform = 'scale(1)';
+    // Insert inside the existing folio preview show(), immediately after scaling it to 1.
+    // The preview code calls show() only when opening or swapping to the loaded project image.
+    if (location.origin === 'https://madewithpixels-dev.webflow.io' && active?.dataset.track) {
+      window.MWPMaps?.preview(active.dataset.track, active, { x: mouseX, y: mouseY });
+    }
+  }
+
+  function hide() {
+    isShown = false;
+    preview.style.transition = `opacity ${FADE_MS}ms ease-in, transform ${FADE_MS}ms ease-in, visibility 0s linear ${FADE_MS}ms`;
+    preview.style.opacity = '0';
+    preview.style.transform = `scale(${SCALE_FROM})`;
+    preview.style.visibility = 'hidden';
+  }
+
+  // Resolve once the image is decoded, so it never appears half-loaded
+  // (decode() can stall in some browsers, so once the file has loaded it waits at most 150ms for it)
+  const loaded = {};
+  function load(src) {
+    if (!loaded[src]) {
+      loaded[src] = new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(resolve);
+          setTimeout(resolve, 150);
+        };
+        img.onerror = resolve;
+        img.src = src;
+      });
+    }
+    return loaded[src];
+  }
+
+  // Warm the cache when the list comes near the viewport
+  const list = folioItems[0].closest('.folio-list-container') || folioItems[0];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        folioItems.forEach((item) => {
+          const src = item.closest('li')?.dataset.preview;
+          if (src) load(src);
+        });
+      },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(list);
+  }
+
+  function enter(src) {
+    current = src;
+
+    // Same image as last time: just bring the box back
+    if (previewImg.getAttribute('src') === src) {
+      previewImg.style.opacity = '1';
+      positionPreview();
+      show();
+      return;
+    }
+
+    // Moving between items: dip the old image out while the new one decodes
+    if (isShown) previewImg.style.opacity = '0';
+
+    load(src).then(() => {
+      if (current !== src) return; // pointer has already moved on
+      previewImg.src = src;
+      previewImg.style.opacity = '1';
+      positionPreview();
+      show();
+    });
+  }
+
+  function leave() {
+    current = null;
+    hide();
+  }
+
+  function setActive(link) {
+    if (link === active) return;
+    if (active) active.classList.remove('is-hovered');
+    active = link;
+    if (!link) return leave();
+    link.classList.add('is-hovered');
+    const src = link.closest('li')?.dataset.preview;
+    src ? enter(src) : leave();
+  }
+
+  // What's under the pointer right now (the preview itself ignores the pointer)
+  function hitTest() {
+    if (!known) return;
+    const el = document.elementFromPoint(mouseX, mouseY);
+    setActive((el && el.closest('.folio-list-link')) || null);
+    if (isShown) positionPreview();
+  }
+  let queued = false;
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      hitTest();
+    });
+  }
+  function track(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    known = true;
+    queue();
+  }
+
+  document.addEventListener('mousemove', track, { passive: true });
+  window.addEventListener('wheel', track, { passive: true }); // trackpad scrolls don't move the pointer, but say where it is
+  MWP.onScroll(queue);
+  // Pointer left the window
+  document.addEventListener('mouseout', (e) => {
+    if (e.relatedTarget) return;
+    known = false;
+    setActive(null);
+  });
+})();

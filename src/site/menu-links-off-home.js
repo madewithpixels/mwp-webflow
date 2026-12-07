@@ -1,0 +1,47 @@
+// Every page except Home: the menu's "#" section links go to those sections on Home (menu closes over a slate layer, then navigates; Home's slate arrival cover takes over)
+(function () {
+  if (location.pathname === '/' || location.pathname === '') return;
+  var MAP = { About: '/#about', Pricing: '/#pricing', Work: '/#portfolio', Testimonials: '/#testimonials', Contact: '/#contact' };
+  function fix() {
+    var links = document.querySelectorAll('a[href="#"]');
+    for (var i = 0; i < links.length; i++) {
+      var to = MAP[(links[i].textContent || '').trim()];
+      if (to) {
+        links[i].setAttribute('href', to);
+        links[i].setAttribute('data-r145', '');
+      }
+    }
+  }
+  fix();
+  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener(
+    'click',
+    function (e) {
+      var a = e.target.closest && e.target.closest('a[data-r145]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var to = a.getAttribute('href');
+      var m = document.querySelector('[data-mwp-menu]');
+      var s = m && m.open && m.querySelector('summary');
+      if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.location.href = to;
+        return;
+      }
+      // Slate layer under the menu (same colour as Home's arrival cover): the bars slide out over it, never over the page.
+      // The header's Back / phone / email buttons are hidden for the same moment (the bars were covering them), so they don't pop in once the bars have gone.
+      // The burger (the menu's summary) fades out over the close time instead of vanishing when the page changes.
+      // All of it goes when the layer is removed (back/forward-cache return).
+      var c = document.createElement('div');
+      c.setAttribute('data-mwp-leave', '');
+      c.style.cssText = 'position:fixed;inset:0;z-index:997;background:var(--slate,#2b464e)';
+      c.innerHTML = '<style>.menu-button:not(summary){visibility:hidden !important}[data-mwp-menu] summary{opacity:0 !important;transition:opacity 500ms ease !important}</style>';
+      document.body.appendChild(c);
+      s.click();
+      setTimeout(function () {
+        window.location.href = to;
+      }, parseInt(m.getAttribute('data-mwp-close-duration'), 10) || 1000);
+    },
+    true,
+  );
+})();

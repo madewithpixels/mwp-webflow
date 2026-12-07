@@ -1,0 +1,57 @@
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css" />
+<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js" defer></script>
+<script>
+  // Portfolio + estimate pages fade the terminal in; elsewhere wait up to 5s for the Hero interaction's does-ripple before the fallback fade
+  window.FaultyTerminalConfig = Object.assign({ warmStart: false }, location.pathname.startsWith('/portfolio/') || /^\/estimate\/?$/.test(location.pathname) ? { reveal: 'fade' } : { revealFallback: 5000 });
+  // Character size: the Webflow variable "FT cell size" (Logo collection, per breakpoint; higher = bigger), applied by the snippet below.
+</script>
+<!-- faulty-terminal 1.14.0 (pinned, SRI). Keep the version in step with the faulty-terminal repo (webflow/faulty-terminal-loader.html).
+     The snippet before it takes the cell size from the Webflow variable "FT cell size" (Logo collection, breakpoint modes);
+     it runs before the deferred engine, and a terminal with its own data-ft-cell-px keeps it. -->
+<script>
+  document.querySelectorAll('[data-faulty-terminal],[class*="faulty-terminal"]').forEach(function (el) {
+    if (!el.hasAttribute('data-ft-cell-px')) el.setAttribute('data-ft-cell-px', 'var(--_logo---ft-cell-size)');
+  });
+</script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/gh/madewithpixels/faulty-terminal@v1.14.0/dist/faulty-terminal.min.js"
+  integrity="sha384-m0pVPqIZLZArWDo6Xe/o3LjMkJ55iH30XnwGNFlz4TdDlSGV6zg8rAxo9eMI7Di0"
+  crossorigin="anonymous"
+  data-faulty-terminal-version="1.14.0"
+  onerror="
+    console.error('faulty-terminal 1.14.0: CDN script failed to load; .faulty-terminal elements will stay empty.');
+    window.dispatchEvent(new CustomEvent('faulty-terminal:cdn-error', { detail: { version: '1.14.0' } }));
+  "
+></script>
+<!-- Site bundle: every custom script for every page (src/site/ in github.com/madewithpixels/mwp-webflow). Pinned to a release; deferred, so it runs after lenis.min.js and before DOMContentLoaded. To release: change the tag here. -->
+<script defer src="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@@@HASH@@/dist/site.min.js"></script>
+
+<!-- Madewithpixels staging. Install in the site footer. -->
+<script>
+  (() => {
+    if (location.origin !== 'https://madewithpixels-dev.webflow.io' || !['/', '/estimate'].includes(location.pathname)) return;
+
+    const api = 'https://mwp-interaction-maps.madewithpixels.workers.dev';
+    const loader = document.createElement('script');
+    loader.src = api + '/maps.js';
+    loader.referrerPolicy = 'no-referrer';
+    loader.dataset.site = 'mwp-staging';
+    loader.dataset.endpoint = api;
+    loader.dataset.estimateSteps = 'project_type,website_size,brand_state,content_state,visual_assets,features,result';
+    loader.addEventListener(
+      'load',
+      () => {
+        if (new URLSearchParams(location.search).has('mwp-maps-test')) {
+          window.MWPMaps?.setCollectionEnabled(true);
+        }
+        const adapter = document.createElement('script');
+        adapter.src = api + '/webflow/staging.js';
+        adapter.referrerPolicy = 'no-referrer';
+        document.head.append(adapter);
+      },
+      { once: true },
+    );
+    document.head.append(loader);
+  })();
+</script>

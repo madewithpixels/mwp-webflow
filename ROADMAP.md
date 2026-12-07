@@ -1599,6 +1599,29 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Done when:** (1) a Cloudflare Pages project deploys `dist/` from this repo to an address on Michael's own domain (name to be chosen); (2) the Site and Home stylesheet `<link>` tags carry an `onerror` that swaps to the Cloudflare copy if the jsDelivr file does not load; (3) `npm run ship` prints the paired tags and checks both copies answer; (4) tested on staging by blocking `cdn.jsdelivr.net`. (inferred - confirm)
 **Note:** Optional belt and braces, not a launch blocker. The stylesheets are render-blocking, so without a fallback a failed fetch leaves the custom CSS missing. Script bundles could get the same treatment later (fiddlier). Michael creates the Pages project in the Cloudflare dashboard and connects the repo; Claude does the build and tag side.
 
+### R-230 · PSI re-run after the jsDelivr move: what is left that can be done
+**State:** planned (PSI re-run and list made 7 December 2026, 11:10 PM GMT; Michael: "re-run the PSI - track down what's left that can be done. Roadmap it") · **Evidence:** verified (PageSpeed Insights report on staging, home page) · **Acceptance:** pending
+**Task:** not yet in boss (add it there)
+**Result (staging, Home):** Mobile 77 performance / 93 accessibility / 96 best practices / 66 SEO (before: 66 / 93 / 100 / 66). Desktop 69 / 91 / 100 / 66 (before: 74 / 91 / 100 / 66). Mobile FCP and LCP 2.3 s, TBT 540 ms, CLS 0, Speed Index 5.7 s. Desktop FCP and LCP 0.6 s, TBT 930 ms (was 620), CLS 0, Speed Index 1.8 s. Mobile is up 11 points (the two stylesheets and the scripts now come from one CDN, and the folio wall images are compressed); the desktop drop is TBT and looks like run-to-run noise but should be re-checked. SEO 66 is the staging noindex and is expected.
+**Done when:** each job below is done, or Michael has decided to leave it, and a final PSI run on staging is recorded. (inferred - confirm)
+**Jobs that can be done (most useful first):**
+1. **Take `lenis.css` off unpkg.** It is a render-blocking request on a third-party origin (about 200 ms on mobile). Put its 1.1 KB into `src/site/index.css` and drop the tag and the unpkg connection.
+2. **LocalDev must not ship to production.** The inline LocalDev script (`localdev-1.0.0.js`) is a render-blocking script in the header on every page. It only matters on `*.webflow.io`. Remove it from the site before launch (or move it to staging only) and keep `?local` as a staging tool. Note the repo README says it is inert elsewhere; it should be absent, not inert.
+3. **Console error on mobile.** Best practices fell from 100 to 96 with "Browser errors were logged to the console". Find it (run PSI again with the audit open, or check the console on a throttled phone profile; a Cloudflare Turnstile or third-party request is the likely source) and fix or accept it.
+4. **Load Turnstile (`challenges.cloudflare.com/turnstile/v0/api.js`) only when the contact form is reached.** It is 27 KiB of which about 24 KiB is unused on first load. Needs care with the form (D-006).
+5. **Reduce the preconnect list.** The report warns of more than four preconnect origins; keep only the ones used in the first second (the jsDelivr one in the Site head is needed; check the rest, they may be Webflow's own).
+6. **Forced reflows.** Two reads of 41 ms each in `home.min.js` and a 135 ms read from an inline script on the page. Find the inline script (page source line 357) and batch its measurements with the shared core's single read per frame.
+7. **Accessibility:** (a) `aria-label` on the three big background headers (`.big-bg-header` ABOUT, HOW?, TECH) is flagged as a prohibited attribute on a generic div: give them a role, or remove the label if the text is already visible; (b) heading order skips levels (fix in the Designer, D-006 and D-007); (c) "accessibility tree is not well-formed" needs the details opened to see the element.
+8. **Images without width and height** (7 images): set them in the Designer. CLS is already 0, so this is hygiene.
+9. **Cache lifetimes:** jsDelivr serves the pinned files with a 7-day lifetime, which PSI flags (about 35 KiB). The Cloudflare Pages mirror in R-229 could serve them as immutable for a year; that is a reason to do R-229 as the main source, not only the fallback.
+**Not worth doing, or not ours to change:**
+- Render-blocking gsap, ScrollTrigger, SplitText, jQuery (about 1.6 s on mobile) and the Webflow shared CSS: these are Webflow's own files, loaded by its interactions. They go only if the interactions go.
+- About a second of script evaluation in Webflow's own chunk (`madewithpixels-dev.achunk...js`, the interactions runtime) and the 2.9 s of style and layout work from the 153-tile folio wall. Both are the cost of the design; the wall is covered by R-102 and R-123.
+- Image delivery (about 1.8 MB mobile, 2.8 MB desktop, all folio wall tiles): decided on 7 December not to compress further (tiles grow at the end of the zoom); smaller images on weak devices stay with R-123.
+- Faulty Terminal unused code (about 30 KiB): that is the library's own file (faulty-terminal repo; see docs/ft-quality-brief.md).
+- SEO 66: staging noindex.
+**Note:** Report: `claude/psi-run-2026-12-07.md` (project, updated with this run). The PSI API quota was used up, so the run went through pagespeed.web.dev. Compare run to run with care: mobile scores moved 66 to 77 on the same page with no layout change in between.
+
 ### R-056 · Fix pagespeed insights *(accepted by Michael in boss, 31 Oct 2026)*
 **State:** built (by Michael, 31 October 2026) · **Evidence:** none · **Acceptance:** accepted (31 October 2026)
 **Accepted by Michael in boss, 31 October 2026** — checked: Looked at brief #144's result.

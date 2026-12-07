@@ -1,0 +1,276 @@
+  html {
+    scrollbar-gutter: stable;
+  }
+  /* Page opened scrolled (see "Opened scrolled" in the head script): hero buttons at once, nav already in its left position */
+  html[data-mwp-scrolled] .header .menu-button {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  @media (min-width: 992px) {
+    html[data-mwp-nav-left] .header .mwp-css-nav_inner > .mwp-css-nav_menu,
+    html[data-mwp-nav-left] .header .mwp-css-nav_inner > .nav-block-wrapper {
+      transform: none !important;
+    }
+  }
+  /* Menu open: Lenis hides a classic scrollbar, so give its width back (measured by the script below; overlay scrollbars get nothing).
+     Don't force overflow here: Lenis watches it and loops (the menu shook). */
+  html.lenis.lenis-stopped.mwp-sbw {
+    padding-right: var(--mwp-sbw);
+  }
+  html.lenis.lenis-stopped.mwp-sbw .header {
+    max-width: calc(100% - var(--mwp-sbw));
+  }
+  /* GSAP Split-Line Clipping Fix */
+  .gsap_split_line-mask,
+  .gsap_split_word-mask {
+    padding-bottom: var(--_structure---split-line-distance);
+    margin-bottom: calc(var(--_structure---split-line-distance) * -1);
+  }
+
+  /* Stops split-text letter masks clipping glyph overhang (tight letter-spacing + text-stroke). Add a header's class here when its letters are clipped. */
+  .big-bg-header .gsap_split_letter-mask,
+  .portfolio-header .gsap_split_letter-mask {
+    padding-left: 0.06em;
+    padding-right: 0.06em;
+    margin-left: -0.06em;
+    margin-right: -0.06em;
+  }
+
+  .folio-list li {
+    margin-block: 0;
+  }
+  /* Keeps the hero's layer so the Faulty Terminal canvas doesn't flash black when the menu closes (one extra compositing layer) */
+  .hero {
+    will-change: filter;
+  }
+
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  .button,
+  .instant-quote-btn {
+    padding: 1px; /* border thickness */
+    background: conic-gradient(from var(--angle), var(--raspberry) 0deg 120deg, var(--coral) 120deg 240deg, var(--teal) 240deg 360deg, var(--raspberry));
+  }
+
+  .button:hover,
+  .instant-quote-btn:hover {
+    animation: spin-border 2s ease-in-out infinite;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .button,
+    .instant-quote-btn {
+      animation: spin-border 2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes spin-border {
+    to {
+      --angle: 360deg;
+    }
+  }
+
+  .folio-list-link {
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% 1px;
+  }
+
+  .iwa-panel .mwp-result-panel {
+    box-shadow: none;
+    border: none;
+  }
+
+/* Home -> Estimate view transition: the burger and the phone/email buttons slide from where Home has them (right, at the top) to where Estimate has them (left). Other routes and browsers just navigate. */
+
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: calc(var(--_tuning---page-morph-image-s, 0.6) * 1s);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: calc(var(--_tuning---page-morph-fade-s, 0.45) * 1s);
+  }
+  /* the navbar parts travel (names are set by the script below on both pages) */
+  ::view-transition-group(mwp-nav-menu),
+  ::view-transition-group(mwp-nav-btns) {
+    animation-duration: calc(var(--_tuning---page-nav-s, 0.6) * 1s);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  ::view-transition-group(mwp-nav-btns) {
+    animation-delay: 0.04s; /* trails the burger a touch */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+
+/* Burger button: hide Safari's disclosure triangle on the <summary> */
+
+  .mwp-css-nav_summary::-webkit-details-marker {
+    display: none;
+  }
+  .mwp-css-nav_summary::marker {
+    content: '';
+  }
+
+/* Safari split-text line height: DO NOT REMOVE (Safari aligns the clipping split wrappers by their bottom edge, which stretches every line) */
+
+  [class*='gsap_split'] {
+    vertical-align: top;
+  }
+
+/* Open menu, phones: the Instant Estimate button sizes to its text (the base width rule is for the full-width hero and pricing buttons) */
+
+  @media screen and (max-width: 479px) {
+    .mwp-css-nav_primary .instant-quote-btn {
+      width: auto;
+    }
+  }
+
+/* Portfolio Nav component (project pages): the arrows' script is in the site bundle (portfolio-arrows.js) */
+
+  /* images can't be dragged out of the page (all pages) */
+  img {
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+
+  /* Skip link (the link itself is in the Skip Link component, first in <body> on every page; its script is in the Site footer).
+   Hidden until keyboard focus. */
+  .mwp-skip-link {
+    position: fixed;
+    top: 0;
+    left: 1rem;
+    z-index: 2147483647;
+    padding: 0.75rem 1.25rem;
+    background: #000;
+    color: #fff;
+    font:
+      600 1rem/1.2 system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+    text-decoration: none;
+    border-radius: 0 0 0.5rem 0.5rem;
+    transform: translateY(-120%);
+    transition: transform 0.15s ease;
+  }
+  .mwp-skip-link:focus,
+  .mwp-skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid #ef8965;
+    outline-offset: 2px;
+  }
+  main[tabindex='-1']:focus,
+  [data-skip-target][tabindex='-1']:focus {
+    outline: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mwp-skip-link {
+      transition: none;
+    }
+  }
+
+/* Header phone + email: a bubble under the button (hover, or keyboard focus) shows the number or address with a Copy button; it is kept inside the screen at either edge. Replaces the old sliding label on hover. The bubble sits next to its link inside .contact-btn-wrapper, so Tab goes link, Copy, next link. */
+
+  .mwp-contact-tip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border-radius: 999px;
+    background-color: var(--raspberry, #d9466c);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.25rem);
+    pointer-events: none;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease,
+      visibility 0s linear 0.18s;
+  }
+  .mwp-contact-tip.is-on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease;
+  }
+  .mwp-contact-tip.is-above {
+    transform: translateY(0.25rem);
+  }
+  .mwp-contact-tip.is-above.is-on {
+    transform: none;
+  }
+  /* the pointer follows the button, even when the bubble is pushed in from an edge */
+  .mwp-contact-tip::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: var(--tip-arrow, 50%);
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 2px;
+    background-color: inherit;
+    transform: rotate(45deg);
+  }
+  .mwp-contact-tip.is-above::before {
+    top: auto;
+    bottom: -5px;
+  }
+  .mwp-contact-tip__text {
+    position: relative;
+  }
+  /* caps-only label: trimmed to the cap height so it sits in the middle of the pill (browsers without text-box just get line-height 1) */
+  .mwp-contact-tip__copy {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.85rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--coral, #ef8965);
+    color: #2b2b2b;
+    font: inherit;
+    font-size: 0.75rem;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-box: trim-both cap alphabetic;
+    cursor: pointer;
+  }
+  .mwp-contact-tip__copy:hover,
+  .mwp-contact-tip__copy:focus-visible {
+    background-color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mwp-contact-tip,
+    .mwp-contact-tip.is-on {
+      transition: none;
+    }
+  }

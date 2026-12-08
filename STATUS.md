@@ -7,6 +7,13 @@
 
 
 
+## 8 December 2026, 17:40 — Claude with Michael — Instant Estimate moved into the menu list, under Pricing (R-083)
+
+- **Changed:** Michael first asked for a two-column menu with the pricing call-to-action; after a mock-up, "it was too busy". Instead the existing Instant Estimate button now sits under Pricing at all sizes ("tablet and mobile can get the same treatnent"), at the links' size, in the sans-serif, with a larger square tricolour, slate arrow and halved corner radii ("much better. keep it"). Moved inside the SB Header component; sized with the button's **Menu** variant; no new classes. Fixed afterwards: arrow outside the button on phone (width cap), a flash on first open (menu script), tiny button on short desktop screens (a pricing rule in the Home CSS). Site footer loads `site.min.js@fb39d0e`, Home head `home.min.css@fb39d0e`. Published to staging only.
+- **Outputs:** commit fb39d0e.
+- **Checked how:** published staging, Chrome on the Mac Studio: 2044 px wide; 1366×700, 768 and 393 px wide in a frame; the button stays unseen until the open animation starts; project page (Farmer Norton) and Estimate page at 1366×700. Not checked by me: Safari, real phone or tablet (flash and arrow fixes). Evidence: verified (live). Acceptance: pending.
+- **Needs Michael:** try the menu on your iPhone; `git pull`; upload `dist/` to the mirror (`npx wrangler deploy`); Webflow backup.
+
 ## 8 December 2026, 17:05 — Claude with Michael — Easter egg on the top heart opens the terminal debug panel (R-190)
 
 - **Changed:** Michael asked for a coin-flip or spinning pixel on hover, and a centre coral pixel that wobbles, "degausses" and opens the Faulty Terminal debug panel. After a preview he chose spin C (coin flip) and the top heart only ("remove it from the contact section heart"). On the panel: "the debug panel stays" (so R-057 stays dropped). Mouse and keyboard only; no motion with reduced motion; no colour split in lite mode. New `src/home/heart-egg.js`. The fixed header now lets the mouse through its empty areas on Home (it covered the heart). Home footer loads `home.min.js@73ca1a1`; published to staging only.

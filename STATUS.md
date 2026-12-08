@@ -10,6 +10,7 @@
 ## 8 December 2026, 15:25 — Claude with Michael — Scroll catcher carries a coasting scroll into the bottom panel (R-083)
 - **Why:** Michael: "it's better but still catches". A gentle scroll halted about half a screen short, paused about half a second, then was restarted by the settle step.
 - **Changed:** a section with `data-snap-ahead` (only `.about-section.bottom`) now takes over a slowing scroll that would run out inside its zone, starting at the incoming speed. Other sections are unchanged. Michael: "Ok go for it. ... We'll take this one last stab".
+- **Checked how:** published staging, desktop Chrome, 2044×1029, simulated scrolls traced every 0.1s. Gentle and strong coasting scrolls from 0.8 to 2 screens out ran into the panel without stopping; upward scrolls were left alone. A stepped mouse wheel still pauses before gliding in. Not judged on a real trackpad. State: built, verified (live); acceptance pending.
 - **If it still isn't right:** he may revert. Before today the bottom interaction ran `top 65%` to `bottom -10%` and the site script was `@2199045`.
 
 ## 8 December 2026, 15:20 — Claude with Michael — About and pricing scroll pacing (R-083)

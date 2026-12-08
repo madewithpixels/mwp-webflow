@@ -1,6 +1,7 @@
 // Scroll magnet (desktop): sections with the attribute data-snap catch a downward scroll at their start, keeping its speed
 // and absorbing the trackpad's leftover coasting; a slow scroll that stops just short of (or just past) a start glides the
 // last bit. data-snap="" catches at the top; a number lands that many screen heights in (data-snap="1").
+// data-snap-ahead="0.9" gives one section its own settle zone before it (screen heights) in place of the Tuning default.
 // Off for reduced motion and while the menu is open; menu jumps are never caught.
 (function () {
   'use strict';
@@ -39,14 +40,17 @@
     return desktop.matches && !reduce.matches && !(l && l.isStopped);
   }
   function starts() {
-    // absolute scroll position of each data-snap section's start (a GSAP pin's .pin-spacer if it has one)
+    // absolute scroll position (y) and settle zone (ahead) of each data-snap section's start (a GSAP pin's .pin-spacer if it has one)
     var out = [];
     document.querySelectorAll('[data-snap]').forEach(function (el) {
       if (!el.offsetHeight) return; // hidden at this breakpoint
       var p = el.parentElement,
         h = p && p.classList.contains('pin-spacer') ? p : el;
       var at = parseFloat(el.getAttribute('data-snap')) || 0; // optional: land this many screen heights INTO the section
-      out.push(window.scrollY + h.getBoundingClientRect().top + at * window.innerHeight);
+      out.push({
+        y: window.scrollY + h.getBoundingClientRect().top + at * window.innerHeight,
+        ahead: parseFloat(el.getAttribute('data-snap-ahead')) || AHEAD,
+      });
     });
     return out;
   }
@@ -58,7 +62,8 @@
       target = l.targetScroll;
     if (!(target > x + 1)) return; // only while heading down
     var hit = null;
-    starts().forEach(function (s) {
+    starts().forEach(function (snap) {
+      var s = snap.y;
       if (x < s - 1 && target > s + 1 && (hit === null || s < hit)) hit = s;
     });
     if (hit === null) return;
@@ -140,10 +145,11 @@
     var vh = window.innerHeight,
       y = window.scrollY,
       best = null;
-    starts().forEach(function (s) {
+    starts().forEach(function (snap) {
+      var s = snap.y;
       var top = s - y; // the section start, measured from the screen top
       var startedAbove = startY < s - 2; // never pull someone back who was already inside the section
-      if (startedAbove && top <= AHEAD * vh && top >= -PAST * vh && Math.abs(top) > 2) {
+      if (startedAbove && top <= snap.ahead * vh && top >= -PAST * vh && Math.abs(top) > 2) {
         if (best === null || Math.abs(top) < Math.abs(best)) best = top;
       }
     });

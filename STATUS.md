@@ -7,6 +7,13 @@
 
 
 
+## 8 December 2026, 15:20 — Claude with Michael — About and pricing scroll pacing (R-083)
+- **Changed, at Michael's direction:** About first half cut by a quarter (Tuning: Top Hold 0.86, Top Sweep 1.32, Marquee Length 0.75). "About Section Bottom" interaction now `top 55%` to `bottom 24%` (was `top 65%` to `bottom -10%`). "Pricing Section Desktop" pin ends `bottom -325%` (was -300%), with the push-out and CTA steps 0.219 units later, so the finished cards hold about 0.5 screen; Pricing Shapes Drop End 0.1435, Form End 0.3061, Card Stagger 0.0239.
+- **Scroll catcher:** the bottom panel could stop partway in. New optional attribute `data-snap-ahead` gives one section its own settle zone; set to 0.9 on `.about-section.bottom` ("let's go with your suggestions"). Other sections keep 0.35.
+- **Outputs:** `src/site/scroll-magnet.js`, built site script, Site footer pin, the attribute in Webflow.
+- **Checked how:** staging, desktop Chrome, simulated wheel scrolls (see the next entry or the chat for the result). Not judged on a real trackpad.
+- **Needs Michael:** try it on his trackpad, take a backup, `git pull`, then `npx wrangler deploy` for the mirror.
+
 ## 8 December 2026, 14:55 — Claude with Michael — About section scroll lengths in Tuning variables (R-083)
 - **Changed:** Michael wants to retune the About scroll pacing by hand (approved: "yes."). Three lengths were fixed numbers in `src/home/about-sequence.js`; they now come from the Webflow "Tuning" variables `About Top Hold screens` (1.15), `About Top Sweep screens` (1.76) and `About Marquee Length` (1). The sweep is now counted in screen heights, not 1.1 x screen width: the same at 1440x900, shorter on wider windows.
 - **Outputs:** the three variables; `src/home/about-sequence.js`; built home script; Home footer pin.

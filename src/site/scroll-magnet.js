@@ -1,8 +1,6 @@
 // Scroll magnet (desktop): sections with the attribute data-snap catch a downward scroll at their start, keeping its speed
 // and absorbing the trackpad's leftover coasting; a slow scroll that stops just short of (or just past) a start glides the
 // last bit. data-snap="" catches at the top; a number lands that many screen heights in (data-snap="1").
-// data-snap-ahead="0.9" gives one section its own settle zone before it (screen heights) in place of the Tuning default.
-// Such a section also takes over a coasting scroll that would run out inside that zone, so it never stops and restarts.
 // Off for reduced motion and while the menu is open; menu jumps are never caught.
 (function () {
   'use strict';
@@ -32,34 +30,6 @@
     lastWheel = 0,
     lastDelta = 0,
     glideDone = true;
-  var coast = { last: 0, peak: 0, falls: 0, t: 0 }; // the wheel's recent downward deltas
-  var prevX = 0,
-    prevT = 0;
-
-  // Has the push finished? Trackpad coasting only ever slows; a mouse wheel's equal notches never count.
-  function trackCoast(d) {
-    var now = performance.now();
-    if (d <= 0 || now - coast.t > 200) {
-      coast.peak = 0;
-      coast.falls = 0;
-    } else if (d > coast.last * 1.2 + 2) {
-      coast.falls = 0;
-    } else if (d < coast.last) {
-      coast.falls++;
-    }
-    coast.peak = Math.max(coast.peak, d);
-    coast.last = d;
-    coast.t = now;
-  }
-  function coasting() {
-    return coast.falls >= 4 && coast.last < coast.peak * 0.6;
-  }
-  // From the incoming speed (m = start slope, 0 to 3) to a standstill, with no jump in speed.
-  function carryEase(m) {
-    return function (t) {
-      return m * t + (3 - 2 * m) * t * t + (m - 2) * t * t * t;
-    };
-  }
 
   function easeOut(t) {
     return 1 - Math.pow(1 - t, 3);
@@ -69,57 +39,34 @@
     return desktop.matches && !reduce.matches && !(l && l.isStopped);
   }
   function starts() {
-    // absolute scroll position (y) and settle zone (ahead) of each data-snap section's start (a GSAP pin's .pin-spacer if it has one)
+    // absolute scroll position of each data-snap section's start (a GSAP pin's .pin-spacer if it has one)
     var out = [];
     document.querySelectorAll('[data-snap]').forEach(function (el) {
       if (!el.offsetHeight) return; // hidden at this breakpoint
       var p = el.parentElement,
         h = p && p.classList.contains('pin-spacer') ? p : el;
       var at = parseFloat(el.getAttribute('data-snap')) || 0; // optional: land this many screen heights INTO the section
-      var own = parseFloat(el.getAttribute('data-snap-ahead')) || 0;
-      out.push({
-        y: window.scrollY + h.getBoundingClientRect().top + at * window.innerHeight,
-        ahead: own || AHEAD,
-        carry: own > 0,
-      });
+      out.push(window.scrollY + h.getBoundingClientRect().top + at * window.innerHeight);
     });
     return out;
   }
 
   // ---- 1. CATCH ----
   function onLenisScroll(l) {
-    var now = performance.now(),
-      speed = now > prevT && now - prevT < 100 ? ((l.animatedScroll - prevX) / (now - prevT)) * 1000 : 0; // px per second
-    prevX = l.animatedScroll;
-    prevT = now;
     if (!CATCH || !armed || absorbing || gliding || !active()) return;
     var x = l.animatedScroll,
       target = l.targetScroll;
     if (!(target > x + 1)) return; // only while heading down
-    var hit = null,
-      early = null,
-      list = starts();
-    list.forEach(function (snap) {
-      var s = snap.y;
+    var hit = null;
+    starts().forEach(function (s) {
       if (x < s - 1 && target > s + 1 && (hit === null || s < hit)) hit = s;
     });
-    // carry: coasting that would run out inside a data-snap-ahead zone is taken in while still moving
-    if (hit === null && speed > 0 && coasting()) {
-      list.forEach(function (snap) {
-        var s = snap.y;
-        if (snap.carry && x < s - 1 && target >= s - snap.ahead * window.innerHeight) {
-          if (early === null || s < early) early = s;
-        }
-      });
-      hit = early;
-    }
     if (hit === null) return;
     // keep the incoming speed: an ease-out curve starts at 3 x (distance / time), so pick the time that matches
     var dist = hit - x,
-      v = early === null ? Math.abs(l.velocity || 0) * 60 : speed; // px per second
+      v = Math.abs(l.velocity || 0) * 60; // px per second
     var dur = v > 1 ? (3 * dist) / v : MAX_GLIDE; // seconds
     dur = Math.min(MAX_GLIDE, Math.max(MIN_GLIDE, dur));
-    var ease = early === null ? easeOut : carryEase(Math.min(3, (v * dur) / dist));
     armed = false;
     absorbing = true;
     glideDone = false;
@@ -140,7 +87,7 @@
     }
     l.scrollTo(hit, {
       duration: dur,
-      easing: ease,
+      easing: easeOut,
       force: true,
       onComplete: function () {
         glideDone = true;
@@ -182,7 +129,6 @@
       }
       armed = true;
       gliding = false;
-      trackCoast(e.deltaY);
     },
     { passive: false, capture: true },
   );
@@ -194,11 +140,10 @@
     var vh = window.innerHeight,
       y = window.scrollY,
       best = null;
-    starts().forEach(function (snap) {
-      var s = snap.y;
+    starts().forEach(function (s) {
       var top = s - y; // the section start, measured from the screen top
       var startedAbove = startY < s - 2; // never pull someone back who was already inside the section
-      if (startedAbove && top <= snap.ahead * vh && top >= -PAST * vh && Math.abs(top) > 2) {
+      if (startedAbove && top <= AHEAD * vh && top >= -PAST * vh && Math.abs(top) > 2) {
         if (best === null || Math.abs(top) < Math.abs(best)) best = top;
       }
     });

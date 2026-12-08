@@ -7,6 +7,10 @@
 
 
 
+## 8 December 2026, 15:31 — Claude with Michael — Bottom panel changes reverted (R-083)
+- **Changed:** Michael: "revert". "About Section Bottom" is back to `top 65%` to `bottom -10%`; Site footer back to `site.min.js@2199045`; `data-snap-ahead` removed from the panel; `scroll-magnet.js` restored. This supersedes the two entries below as far as the bottom panel and scroll catcher go. The About first half (0.86 / 1.32 / 0.75) and the longer pricing card hold stay.
+- **Still open:** the bottom panel's pace ("too short") and the pricing CTA ("too short") from Michael's list.
+
 ## 8 December 2026, 15:25 — Claude with Michael — Scroll catcher carries a coasting scroll into the bottom panel (R-083)
 - **Why:** Michael: "it's better but still catches". A gentle scroll halted about half a screen short, paused about half a second, then was restarted by the settle step.
 - **Changed:** a section with `data-snap-ahead` (only `.about-section.bottom`) now takes over a slowing scroll that would run out inside its zone, starting at the incoming speed. Other sections are unchanged. Michael: "Ok go for it. ... We'll take this one last stab".

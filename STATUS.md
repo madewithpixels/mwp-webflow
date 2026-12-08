@@ -7,6 +7,14 @@
 
 
 
+## 8 December 2026, 17:05 — Claude with Michael — Easter egg on the top heart opens the terminal debug panel (R-190)
+
+- **Changed:** Michael asked for a coin-flip or spinning pixel on hover, and a centre coral pixel that wobbles, "degausses" and opens the Faulty Terminal debug panel. After a preview he chose spin C (coin flip) and the top heart only ("remove it from the contact section heart"). On the panel: "the debug panel stays" (so R-057 stays dropped). Mouse and keyboard only; no motion with reduced motion; no colour split in lite mode. New `src/home/heart-egg.js`. The fixed header now lets the mouse through its empty areas on Home (it covered the heart). Home footer loads `home.min.js@73ca1a1`; published to staging only.
+- **Outputs:** commit 73ca1a1.
+- **Checked how:** published staging, Chrome on the Mac Studio, 2044 px wide: the centre pixel opens and closes the panel. Before publishing, the same code run on the staging page: pixels flip, Enter opens and closes the panel, the seven menu links, phone and email are still clickable, Contact heart untouched. Not checked: Safari, phone, tablet. Evidence: verified (live). Acceptance: pending.
+- **Still open:** R-190 also asks for a fixed font colour in the panel; nothing was changed in the panel itself.
+- **Needs Michael:** try it on staging; `git pull`; Webflow backup.
+
 ## 8 December 2026, 16:45 — Claude with Michael — 1px drop on the raspberry separator segment fixed (R-083)
 
 - **Changed:** in "Separator Grow In", the Rasp step was not limited to its own separator, so it left a transform on the raspberry segment of every separator on Home. Now limited **within** the same separator as Coral and Teal. Published to staging only.

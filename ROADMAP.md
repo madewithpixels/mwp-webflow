@@ -736,12 +736,13 @@ Related: R-035 (marquee typography), R-098 (gap above the pricing cards), R-032,
 **Note:** R-019 built this and it has stopped working; find what changed (anchors, R-195, the transition, or Lenis). Related: R-019, R-198.
 
 ### R-190 · Let's make the centre coral pixel in the heart a link that launches the FT debug panel (with fixed font colour)
-**State:** done (ticked complete in boss 20 November 2026; recorded in the roadmap review, 24 November 2026) · **Evidence:** none · **Acceptance:** accepted (boss tick, 20 November 2026)
+**State:** done (ticked complete in boss 20 November 2026; recorded in the roadmap review, 24 November 2026) · **Evidence:** verified (live; heart part only, 8 December 2026) · **Acceptance:** accepted (boss tick, 20 November 2026)
 **Review (Michael, roadmap review 24 November 2026):** decided: the heart's centre pixel opens the Faulty Terminal debug panel (so R-057 is dropped).
 **Task:** 43612489 in your boss list
 **From:** your task list, added 20 November 2026 (brief #590).
 **Done when:** clicking the centre coral pixel of the heart logo opens the Faulty Terminal debug panel, whose font colour is a fixed readable one, on published staging. (inferred — confirm)
 **Note:** Which heart (header or page) and whether it is for you only or everyone isn't said (inferred — confirm); recommend it is hidden from visitors in effect, since it is a developer tool. Related: R-189, R-191.
+**Progress (8 December 2026):** built as an easter egg on the top (hero) heart only, mouse and keyboard: other pixels coin-flip on hover, the centre one wobbles and degausses, and a click opens or closes the panel (`src/home/heart-egg.js`). The panel's font colour was not changed. The 8 December build has no verdict from you yet; the acceptance above is the earlier boss tick.
 
 ### R-195 · The pixel heart to testi-wall bubble anim is wild - can it be toned down? The quote mark to bubble is fine.
 **State:** done (ticked complete in boss 20 November 2026; recorded in the roadmap review, 24 November 2026) · **Evidence:** none · **Acceptance:** accepted (boss tick, 20 November 2026)
@@ -1655,7 +1656,7 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Note:** you chose a second small set swapped by script, rather than one smaller set for everyone, because a smaller set would look soft on a retina desktop at the wall's 1.6x exit scale. The existing mapping is in the compressed asset map in the project notes (`<name>-wall.webp`). The repo grows by about 100 small images (an estimate of roughly a megabyte or two in all). The workspace can't reach Webflow's CDN, so the source images come through the browser pane or from your own files. Full detail: `docs/perf-and-stability-brief.md`.
 
 ### R-057 · Set debugPanel: false in FaultyTerminalConfig
-**State:** dropped (Michael, roadmap review 24 November 2026: superseded by R-190: the debug panel stays, opened from the heart's centre pixel) · **Evidence:** none · **Acceptance:** n/a
+**State:** dropped (Michael, roadmap review 24 November 2026: superseded by R-190: the debug panel stays, opened from the heart's centre pixel; confirmed by Michael, 8 December 2026: "the debug panel stays") · **Evidence:** none · **Acceptance:** n/a
 **Task:** 43612273 in your boss list
 **From:** your task list (Launch prep).
 

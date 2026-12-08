@@ -7,6 +7,13 @@
 
 
 
+## 8 December 2026, 14:55 — Claude with Michael — About section scroll lengths in Tuning variables (R-083)
+- **Changed:** Michael wants to retune the About scroll pacing by hand (approved: "yes."). Three lengths were fixed numbers in `src/home/about-sequence.js`; they now come from the Webflow "Tuning" variables `About Top Hold screens` (1.15), `About Top Sweep screens` (1.76) and `About Marquee Length` (1). The sweep is now counted in screen heights, not 1.1 x screen width: the same at 1440x900, shorter on wider windows.
+- **Outputs:** the three variables; `src/home/about-sequence.js`; built home script; Home footer pin.
+- **Checked how:** staging check after publishing, desktop Chrome.
+- **Still open:** bottom panel and pricing CTA lengths.
+- **Needs Michael:** set the numbers, publish to staging, take a backup.
+
 ## 8 December 2026, 13:00 — Claude with Michael — iOS Safari toolbar flash at the end of the wipe (R-083)
 - **Changed:** Michael reported a brief flash behind Safari's toolbar (iOS 27.2.1) at the end of the wipe ("fix it"). His screen recording showed the teal layer, not slate: the layer elements were left on the page for an instant after the transition. They are now invisible, and the colour is painted only on the transition's copies. Same movement.
 - **Also:** Michael is adding his `Project Body` class (DarkGrey) to the Body of each project page, to stop slate showing behind the toolbar during the wipe.

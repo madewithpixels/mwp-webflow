@@ -23,10 +23,11 @@
 
       function measureSequence(height) {
         if (!sequence || !wipePhase || !maskPhase) return;
-        readDistance = height * 1.15;
-        wipeDistance = panel.clientWidth * 1.1;
-        // mask phase scroll distance = the heading's width
-        textDistance = heading.getBoundingClientRect().width;
+        // lengths come from the Webflow "Tuning" variables (hold and sweep in screen heights)
+        readDistance = height * MWP.tune('about-top-hold-screens', 1.15);
+        wipeDistance = height * MWP.tune('about-top-sweep-screens', 1.76);
+        // mask (marquee) phase scroll distance = the heading's width x "About Marquee Length"
+        textDistance = heading.getBoundingClientRect().width * MWP.tune('about-marquee-length', 1);
         const total = height + readDistance + wipeDistance + textDistance;
         wipePhase.style.top = readDistance + 'px';
         wipePhase.style.height = wipeDistance + 'px';

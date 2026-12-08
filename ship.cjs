@@ -51,5 +51,9 @@ const files = ['site.min.js', 'home.min.js'];
     }
     console.log(`  ${f}: ${ok ? 'served' : 'NOT served yet (try the address in a browser in a minute)'}`);
   }
+  // Cloudflare mirror (fallback for the stylesheets): upload dist/ so it matches what was just pushed. A failure here never stops the ship.
+  console.log('\nUpdating the Cloudflare mirror...');
+  const cf = spawnSync('npx', ['--yes', 'wrangler@4', 'deploy'], { stdio: 'inherit' });
+  console.log(cf.status === 0 ? '  mirror updated' : '  mirror NOT updated (run "npx wrangler login" once, then "npx wrangler deploy"); the push and jsDelivr are fine');
   console.log(`\nCommit id: ${hash}\n\nSite footer tag:\n<script defer src="${base}/site.min.js"></script>\n\nHome footer tag:\n<script defer src="${base}/home.min.js"></script>\n\nTell Claude "${hash}" and it will switch the tags on staging and test.`);
 })();

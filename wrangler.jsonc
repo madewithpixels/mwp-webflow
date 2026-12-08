@@ -1,0 +1,7 @@
+{
+  // Cloudflare mirror of dist/ (fallback if jsDelivr is down). Deployed by "npm run ship" after the push.
+  "name": "mwp-webflow",
+  "account_id": "869e7e408b10dce7ee9620c38abbc315",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}

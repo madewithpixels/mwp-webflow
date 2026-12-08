@@ -7,6 +7,12 @@
 
 
 
+## 8 December 2026, 16:35 — Claude with Michael — Pricing starts later, holds longer; arrow stays slate (R-083)
+
+- **Changed:** Michael asked for the About bottom panel to be seen leaving, a longer beat on the pricing call-to-action without the roll-back, and a slate arrow. Pricing sequence starts ¾ screen later (new Tuning variable Pricing Shapes Start); call-to-action holds ½ screen more; pin 5¾ → 7 screens ("Pricing Section Desktop" end `bottom -450%`, actions shifted). Scroll catcher now finds the point where the pin lets go, so it catches there instead of pulling back. Arrow: Slate on the existing Grad Arrow Wrapper XXL class.
+- **Checked how:** to follow after publishing.
+- **Needs Michael:** try it on staging; `git pull`; Webflow backup.
+
 ## 8 December 2026, 16:05 — Claude with Michael — Marquee sweep has its own colour (R-083)
 - **Changed:** Michael chose #27434a, "yes". New Palette variable "Marquee Sweep" (`--marquee-sweep`); the sweep and the reduced-motion marquee background use it. Removed the unused angled exit mask. Home head now loads the new `home.min.css`.
 - **Needs Michael:** `git pull`, then `npx wrangler deploy` for the mirror; take a Webflow backup.

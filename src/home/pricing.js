@@ -1,7 +1,8 @@
 /* Pricing desktop colour shapes (was Home footer inline script). Cut unchanged. */
   // Pricing (desktop): scroll-tied colour shapes; text and CTA are the native "Pricing Section Desktop" interaction
   (function () {
-    var DROP_END = MWP.tune('pricing-shapes-drop-end', 0.15),
+    var START = MWP.tune('pricing-shapes-start', 0), // hold before the first card drops (share of the pin)
+      DROP_END = MWP.tune('pricing-shapes-drop-end', 0.15),
       FORM_END = MWP.tune('pricing-shapes-form-end', 0.32),
       CARD_STAGGER = MWP.tune('pricing-card-stagger', 0.025); // per-card delay
     var INNER_VW = MWP.tune('pricing-inner-inset-vw', 3),
@@ -118,7 +119,7 @@
       // +2px so nothing peeks out
       var bh = (blocks[0] ? blocks[0].getBoundingClientRect().height : vh) + 2;
       blocks.forEach(function (bl, i) {
-        var q = p - i * CARD_STAGGER;
+        var q = p - START - i * CARD_STAGGER;
         var a = ease(clamp(q / DROP_END));
         var b = ease(clamp((q - DROP_END) / (FORM_END - DROP_END)));
         if (reduce.matches) {

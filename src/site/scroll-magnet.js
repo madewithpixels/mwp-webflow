@@ -45,8 +45,16 @@
       if (!el.offsetHeight) return; // hidden at this breakpoint
       var p = el.parentElement,
         h = p && p.classList.contains('pin-spacer') ? p : el;
+      // an element INSIDE a pinned section is caught where the pin lets go (while pinned its own position just follows the scroll)
+      var held = 0,
+        spacer = h === el && el.closest('.pin-spacer');
+      if (spacer && spacer.firstElementChild) {
+        var pinned = spacer.firstElementChild;
+        h = spacer;
+        held = spacer.offsetHeight - pinned.offsetHeight + el.getBoundingClientRect().top - pinned.getBoundingClientRect().top;
+      }
       var at = parseFloat(el.getAttribute('data-snap')) || 0; // optional: land this many screen heights INTO the section
-      out.push(window.scrollY + h.getBoundingClientRect().top + at * window.innerHeight);
+      out.push(window.scrollY + h.getBoundingClientRect().top + held + at * window.innerHeight);
     });
     return out;
   }

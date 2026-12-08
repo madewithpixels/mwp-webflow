@@ -160,7 +160,7 @@
       if (window.scrollY > window.innerHeight * THRESH || location.hash) on();
     }
     if (back && saved > window.innerHeight * THRESH) on(); // as early as possible
-    check();
+    if (location.hash) on(); // parse time: no scrollY read here (it forces a layout); DOMContentLoaded, load and pageshow run the full check
     ['DOMContentLoaded', 'load', 'pageshow'].forEach(function (t) {
       addEventListener(t, check);
     });

@@ -7,6 +7,13 @@
 
 
 
+## 8 December 2026, 17:47 — Claude with Michael — Bevel on the contact button's hover and focus (R-083)
+
+- **Changed:** Michael: "add a slight bevel to the Get in touch button hover and focus state in the contact form - I've already done the resting state". Top edge on hover and focus is now a lighter raspberry; new Palette variable "Raspberry Light" (`--raspberry-light`, the style tool flattens a colour mix written directly). Resting state untouched. Published to staging only. Michael also deployed the mirror (version 0840b2f7) and pulled with boss's roadmap-order commit on top.
+- **Checked how:** published staging CSS read in Chrome; look previewed on staging before publishing, desktop only. On keyboard focus Chrome's default outline largely hides the bevel (left as is). Evidence: verified (live). Acceptance: pending.
+- **Needs Michael:** try the menu and this button on your iPhone; Webflow backup; `git pull`.
+- **Next useful action:** Michael, at the end of the session: "We're 10 tasks from Launch. That will be our next session".
+
 ## 8 December 2026, 17:40 — Claude with Michael — Instant Estimate moved into the menu list, under Pricing (R-083)
 
 - **Changed:** Michael first asked for a two-column menu with the pricing call-to-action; after a mock-up, "it was too busy". Instead the existing Instant Estimate button now sits under Pricing at all sizes ("tablet and mobile can get the same treatnent"), at the links' size, in the sans-serif, with a larger square tricolour, slate arrow and halved corner radii ("much better. keep it"). Moved inside the SB Header component; sized with the button's **Menu** variant; no new classes. Fixed afterwards: arrow outside the button on phone (width cap), a flash on first open (menu script), tiny button on short desktop screens (a pricing rule in the Home CSS). Site footer loads `site.min.js@fb39d0e`, Home head `home.min.css@fb39d0e`. Published to staging only.

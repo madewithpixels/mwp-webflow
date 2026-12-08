@@ -11,10 +11,13 @@ The Webflow page boxes hold almost no code now. The custom JavaScript is built f
 | Site settings, header (registered script) | `perf.min.js` (MWPPerf), its own bundle, runs first | `src/perf/` |
 | Site footer | `site.min.js`, every page | `src/site/` |
 | Home page footer | `home.min.js`, Home only | `src/home/` |
+| Site settings, header (custom code) | `site.min.css`, every page (a stylesheet link) | `src/site/index.css` |
+| Home page, header (custom code) | `home.min.css`, Home only (a stylesheet link) | `src/home/index.css` |
 
 Each tag is pinned to a commit id, for example `.../mwp-webflow@4d73d91/dist/home.min.js`. Never use `@latest` or a branch name. A new commit id means a new
-address, so jsDelivr and browsers never serve a stale file. The pre-paint scripts (arrival cover, page wipe head, logo hide) and all the CSS stay inline in
-the Webflow boxes on purpose, because they must run before first paint.
+address, so jsDelivr and browsers never serve a stale file. The pre-paint scripts (arrival cover, page wipe head, logo hide) stay inline in
+the Webflow boxes on purpose, because they must run before first paint. The two stylesheets are pinned the same way (to the commit that last changed the
+CSS, which can be older than the script pins).
 
 The heatmap/clickmap tool is built separately with Codex. Its loader stays in the Site footer. The hook lines inside `folio-preview.js`, `scroll-magnet.js` and
 `scroll-order-and-menu-jump.js` (`MWPMaps`, `mwp:scroll-motion`, `mwp:navigation-jump`) are carried across unchanged: do not edit them.
@@ -38,6 +41,24 @@ ship.cjs       build, commit, push and print the new tags
 
 A bundle is any folder in `src/` with an `index.js` and/or `index.css`. The index file lists, in order, which files go in (`import './ticker.js';`).
 The order is the run order. To add a script: put the file in the folder and add one line to the index.
+
+## The Cloudflare mirror (fallback if jsDelivr is down)
+
+The two stylesheets are render-blocking, so if jsDelivr failed the page would load unstyled. A copy of `dist/` is therefore kept on Cloudflare at
+`https://mwp-webflow.madewithpixels.workers.dev` (a Worker named `mwp-webflow` that only serves static files; config in `wrangler.jsonc`).
+
+- **How the fallback works:** each stylesheet link in Webflow has an `onerror` that, if the jsDelivr file does not load, switches the link to the same file on
+  the mirror. The scripts have no fallback (only the stylesheets do).
+- **Keeping it current:** `npm run ship` uploads `dist/` to the mirror after the push and the jsDelivr check, and prints "mirror updated". If it prints
+  "mirror NOT updated", the push is still fine: run `npx wrangler deploy` yourself.
+- **First time on a new Mac, or if it asks you to sign in:** run `npx wrangler login` once and approve it in the browser.
+- **It serves the latest build, not a pinned commit.** The Webflow links stay pinned to a commit, so if you change CSS and ship but have not yet moved the
+  pin in Webflow, the fallback copy is slightly newer than the page expects. Fine for a fallback; move the pins promptly.
+- **Check it works:** open `https://mwp-webflow.madewithpixels.workers.dev/site.min.css` in a browser; you should see the minified stylesheet.
+- **Test the fallback itself:** in the browser console on a staging page, add a stylesheet link with a wrong jsDelivr commit id and the same `onerror`; it should
+  switch to the mirror address and load.
+- **If the mirror ever needs recreating:** Cloudflare dashboard, Workers & Pages, Create application, Upload your static files, name `mwp-webflow`, upload the
+  `dist` folder (the stylesheets are all that matters), or just run `npx wrangler deploy` here.
 
 ## Set-up (once)
 
@@ -63,7 +84,7 @@ Things to know:
 
 1. Edit in `src/`. Check it with `npm run dev` and `?local`.
 2. In Terminal, in this folder: `npm run ship -- "what changed"`
-   It builds, commits everything, pushes, waits until jsDelivr serves the files, and prints the commit id and the exact tag lines.
+   It builds, commits everything, pushes, waits until jsDelivr serves the files, updates the Cloudflare mirror, and prints the commit id and the exact tag lines.
 3. Put the new commit id into the Site footer tag and/or the Home footer tag in Webflow (or tell Claude the id and it switches them), publish to staging, and test.
 4. Only publish to the live domain once staging has been checked on Safari (Mac, iPad) and a trackpad.
 
@@ -78,7 +99,8 @@ Manual alternative to `ship`: `npm run build`, then `git add -A`, `git commit -m
 | `npm run build` | Builds everything once into `dist/` (clears `dist/` first) |
 | `npm run watch` | Rebuilds each time you save a file in `src/` (no server) |
 | `npm run dev` | `watch` plus the local server on port 5173 |
-| `npm run ship -- "message"` | Build, commit, push, wait for jsDelivr, print the tags |
+| `npm run ship -- "message"` | Build, commit, push, wait for jsDelivr, update the Cloudflare mirror, print the tags |
+| `npx wrangler deploy` | Upload `dist/` to the Cloudflare mirror by hand |
 
 ## Staging-only tools
 

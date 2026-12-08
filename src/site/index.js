@@ -10,6 +10,7 @@ import './menu-leave.js';
 import './menu-links-off-home.js';
 import './project-swipe.js';
 import './skip-link.js';
+import './split-text-aria.js';
 import './contact-bubble.js';
 import './portfolio-arrows.js';
 import './page-wipe-core.js';

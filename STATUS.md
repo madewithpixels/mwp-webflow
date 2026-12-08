@@ -7,6 +7,13 @@
 
 
 
+## 8 December 2026, 12:10 — Claude with Michael — Single-pass wipe between project pages (R-083)
+- **Changed:** project arrows and swipe now make one sweep (cross-document view transition): raspberry, coral and teal, 1.5 screens wide, 0.9s, the new project appearing behind its middle. Look in `src/site/index.css`, click half in `src/site/page-wipe-click.js`. A small `pagereveal` hook stays inline in the Site head (it must run before first paint), plus two `mwp-single` lines in the Home to Estimate transition script. Browsers without support keep the old two-part wipe.
+- **Michael:** of the first trial, "it works", then asked for no charcoal, a wider sweep, and the code in the jsDelivr deployment; "yes commit, push and publish".
+- **Checked how:** see the project notes; this entry was written before the release was tested on staging.
+- **Still open:** phone, tablet, Safari, Firefox, reduced motion. The Cloudflare mirror still has the previous stylesheet.
+- **Needs Michael:** check and back up; `git pull`, then `npx wrangler deploy`.
+
 ## 2 December 2026 (late night) — Claude with Michael — Colour lab loader added to the site (R-228)
 - **Changed:** registered inline script **MWPLab 1.0.0** applied in the site footer (the only change in Webflow). It loads `dist/lab.min.js` from jsDelivr, pinned to commit `282afdc`, and only on a `*.webflow.io` host with `?lab` or the session flag. Inert on the live domain. Michael's site code boxes, MWPPerf and TunerLoader were not touched.
 - **Checked how:** the pinned URL serves the new file (pop-out strings present, overlay gone; checked by reading it, not by hash: my shell and Chrome link couldn't reach jsDelivr). Not yet seen running on staging.

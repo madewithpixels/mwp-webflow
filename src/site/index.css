@@ -302,3 +302,66 @@ html.lenis body {
   transition-duration: 1ms;
   transition-behavior: allow-discrete;
 }
+
+/* Single-pass wipe, project arrows and swipe: one band of raspberry, coral and teal, 1.5 screens wide, crosses once. The old
+   project is ahead of it, the new one appears behind its middle. The band element and html[data-mwp-single] come from the
+   pagereveal hook in the Site head; the click half is page-wipe-click.js. The element is one screen wide and scaled up,
+   because a snapshot of anything wider than the screen can be cropped. */
+.mwp-bars {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  z-index: 2147483647;
+  pointer-events: none;
+  view-transition-name: mwp-bars;
+}
+html[data-mwp-single='next'] .mwp-bars {
+  background: linear-gradient(to right, var(--raspberry) 33.333%, var(--coral) 0 66.667%, var(--teal) 0);
+}
+html[data-mwp-single='prev'] .mwp-bars {
+  background: linear-gradient(to left, var(--raspberry) 33.333%, var(--coral) 0 66.667%, var(--teal) 0);
+}
+html[data-mwp-single]::view-transition-group(root),
+html[data-mwp-single]::view-transition-group(mwp-bars),
+html[data-mwp-single]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-mwp-single]::view-transition-new(root),
+html[data-mwp-single]::view-transition-new(mwp-bars) {
+  mix-blend-mode: normal;
+  transform-origin: 0 0;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+}
+html[data-mwp-single='next']::view-transition-new(root) {
+  animation-name: mwp-reveal-next;
+}
+html[data-mwp-single='next']::view-transition-new(mwp-bars) {
+  animation-name: mwp-bars-next;
+}
+html[data-mwp-single='prev']::view-transition-new(root) {
+  animation-name: mwp-reveal-prev;
+}
+html[data-mwp-single='prev']::view-transition-new(mwp-bars) {
+  animation-name: mwp-bars-prev;
+}
+@keyframes mwp-bars-next {
+  from { transform: translateX(100vw) scaleX(1.5); }
+  to { transform: translateX(-150vw) scaleX(1.5); }
+}
+@keyframes mwp-reveal-next {
+  from { clip-path: inset(0 0 0 175vw); }
+  to { clip-path: inset(0 0 0 -75vw); }
+}
+@keyframes mwp-bars-prev {
+  from { transform: translateX(-150vw) scaleX(1.5); }
+  to { transform: translateX(100vw) scaleX(1.5); }
+}
+@keyframes mwp-reveal-prev {
+  from { clip-path: inset(0 175vw 0 0); }
+  to { clip-path: inset(0 -75vw 0 0); }
+}

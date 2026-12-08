@@ -458,14 +458,6 @@
 **Done when:** the changes you want to the performance (lite/low) version are made and checked on a weak device, on published staging. (inferred — confirm)
 **Note:** 'Perf-list' read as the Perf-Lite version and its stylesheet (typo, inferred — confirm); what to tweak isn't said, so ask or list candidates (R-157, R-149). Related: R-102, R-123.
 
-### R-174 · Estimate page
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-173 (pricing in the estimator), R-199 (remove the start-button-to-steps-bar animation), R-171 (hero: heart logo top right and smaller, no intro text, Q&A above the fold; in progress) and R-224 (assessment, CTA buttons and forms).
-**Task:** 43612497 in your boss list
-**From:** your task list, added 20 November 2026 (brief #590).
-**Done when:** a list of what's needed on the estimate page is agreed with Michael and each part written as its own item. (inferred — confirm)
-**Note:** The task is just 'Estimate page' (a heading, or unfinished), so I haven't guessed the work. Nearby items: R-171, R-172, R-173, R-199.
-
 ### R-164 · Add more logos to the brand carousel. Make them all white SVG's
 **State:** planned · **Evidence:** none · **Acceptance:** pending
 **Review (Michael, roadmap review 24 November 2026):** still wanted (in progress in boss).
@@ -481,6 +473,14 @@
 **From:** your task list, added 20 November 2026 (brief #590).
 **Done when:** the Voice Focus project has new, well-framed screenshots in place of the odd ones, on published staging. (inferred — confirm)
 **Note:** SS read as screenshots. Taking the new screenshots is work for an agent; choosing them is yours. Uploading to the CMS: not published by agents (D-104). Related: R-182.
+
+### R-174 · Estimate page
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-173 (pricing in the estimator), R-199 (remove the start-button-to-steps-bar animation), R-171 (hero: heart logo top right and smaller, no intro text, Q&A above the fold; in progress) and R-224 (assessment, CTA buttons and forms).
+**Task:** 43612497 in your boss list
+**From:** your task list, added 20 November 2026 (brief #590).
+**Done when:** a list of what's needed on the estimate page is agreed with Michael and each part written as its own item. (inferred — confirm)
+**Note:** The task is just 'Estimate page' (a heading, or unfinished), so I haven't guessed the work. Nearby items: R-171, R-172, R-173, R-199.
 
 ### R-189 · Put an extreme Faulty terminal on the 404 and Form success pages
 **State:** planned · **Evidence:** none · **Acceptance:** pending

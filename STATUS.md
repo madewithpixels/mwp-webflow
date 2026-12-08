@@ -7,6 +7,13 @@
 
 
 
+## 8 December 2026, 13:00 — Claude with Michael — iOS Safari toolbar flash at the end of the wipe (R-083)
+- **Changed:** Michael reported a brief flash behind Safari's toolbar (iOS 27.2.1) at the end of the wipe ("fix it"). His screen recording showed the teal layer, not slate: the layer elements were left on the page for an instant after the transition. They are now invisible, and the colour is painted only on the transition's copies. Same movement.
+- **Also:** Michael is adding his `Project Body` class (DarkGrey) to the Body of each project page, to stop slate showing behind the toolbar during the wipe.
+- **Outputs:** `tools/wipe-keyframes.cjs`, `src/site/index.css`, built CSS, Site head CSS pin.
+- **Checked how:** desktop Chrome on staging, recorded in the project note `claude/single-pass-wipe-2026-12-08.md`. Not testable here on iOS.
+- **Needs Michael:** try on iPhone; finish the class on the other project pages; take a backup; `git pull`, then `npx wrangler deploy`.
+
 ## 8 December 2026, 12:45 — Claude with Michael — Single-pass wipe uses the old wipe's movement (R-083)
 - **Changed:** Michael felt the one-pass movement had lost something. From a comparison mock-up he picked option A ("A definitely"): three full-screen colours, 100ms apart, each easing on its own as in the old two-part wipe, crossing once (1.35s). Replaces the swelling bars of 12:30.
 - **Outputs:** `tools/wipe-keyframes.cjs` rewritten; rules in `src/site/index.css`; Site head CSS pin updated (the head hook and the site script are unchanged).

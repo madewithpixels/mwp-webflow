@@ -307,6 +307,8 @@ html.lenis body {
 /* Project arrows and swipe: raspberry, coral and teal screens cross once, 100ms apart, each easing in and out on its own.
    The project changes underneath while the screen is covered. The layer elements and html[data-mwp-single] come from the
    pagereveal hook in the Site head; the click half is page-wipe-click.js. "prev" is the same movement mirrored. */
+/* The elements are deliberately invisible: they only give each layer its place. The colour is painted on the transition's own
+   copy (::view-transition-group), so nothing coloured is ever on the page for iOS Safari to tint its toolbar with. */
 .mwp-bar {
   position: fixed;
   top: 0;
@@ -318,220 +320,387 @@ html.lenis body {
 }
 .mwp-bar-1 {
   view-transition-name: mwp-bar-1;
-  background: var(--raspberry);
 }
 .mwp-bar-2 {
   view-transition-name: mwp-bar-2;
-  background: var(--coral);
 }
 .mwp-bar-3 {
   view-transition-name: mwp-bar-3;
-  background: var(--teal);
 }
 html[data-mwp-single]::view-transition-group(root),
 html[data-mwp-single]::view-transition-old(root),
-html[data-mwp-single]::view-transition-group(mwp-bar-1),
-html[data-mwp-single]::view-transition-group(mwp-bar-2),
-html[data-mwp-single]::view-transition-group(mwp-bar-3) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-html[data-mwp-single='prev']::view-transition-group(mwp-bar-1),
-html[data-mwp-single='prev']::view-transition-group(mwp-bar-2),
-html[data-mwp-single='prev']::view-transition-group(mwp-bar-3) {
-  scale: -1 1;
-}
-html[data-mwp-single]::view-transition-new(root),
 html[data-mwp-single]::view-transition-new(mwp-bar-1),
 html[data-mwp-single]::view-transition-new(mwp-bar-2),
 html[data-mwp-single]::view-transition-new(mwp-bar-3) {
+  animation: none;
   mix-blend-mode: normal;
-  animation-duration: 1350ms;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
 }
 html[data-mwp-single]::view-transition-new(root) {
-  animation-name: mwp-switch;
+  mix-blend-mode: normal;
+  animation: mwp-switch 1350ms linear both;
 }
-html[data-mwp-single]::view-transition-new(mwp-bar-1) {
-  animation-name: mwp-bar-1;
+html[data-mwp-single]::view-transition-group(mwp-bar-1) {
+  background: var(--raspberry);
+  animation: mwp-bar-1 1350ms linear both;
 }
-html[data-mwp-single]::view-transition-new(mwp-bar-2) {
-  animation-name: mwp-bar-2;
+html[data-mwp-single='prev']::view-transition-group(mwp-bar-1) {
+  animation-name: mwp-bar-1-prev;
 }
-html[data-mwp-single]::view-transition-new(mwp-bar-3) {
-  animation-name: mwp-bar-3;
+html[data-mwp-single]::view-transition-group(mwp-bar-2) {
+  background: var(--coral);
+  animation: mwp-bar-2 1350ms linear both;
+}
+html[data-mwp-single='prev']::view-transition-group(mwp-bar-2) {
+  animation-name: mwp-bar-2-prev;
+}
+html[data-mwp-single]::view-transition-group(mwp-bar-3) {
+  background: var(--teal);
+  animation: mwp-bar-3 1350ms linear both;
+}
+html[data-mwp-single='prev']::view-transition-group(mwp-bar-3) {
+  animation-name: mwp-bar-3-prev;
 }
 @keyframes mwp-bar-1 {
-  0% { transform: translateX(101vw); }
-  1.85% { transform: translateX(100.83vw); }
-  3.7% { transform: translateX(100.26vw); }
-  5.56% { transform: translateX(99.23vw); }
-  7.41% { transform: translateX(97.63vw); }
-  9.26% { transform: translateX(95.33vw); }
-  11.11% { transform: translateX(92.12vw); }
-  12.96% { transform: translateX(87.73vw); }
-  14.81% { transform: translateX(81.78vw); }
-  16.67% { transform: translateX(73.74vw); }
-  18.52% { transform: translateX(63.17vw); }
-  20.37% { transform: translateX(50.5vw); }
-  22.22% { transform: translateX(37.83vw); }
-  24.07% { transform: translateX(27.26vw); }
-  25.93% { transform: translateX(19.22vw); }
-  27.78% { transform: translateX(13.27vw); }
-  29.63% { transform: translateX(8.88vw); }
-  31.48% { transform: translateX(5.67vw); }
-  33.33% { transform: translateX(3.37vw); }
-  35.19% { transform: translateX(1.77vw); }
-  37.04% { transform: translateX(0.74vw); }
-  38.89% { transform: translateX(0.17vw); }
-  40.74% { transform: translateX(0vw); }
-  42.59% { transform: translateX(0vw); }
-  44.44% { transform: translateX(0vw); }
-  46.3% { transform: translateX(0vw); }
-  48.15% { transform: translateX(0vw); }
-  50% { transform: translateX(0vw); }
-  51.85% { transform: translateX(0vw); }
-  53.7% { transform: translateX(0vw); }
-  55.56% { transform: translateX(0vw); }
-  57.41% { transform: translateX(0vw); }
-  59.26% { transform: translateX(0vw); }
-  61.11% { transform: translateX(-0.17vw); }
-  62.96% { transform: translateX(-0.74vw); }
-  64.81% { transform: translateX(-1.77vw); }
-  66.67% { transform: translateX(-3.37vw); }
-  68.52% { transform: translateX(-5.67vw); }
-  70.37% { transform: translateX(-8.88vw); }
-  72.22% { transform: translateX(-13.27vw); }
-  74.07% { transform: translateX(-19.22vw); }
-  75.93% { transform: translateX(-27.26vw); }
-  77.78% { transform: translateX(-37.83vw); }
-  79.63% { transform: translateX(-50.5vw); }
-  81.48% { transform: translateX(-63.17vw); }
-  83.33% { transform: translateX(-73.74vw); }
-  85.19% { transform: translateX(-81.78vw); }
-  87.04% { transform: translateX(-87.73vw); }
-  88.89% { transform: translateX(-92.12vw); }
-  90.74% { transform: translateX(-95.33vw); }
-  92.59% { transform: translateX(-97.63vw); }
-  94.44% { transform: translateX(-99.23vw); }
-  96.3% { transform: translateX(-100.26vw); }
-  98.15% { transform: translateX(-100.83vw); }
-  100% { transform: translateX(-101vw); }
+  0% { translate: 101vw 0; }
+  1.85% { translate: 100.83vw 0; }
+  3.7% { translate: 100.26vw 0; }
+  5.56% { translate: 99.23vw 0; }
+  7.41% { translate: 97.63vw 0; }
+  9.26% { translate: 95.33vw 0; }
+  11.11% { translate: 92.12vw 0; }
+  12.96% { translate: 87.73vw 0; }
+  14.81% { translate: 81.78vw 0; }
+  16.67% { translate: 73.74vw 0; }
+  18.52% { translate: 63.17vw 0; }
+  20.37% { translate: 50.5vw 0; }
+  22.22% { translate: 37.83vw 0; }
+  24.07% { translate: 27.26vw 0; }
+  25.93% { translate: 19.22vw 0; }
+  27.78% { translate: 13.27vw 0; }
+  29.63% { translate: 8.88vw 0; }
+  31.48% { translate: 5.67vw 0; }
+  33.33% { translate: 3.37vw 0; }
+  35.19% { translate: 1.77vw 0; }
+  37.04% { translate: 0.74vw 0; }
+  38.89% { translate: 0.17vw 0; }
+  40.74% { translate: 0vw 0; }
+  42.59% { translate: 0vw 0; }
+  44.44% { translate: 0vw 0; }
+  46.3% { translate: 0vw 0; }
+  48.15% { translate: 0vw 0; }
+  50% { translate: 0vw 0; }
+  51.85% { translate: 0vw 0; }
+  53.7% { translate: 0vw 0; }
+  55.56% { translate: 0vw 0; }
+  57.41% { translate: 0vw 0; }
+  59.26% { translate: 0vw 0; }
+  61.11% { translate: -0.17vw 0; }
+  62.96% { translate: -0.74vw 0; }
+  64.81% { translate: -1.77vw 0; }
+  66.67% { translate: -3.37vw 0; }
+  68.52% { translate: -5.67vw 0; }
+  70.37% { translate: -8.88vw 0; }
+  72.22% { translate: -13.27vw 0; }
+  74.07% { translate: -19.22vw 0; }
+  75.93% { translate: -27.26vw 0; }
+  77.78% { translate: -37.83vw 0; }
+  79.63% { translate: -50.5vw 0; }
+  81.48% { translate: -63.17vw 0; }
+  83.33% { translate: -73.74vw 0; }
+  85.19% { translate: -81.78vw 0; }
+  87.04% { translate: -87.73vw 0; }
+  88.89% { translate: -92.12vw 0; }
+  90.74% { translate: -95.33vw 0; }
+  92.59% { translate: -97.63vw 0; }
+  94.44% { translate: -99.23vw 0; }
+  96.3% { translate: -100.26vw 0; }
+  98.15% { translate: -100.83vw 0; }
+  100% { translate: -101vw 0; }
 }
 @keyframes mwp-bar-2 {
-  0% { transform: translateX(101vw); }
-  1.85% { transform: translateX(101vw); }
-  3.7% { transform: translateX(101vw); }
-  5.56% { transform: translateX(101vw); }
-  7.41% { transform: translateX(101vw); }
-  9.26% { transform: translateX(100.83vw); }
-  11.11% { transform: translateX(100.26vw); }
-  12.96% { transform: translateX(99.23vw); }
-  14.81% { transform: translateX(97.63vw); }
-  16.67% { transform: translateX(95.33vw); }
-  18.52% { transform: translateX(92.12vw); }
-  20.37% { transform: translateX(87.73vw); }
-  22.22% { transform: translateX(81.78vw); }
-  24.07% { transform: translateX(73.74vw); }
-  25.93% { transform: translateX(63.17vw); }
-  27.78% { transform: translateX(50.5vw); }
-  29.63% { transform: translateX(37.83vw); }
-  31.48% { transform: translateX(27.26vw); }
-  33.33% { transform: translateX(19.22vw); }
-  35.19% { transform: translateX(13.27vw); }
-  37.04% { transform: translateX(8.88vw); }
-  38.89% { transform: translateX(5.67vw); }
-  40.74% { transform: translateX(3.37vw); }
-  42.59% { transform: translateX(1.77vw); }
-  44.44% { transform: translateX(0.74vw); }
-  46.3% { transform: translateX(0.17vw); }
-  48.15% { transform: translateX(0vw); }
-  50% { transform: translateX(0vw); }
-  51.85% { transform: translateX(0vw); }
-  53.7% { transform: translateX(-0.17vw); }
-  55.56% { transform: translateX(-0.74vw); }
-  57.41% { transform: translateX(-1.77vw); }
-  59.26% { transform: translateX(-3.37vw); }
-  61.11% { transform: translateX(-5.67vw); }
-  62.96% { transform: translateX(-8.88vw); }
-  64.81% { transform: translateX(-13.27vw); }
-  66.67% { transform: translateX(-19.22vw); }
-  68.52% { transform: translateX(-27.26vw); }
-  70.37% { transform: translateX(-37.83vw); }
-  72.22% { transform: translateX(-50.5vw); }
-  74.07% { transform: translateX(-63.17vw); }
-  75.93% { transform: translateX(-73.74vw); }
-  77.78% { transform: translateX(-81.78vw); }
-  79.63% { transform: translateX(-87.73vw); }
-  81.48% { transform: translateX(-92.12vw); }
-  83.33% { transform: translateX(-95.33vw); }
-  85.19% { transform: translateX(-97.63vw); }
-  87.04% { transform: translateX(-99.23vw); }
-  88.89% { transform: translateX(-100.26vw); }
-  90.74% { transform: translateX(-100.83vw); }
-  92.59% { transform: translateX(-101vw); }
-  94.44% { transform: translateX(-101vw); }
-  96.3% { transform: translateX(-101vw); }
-  98.15% { transform: translateX(-101vw); }
-  100% { transform: translateX(-101vw); }
+  0% { translate: 101vw 0; }
+  1.85% { translate: 101vw 0; }
+  3.7% { translate: 101vw 0; }
+  5.56% { translate: 101vw 0; }
+  7.41% { translate: 101vw 0; }
+  9.26% { translate: 100.83vw 0; }
+  11.11% { translate: 100.26vw 0; }
+  12.96% { translate: 99.23vw 0; }
+  14.81% { translate: 97.63vw 0; }
+  16.67% { translate: 95.33vw 0; }
+  18.52% { translate: 92.12vw 0; }
+  20.37% { translate: 87.73vw 0; }
+  22.22% { translate: 81.78vw 0; }
+  24.07% { translate: 73.74vw 0; }
+  25.93% { translate: 63.17vw 0; }
+  27.78% { translate: 50.5vw 0; }
+  29.63% { translate: 37.83vw 0; }
+  31.48% { translate: 27.26vw 0; }
+  33.33% { translate: 19.22vw 0; }
+  35.19% { translate: 13.27vw 0; }
+  37.04% { translate: 8.88vw 0; }
+  38.89% { translate: 5.67vw 0; }
+  40.74% { translate: 3.37vw 0; }
+  42.59% { translate: 1.77vw 0; }
+  44.44% { translate: 0.74vw 0; }
+  46.3% { translate: 0.17vw 0; }
+  48.15% { translate: 0vw 0; }
+  50% { translate: 0vw 0; }
+  51.85% { translate: 0vw 0; }
+  53.7% { translate: -0.17vw 0; }
+  55.56% { translate: -0.74vw 0; }
+  57.41% { translate: -1.77vw 0; }
+  59.26% { translate: -3.37vw 0; }
+  61.11% { translate: -5.67vw 0; }
+  62.96% { translate: -8.88vw 0; }
+  64.81% { translate: -13.27vw 0; }
+  66.67% { translate: -19.22vw 0; }
+  68.52% { translate: -27.26vw 0; }
+  70.37% { translate: -37.83vw 0; }
+  72.22% { translate: -50.5vw 0; }
+  74.07% { translate: -63.17vw 0; }
+  75.93% { translate: -73.74vw 0; }
+  77.78% { translate: -81.78vw 0; }
+  79.63% { translate: -87.73vw 0; }
+  81.48% { translate: -92.12vw 0; }
+  83.33% { translate: -95.33vw 0; }
+  85.19% { translate: -97.63vw 0; }
+  87.04% { translate: -99.23vw 0; }
+  88.89% { translate: -100.26vw 0; }
+  90.74% { translate: -100.83vw 0; }
+  92.59% { translate: -101vw 0; }
+  94.44% { translate: -101vw 0; }
+  96.3% { translate: -101vw 0; }
+  98.15% { translate: -101vw 0; }
+  100% { translate: -101vw 0; }
 }
 @keyframes mwp-bar-3 {
-  0% { transform: translateX(101vw); }
-  1.85% { transform: translateX(101vw); }
-  3.7% { transform: translateX(101vw); }
-  5.56% { transform: translateX(101vw); }
-  7.41% { transform: translateX(101vw); }
-  9.26% { transform: translateX(101vw); }
-  11.11% { transform: translateX(101vw); }
-  12.96% { transform: translateX(101vw); }
-  14.81% { transform: translateX(101vw); }
-  16.67% { transform: translateX(100.83vw); }
-  18.52% { transform: translateX(100.26vw); }
-  20.37% { transform: translateX(99.23vw); }
-  22.22% { transform: translateX(97.63vw); }
-  24.07% { transform: translateX(95.33vw); }
-  25.93% { transform: translateX(92.12vw); }
-  27.78% { transform: translateX(87.73vw); }
-  29.63% { transform: translateX(81.78vw); }
-  31.48% { transform: translateX(73.74vw); }
-  33.33% { transform: translateX(63.17vw); }
-  35.19% { transform: translateX(50.5vw); }
-  37.04% { transform: translateX(37.83vw); }
-  38.89% { transform: translateX(27.26vw); }
-  40.74% { transform: translateX(19.22vw); }
-  42.59% { transform: translateX(13.27vw); }
-  44.44% { transform: translateX(8.88vw); }
-  46.3% { transform: translateX(5.5vw); }
-  48.15% { transform: translateX(2.63vw); }
-  50% { transform: translateX(0vw); }
-  51.85% { transform: translateX(-2.63vw); }
-  53.7% { transform: translateX(-5.5vw); }
-  55.56% { transform: translateX(-8.88vw); }
-  57.41% { transform: translateX(-13.27vw); }
-  59.26% { transform: translateX(-19.22vw); }
-  61.11% { transform: translateX(-27.26vw); }
-  62.96% { transform: translateX(-37.83vw); }
-  64.81% { transform: translateX(-50.5vw); }
-  66.67% { transform: translateX(-63.17vw); }
-  68.52% { transform: translateX(-73.74vw); }
-  70.37% { transform: translateX(-81.78vw); }
-  72.22% { transform: translateX(-87.73vw); }
-  74.07% { transform: translateX(-92.12vw); }
-  75.93% { transform: translateX(-95.33vw); }
-  77.78% { transform: translateX(-97.63vw); }
-  79.63% { transform: translateX(-99.23vw); }
-  81.48% { transform: translateX(-100.26vw); }
-  83.33% { transform: translateX(-100.83vw); }
-  85.19% { transform: translateX(-101vw); }
-  87.04% { transform: translateX(-101vw); }
-  88.89% { transform: translateX(-101vw); }
-  90.74% { transform: translateX(-101vw); }
-  92.59% { transform: translateX(-101vw); }
-  94.44% { transform: translateX(-101vw); }
-  96.3% { transform: translateX(-101vw); }
-  98.15% { transform: translateX(-101vw); }
-  100% { transform: translateX(-101vw); }
+  0% { translate: 101vw 0; }
+  1.85% { translate: 101vw 0; }
+  3.7% { translate: 101vw 0; }
+  5.56% { translate: 101vw 0; }
+  7.41% { translate: 101vw 0; }
+  9.26% { translate: 101vw 0; }
+  11.11% { translate: 101vw 0; }
+  12.96% { translate: 101vw 0; }
+  14.81% { translate: 101vw 0; }
+  16.67% { translate: 100.83vw 0; }
+  18.52% { translate: 100.26vw 0; }
+  20.37% { translate: 99.23vw 0; }
+  22.22% { translate: 97.63vw 0; }
+  24.07% { translate: 95.33vw 0; }
+  25.93% { translate: 92.12vw 0; }
+  27.78% { translate: 87.73vw 0; }
+  29.63% { translate: 81.78vw 0; }
+  31.48% { translate: 73.74vw 0; }
+  33.33% { translate: 63.17vw 0; }
+  35.19% { translate: 50.5vw 0; }
+  37.04% { translate: 37.83vw 0; }
+  38.89% { translate: 27.26vw 0; }
+  40.74% { translate: 19.22vw 0; }
+  42.59% { translate: 13.27vw 0; }
+  44.44% { translate: 8.88vw 0; }
+  46.3% { translate: 5.5vw 0; }
+  48.15% { translate: 2.63vw 0; }
+  50% { translate: 0vw 0; }
+  51.85% { translate: -2.63vw 0; }
+  53.7% { translate: -5.5vw 0; }
+  55.56% { translate: -8.88vw 0; }
+  57.41% { translate: -13.27vw 0; }
+  59.26% { translate: -19.22vw 0; }
+  61.11% { translate: -27.26vw 0; }
+  62.96% { translate: -37.83vw 0; }
+  64.81% { translate: -50.5vw 0; }
+  66.67% { translate: -63.17vw 0; }
+  68.52% { translate: -73.74vw 0; }
+  70.37% { translate: -81.78vw 0; }
+  72.22% { translate: -87.73vw 0; }
+  74.07% { translate: -92.12vw 0; }
+  75.93% { translate: -95.33vw 0; }
+  77.78% { translate: -97.63vw 0; }
+  79.63% { translate: -99.23vw 0; }
+  81.48% { translate: -100.26vw 0; }
+  83.33% { translate: -100.83vw 0; }
+  85.19% { translate: -101vw 0; }
+  87.04% { translate: -101vw 0; }
+  88.89% { translate: -101vw 0; }
+  90.74% { translate: -101vw 0; }
+  92.59% { translate: -101vw 0; }
+  94.44% { translate: -101vw 0; }
+  96.3% { translate: -101vw 0; }
+  98.15% { translate: -101vw 0; }
+  100% { translate: -101vw 0; }
+}
+@keyframes mwp-bar-1-prev {
+  0% { translate: -101vw 0; }
+  1.85% { translate: -100.83vw 0; }
+  3.7% { translate: -100.26vw 0; }
+  5.56% { translate: -99.23vw 0; }
+  7.41% { translate: -97.63vw 0; }
+  9.26% { translate: -95.33vw 0; }
+  11.11% { translate: -92.12vw 0; }
+  12.96% { translate: -87.73vw 0; }
+  14.81% { translate: -81.78vw 0; }
+  16.67% { translate: -73.74vw 0; }
+  18.52% { translate: -63.17vw 0; }
+  20.37% { translate: -50.5vw 0; }
+  22.22% { translate: -37.83vw 0; }
+  24.07% { translate: -27.26vw 0; }
+  25.93% { translate: -19.22vw 0; }
+  27.78% { translate: -13.27vw 0; }
+  29.63% { translate: -8.88vw 0; }
+  31.48% { translate: -5.67vw 0; }
+  33.33% { translate: -3.37vw 0; }
+  35.19% { translate: -1.77vw 0; }
+  37.04% { translate: -0.74vw 0; }
+  38.89% { translate: -0.17vw 0; }
+  40.74% { translate: 0vw 0; }
+  42.59% { translate: 0vw 0; }
+  44.44% { translate: 0vw 0; }
+  46.3% { translate: 0vw 0; }
+  48.15% { translate: 0vw 0; }
+  50% { translate: 0vw 0; }
+  51.85% { translate: 0vw 0; }
+  53.7% { translate: 0vw 0; }
+  55.56% { translate: 0vw 0; }
+  57.41% { translate: 0vw 0; }
+  59.26% { translate: 0vw 0; }
+  61.11% { translate: 0.17vw 0; }
+  62.96% { translate: 0.74vw 0; }
+  64.81% { translate: 1.77vw 0; }
+  66.67% { translate: 3.37vw 0; }
+  68.52% { translate: 5.67vw 0; }
+  70.37% { translate: 8.88vw 0; }
+  72.22% { translate: 13.27vw 0; }
+  74.07% { translate: 19.22vw 0; }
+  75.93% { translate: 27.26vw 0; }
+  77.78% { translate: 37.83vw 0; }
+  79.63% { translate: 50.5vw 0; }
+  81.48% { translate: 63.17vw 0; }
+  83.33% { translate: 73.74vw 0; }
+  85.19% { translate: 81.78vw 0; }
+  87.04% { translate: 87.73vw 0; }
+  88.89% { translate: 92.12vw 0; }
+  90.74% { translate: 95.33vw 0; }
+  92.59% { translate: 97.63vw 0; }
+  94.44% { translate: 99.23vw 0; }
+  96.3% { translate: 100.26vw 0; }
+  98.15% { translate: 100.83vw 0; }
+  100% { translate: 101vw 0; }
+}
+@keyframes mwp-bar-2-prev {
+  0% { translate: -101vw 0; }
+  1.85% { translate: -101vw 0; }
+  3.7% { translate: -101vw 0; }
+  5.56% { translate: -101vw 0; }
+  7.41% { translate: -101vw 0; }
+  9.26% { translate: -100.83vw 0; }
+  11.11% { translate: -100.26vw 0; }
+  12.96% { translate: -99.23vw 0; }
+  14.81% { translate: -97.63vw 0; }
+  16.67% { translate: -95.33vw 0; }
+  18.52% { translate: -92.12vw 0; }
+  20.37% { translate: -87.73vw 0; }
+  22.22% { translate: -81.78vw 0; }
+  24.07% { translate: -73.74vw 0; }
+  25.93% { translate: -63.17vw 0; }
+  27.78% { translate: -50.5vw 0; }
+  29.63% { translate: -37.83vw 0; }
+  31.48% { translate: -27.26vw 0; }
+  33.33% { translate: -19.22vw 0; }
+  35.19% { translate: -13.27vw 0; }
+  37.04% { translate: -8.88vw 0; }
+  38.89% { translate: -5.67vw 0; }
+  40.74% { translate: -3.37vw 0; }
+  42.59% { translate: -1.77vw 0; }
+  44.44% { translate: -0.74vw 0; }
+  46.3% { translate: -0.17vw 0; }
+  48.15% { translate: 0vw 0; }
+  50% { translate: 0vw 0; }
+  51.85% { translate: 0vw 0; }
+  53.7% { translate: 0.17vw 0; }
+  55.56% { translate: 0.74vw 0; }
+  57.41% { translate: 1.77vw 0; }
+  59.26% { translate: 3.37vw 0; }
+  61.11% { translate: 5.67vw 0; }
+  62.96% { translate: 8.88vw 0; }
+  64.81% { translate: 13.27vw 0; }
+  66.67% { translate: 19.22vw 0; }
+  68.52% { translate: 27.26vw 0; }
+  70.37% { translate: 37.83vw 0; }
+  72.22% { translate: 50.5vw 0; }
+  74.07% { translate: 63.17vw 0; }
+  75.93% { translate: 73.74vw 0; }
+  77.78% { translate: 81.78vw 0; }
+  79.63% { translate: 87.73vw 0; }
+  81.48% { translate: 92.12vw 0; }
+  83.33% { translate: 95.33vw 0; }
+  85.19% { translate: 97.63vw 0; }
+  87.04% { translate: 99.23vw 0; }
+  88.89% { translate: 100.26vw 0; }
+  90.74% { translate: 100.83vw 0; }
+  92.59% { translate: 101vw 0; }
+  94.44% { translate: 101vw 0; }
+  96.3% { translate: 101vw 0; }
+  98.15% { translate: 101vw 0; }
+  100% { translate: 101vw 0; }
+}
+@keyframes mwp-bar-3-prev {
+  0% { translate: -101vw 0; }
+  1.85% { translate: -101vw 0; }
+  3.7% { translate: -101vw 0; }
+  5.56% { translate: -101vw 0; }
+  7.41% { translate: -101vw 0; }
+  9.26% { translate: -101vw 0; }
+  11.11% { translate: -101vw 0; }
+  12.96% { translate: -101vw 0; }
+  14.81% { translate: -101vw 0; }
+  16.67% { translate: -100.83vw 0; }
+  18.52% { translate: -100.26vw 0; }
+  20.37% { translate: -99.23vw 0; }
+  22.22% { translate: -97.63vw 0; }
+  24.07% { translate: -95.33vw 0; }
+  25.93% { translate: -92.12vw 0; }
+  27.78% { translate: -87.73vw 0; }
+  29.63% { translate: -81.78vw 0; }
+  31.48% { translate: -73.74vw 0; }
+  33.33% { translate: -63.17vw 0; }
+  35.19% { translate: -50.5vw 0; }
+  37.04% { translate: -37.83vw 0; }
+  38.89% { translate: -27.26vw 0; }
+  40.74% { translate: -19.22vw 0; }
+  42.59% { translate: -13.27vw 0; }
+  44.44% { translate: -8.88vw 0; }
+  46.3% { translate: -5.5vw 0; }
+  48.15% { translate: -2.63vw 0; }
+  50% { translate: 0vw 0; }
+  51.85% { translate: 2.63vw 0; }
+  53.7% { translate: 5.5vw 0; }
+  55.56% { translate: 8.88vw 0; }
+  57.41% { translate: 13.27vw 0; }
+  59.26% { translate: 19.22vw 0; }
+  61.11% { translate: 27.26vw 0; }
+  62.96% { translate: 37.83vw 0; }
+  64.81% { translate: 50.5vw 0; }
+  66.67% { translate: 63.17vw 0; }
+  68.52% { translate: 73.74vw 0; }
+  70.37% { translate: 81.78vw 0; }
+  72.22% { translate: 87.73vw 0; }
+  74.07% { translate: 92.12vw 0; }
+  75.93% { translate: 95.33vw 0; }
+  77.78% { translate: 97.63vw 0; }
+  79.63% { translate: 99.23vw 0; }
+  81.48% { translate: 100.26vw 0; }
+  83.33% { translate: 100.83vw 0; }
+  85.19% { translate: 101vw 0; }
+  87.04% { translate: 101vw 0; }
+  88.89% { translate: 101vw 0; }
+  90.74% { translate: 101vw 0; }
+  92.59% { translate: 101vw 0; }
+  94.44% { translate: 101vw 0; }
+  96.3% { translate: 101vw 0; }
+  98.15% { translate: 101vw 0; }
+  100% { translate: 101vw 0; }
 }
 @keyframes mwp-switch {
   0%,

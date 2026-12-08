@@ -26,14 +26,18 @@ const n = (v) => +v.toFixed(2);
 // layer 0 is raspberry (first in, underneath, last out); layer 2 is teal (last in, on top, first out)
 const at = (i, ms) => 101 * (1 - ease(clamp((ms - STAGGER * i) / MOVE))) - 101 * ease(clamp((ms - TURN - STAGGER * (2 - i)) / MOVE));
 const times = Array.from({ length: Math.ceil(TOTAL / STEP) + 1 }, (_, k) => Math.min(TOTAL, k * STEP));
-const keyframes = (i) =>
-  `@keyframes mwp-bar-${i + 1} {\n` + times.map((ms) => `  ${n((ms / TOTAL) * 100)}% { transform: translateX(${n(at(i, ms))}vw); }`).join('\n') + '\n}';
+const keyframes = (i, dir) =>
+  `@keyframes mwp-bar-${i + 1}${dir < 0 ? '-prev' : ''} {\n` +
+  times.map((ms) => `  ${n((ms / TOTAL) * 100)}% { translate: ${n(dir * at(i, ms))}vw 0; }`).join('\n') +
+  '\n}';
 const each = (fn) => [1, 2, 3].map(fn).join(',\n');
 
 const css = `/* single-pass wipe: start (written by tools/wipe-keyframes.cjs; change the numbers there, not here) */
 /* Project arrows and swipe: raspberry, coral and teal screens cross once, ${STAGGER}ms apart, each easing in and out on its own.
    The project changes underneath while the screen is covered. The layer elements and html[data-mwp-single] come from the
    pagereveal hook in the Site head; the click half is page-wipe-click.js. "prev" is the same movement mirrored. */
+/* The elements are deliberately invisible: they only give each layer its place. The colour is painted on the transition's own
+   copy (::view-transition-group), so nothing coloured is ever on the page for iOS Safari to tint its toolbar with. */
 .mwp-bar {
   position: fixed;
   top: 0;
@@ -43,39 +47,30 @@ const css = `/* single-pass wipe: start (written by tools/wipe-keyframes.cjs; ch
   z-index: 2147483647;
   pointer-events: none;
 }
-.mwp-bar-1 {
-  view-transition-name: mwp-bar-1;
-  background: var(--raspberry);
-}
-.mwp-bar-2 {
-  view-transition-name: mwp-bar-2;
-  background: var(--coral);
-}
-.mwp-bar-3 {
-  view-transition-name: mwp-bar-3;
-  background: var(--teal);
-}
+${[1, 2, 3].map((i) => `.mwp-bar-${i} {\n  view-transition-name: mwp-bar-${i};\n}`).join('\n')}
 html[data-mwp-single]::view-transition-group(root),
 html[data-mwp-single]::view-transition-old(root),
-${each((i) => `html[data-mwp-single]::view-transition-group(mwp-bar-${i})`)} {
+${each((i) => `html[data-mwp-single]::view-transition-new(mwp-bar-${i})`)} {
   animation: none;
   mix-blend-mode: normal;
 }
-${each((i) => `html[data-mwp-single='prev']::view-transition-group(mwp-bar-${i})`)} {
-  scale: -1 1;
-}
-html[data-mwp-single]::view-transition-new(root),
-${each((i) => `html[data-mwp-single]::view-transition-new(mwp-bar-${i})`)} {
-  mix-blend-mode: normal;
-  animation-duration: ${TOTAL}ms;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
 html[data-mwp-single]::view-transition-new(root) {
-  animation-name: mwp-switch;
+  mix-blend-mode: normal;
+  animation: mwp-switch ${TOTAL}ms linear both;
 }
-${[1, 2, 3].map((i) => `html[data-mwp-single]::view-transition-new(mwp-bar-${i}) {\n  animation-name: mwp-bar-${i};\n}`).join('\n')}
-${[0, 1, 2].map(keyframes).join('\n')}
+${['raspberry', 'coral', 'teal']
+  .map(
+    (colour, k) => `html[data-mwp-single]::view-transition-group(mwp-bar-${k + 1}) {
+  background: var(--${colour});
+  animation: mwp-bar-${k + 1} ${TOTAL}ms linear both;
+}
+html[data-mwp-single='prev']::view-transition-group(mwp-bar-${k + 1}) {
+  animation-name: mwp-bar-${k + 1}-prev;
+}`,
+  )
+  .join('\n')}
+${[0, 1, 2].map((i) => keyframes(i, 1)).join('\n')}
+${[0, 1, 2].map((i) => keyframes(i, -1)).join('\n')}
 @keyframes mwp-switch {
   0%,
   49.99% { opacity: 0; }

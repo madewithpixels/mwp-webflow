@@ -10,7 +10,7 @@
 ## 8 December 2026, 14:55 — Claude with Michael — About section scroll lengths in Tuning variables (R-083)
 - **Changed:** Michael wants to retune the About scroll pacing by hand (approved: "yes."). Three lengths were fixed numbers in `src/home/about-sequence.js`; they now come from the Webflow "Tuning" variables `About Top Hold screens` (1.15), `About Top Sweep screens` (1.76) and `About Marquee Length` (1). The sweep is now counted in screen heights, not 1.1 x screen width: the same at 1440x900, shorter on wider windows.
 - **Outputs:** the three variables; `src/home/about-sequence.js`; built home script; Home footer pin.
-- **Checked how:** staging check after publishing, desktop Chrome.
+- **Checked how:** staging, desktop Chrome, 1440x900: lengths unchanged (hold 1.15, sweep 1.76, marquee 9.86 screens); trial values 0.8, 1 and 0.5 set in the browser gave 0.8, 1.0 and 4.93.
 - **Still open:** bottom panel and pricing CTA lengths.
 - **Needs Michael:** set the numbers, publish to staging, take a backup.
 

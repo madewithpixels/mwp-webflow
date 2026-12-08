@@ -7,6 +7,12 @@
 
 
 
+## 8 December 2026, 12:45 — Claude with Michael — Single-pass wipe uses the old wipe's movement (R-083)
+- **Changed:** Michael felt the one-pass movement had lost something. From a comparison mock-up he picked option A ("A definitely"): three full-screen colours, 100ms apart, each easing on its own as in the old two-part wipe, crossing once (1.35s). Replaces the swelling bars of 12:30.
+- **Outputs:** `tools/wipe-keyframes.cjs` rewritten; rules in `src/site/index.css`; Site head CSS pin updated (the head hook and the site script are unchanged).
+- **Checked how:** positions calculated from the generated rules; staging check recorded in the project note `claude/single-pass-wipe-2026-12-08.md`.
+- **Needs Michael:** try it on staging, take a backup, `git pull`, then `npx wrangler deploy` for the mirror.
+
 ## 8 December 2026, 12:30 — Claude with Michael — Swelling bars in the single-pass wipe (R-083)
 - **Changed:** the three bars between project pages now start thin (3% of the screen), swell towards the middle (55%) and shrink again, with easing, over 1.2s. Michael picked those numbers from a mock-up ("build - give me exact steps").
 - **Outputs:** new `tools/wipe-keyframes.cjs` holds the three numbers and writes the rules into `src/site/index.css` (`node tools/wipe-keyframes.cjs && npm run build`). The Site head hook now makes three bar elements.

@@ -46,15 +46,7 @@ const jsOpts = (e) => ({
   banner: { js: banner(e) + (GUARDED.has(e.name) ? guardOpen(e) : '') },
   ...(GUARDED.has(e.name) ? { footer: { js: '}' } } : {}),
 });
-// Fonts used by a stylesheet (url() in src/<bundle>/*.css) are copied to dist/fonts/ under their own names; the CSS links to them relatively.
-const cssOpts = (e) => ({
-  ...common,
-  entryPoints: [{ in: e.in, out: e.out }],
-  outdir: OUT,
-  banner: { css: banner(e) },
-  loader: { '.woff2': 'file' },
-  assetNames: 'fonts/[name]',
-});
+const cssOpts = (e) => ({ ...common, entryPoints: [{ in: e.in, out: e.out }], outdir: OUT, banner: { css: banner(e) } });
 const opts = (e) => (e.ext === 'js' ? jsOpts(e) : cssOpts(e));
 
 function report() {
@@ -73,8 +65,6 @@ function report() {
     await esbuild.build({ ...opts(entries[0]), write: false });
     fs.rmSync(OUT, { recursive: true, force: true });
     for (const e of entries) await esbuild.build(opts(e));
-    // The Cloudflare mirror (another origin) has to allow cross-origin font loads, or its copy of the stylesheet would lose the font.
-    fs.writeFileSync(path.join(OUT, '_headers'), '/*\n  Access-Control-Allow-Origin: *\n');
     report();
     return;
   }

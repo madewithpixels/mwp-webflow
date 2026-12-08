@@ -10,3 +10,4 @@ import './pricing.js';
 import './heart-morph.js';
 import './about-sequence.js';
 import './logo-marquee.js';
+import './heart-egg.js';

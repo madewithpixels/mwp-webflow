@@ -7,6 +7,11 @@
 
 
 
+## 8 December 2026, 15:25 — Claude with Michael — Scroll catcher carries a coasting scroll into the bottom panel (R-083)
+- **Why:** Michael: "it's better but still catches". A gentle scroll halted about half a screen short, paused about half a second, then was restarted by the settle step.
+- **Changed:** a section with `data-snap-ahead` (only `.about-section.bottom`) now takes over a slowing scroll that would run out inside its zone, starting at the incoming speed. Other sections are unchanged. Michael: "Ok go for it. ... We'll take this one last stab".
+- **If it still isn't right:** he may revert. Before today the bottom interaction ran `top 65%` to `bottom -10%` and the site script was `@2199045`.
+
 ## 8 December 2026, 15:20 — Claude with Michael — About and pricing scroll pacing (R-083)
 - **Changed, at Michael's direction:** About first half cut by a quarter (Tuning: Top Hold 0.86, Top Sweep 1.32, Marquee Length 0.75). "About Section Bottom" interaction now `top 55%` to `bottom 24%` (was `top 65%` to `bottom -10%`). "Pricing Section Desktop" pin ends `bottom -325%` (was -300%), with the push-out and CTA steps 0.219 units later, so the finished cards hold about 0.5 screen; Pricing Shapes Drop End 0.1435, Form End 0.3061, Card Stagger 0.0239.
 - **Scroll catcher:** the bottom panel could stop partway in. New optional attribute `data-snap-ahead` gives one section its own settle zone; set to 0.9 on `.about-section.bottom` ("let's go with your suggestions"). Other sections keep 0.35.

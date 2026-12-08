@@ -454,15 +454,11 @@
     .pricing-cta .grad-bg-strip {
       transform: none !important;
     }
-    .instant-quote-btn {
+    /* not the menu's button (Menu variant): it sizes with the menu links */
+    .instant-quote-btn:not(.w-variant-11aecdbc-a782-fe05-9771-bb4e60cdd3fd) {
       margin-top: 0px;
       font-size: clamp(1rem, 1.1em, 1.25rem);
       bottom: 4rem;
-    }
-    .instant-quote-btn:where(.w-variant-11aecdbc-a782-fe05-9771-bb4e60cdd3fd) {
-      font-size: clamp(0.9rem, 1.1em, 1.25rem);
-      position: relative;
-      inset: auto;
     }
     .instant-quote-btn.mobile.about-cta {
       display: none;

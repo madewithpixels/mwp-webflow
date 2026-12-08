@@ -7,6 +7,30 @@
 
 
 
+## 8 December 2026, 16:05 — Claude with Michael — Marquee sweep has its own colour (R-083)
+- **Changed:** Michael chose #27434a, "yes". New Palette variable "Marquee Sweep" (`--marquee-sweep`); the sweep and the reduced-motion marquee background use it. Removed the unused angled exit mask. Home head now loads the new `home.min.css`.
+- **Needs Michael:** `git pull`, then `npx wrangler deploy` for the mirror; take a Webflow backup.
+
+## 8 December 2026, 16:00 — Claude with Michael — Fade in removed; end timing set (R-083)
+- **Changed:** Michael: "remoev the fade in" and "that end timing is pretty good now". "Promise to Sectors Sweep" restored to the angled sweep (xPercent 50 to -50). `.about-section.bottom` desktop `margin-top: -55svh`. The marquee fade out stays.
+- **Checked how:** published staging, desktop Chrome: sweep position and margin read back. State: built, verified (live); acceptance pending.
+- **Still open:** Michael is trying a colour for the sweep (now `var(--slate)`, #223f45, in `src/home/index.css`; `--slate` is used elsewhere, so a different colour needs its own variable).
+
+## 8 December 2026, 15:57 — Claude with Michael — Marquee fades in; bottom panel closer again (R-083)
+- **Changed:** Michael: "apply both". "Promise to Sectors Sweep" now fades the slate in (held at xPercent -50, opacity 0 to 100%) instead of sweeping it across. `.about-section.bottom` desktop `margin-top: -40svh`.
+- **Checked how:** published staging, desktop Chrome: slate opacity 0, 0.5, 1 across the phase; margin applied. State: built, verified (live); acceptance pending.
+- **Being previewed, not applied:** margin -55svh ("there's still room to bring about.bottom in further").
+
+## 8 December 2026, 15:50 — Claude with Michael — Marquee fades out; shorter gap to the bottom panel (R-083)
+- **Changed:** Michael: "You can apply what you have so far". "Marquee Exit Reveal" now fades the marquee panel's opacity 100% to 0% from `bottom 50%` to `bottom top` (replaces the angled wipe, and the 15:40 timing). `.about-section.bottom` has `margin-top: -25svh` on desktop (tablet and phone keep their own).
+- **Checked how:** published staging, desktop Chrome: fade at half way is 0.5, panel settles 0.75 screen after the last letter leaves. State: built, verified (live); acceptance pending.
+- **Left over:** the angled exit mask in `src/home/index.css` (`--_animation---ticker-exit-edge`) now does nothing and can be removed with the next home CSS release.
+- **Being previewed, not applied:** fade-in in place of the entry sweep; margin -40svh.
+
+## 8 December 2026, 15:40 — Claude with Michael — Marquee's last letter no longer fades early (R-083)
+- **Changed:** "Marquee Exit Reveal" now `bottom 100%` to `bottom -50%` (was `bottom 200%` to `bottom top`). Michael: "yes". Michael also moved the "TECH" stagger later in "About Section Bottom" himself.
+- **Checked how:** published staging, Chrome, 1440×900 frame: the final "h" stays solid as it crosses. State: built, verified (live); acceptance pending.
+
 ## 8 December 2026, 15:31 — Claude with Michael — Bottom panel changes reverted (R-083)
 - **Changed:** Michael: "revert". "About Section Bottom" is back to `top 65%` to `bottom -10%`; Site footer back to `site.min.js@2199045`; `data-snap-ahead` removed from the panel; `scroll-magnet.js` restored. This supersedes the two entries below as far as the bottom panel and scroll catcher go. The About first half (0.86 / 1.32 / 0.75) and the longer pricing card hold stay.
 - **Still open:** the bottom panel's pace ("too short") and the pricing CTA ("too short") from Michael's list.

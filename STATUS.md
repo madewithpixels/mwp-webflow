@@ -7,6 +7,12 @@
 
 
 
+## 8 December 2026, 12:30 — Claude with Michael — Swelling bars in the single-pass wipe (R-083)
+- **Changed:** the three bars between project pages now start thin (3% of the screen), swell towards the middle (55%) and shrink again, with easing, over 1.2s. Michael picked those numbers from a mock-up ("build - give me exact steps").
+- **Outputs:** new `tools/wipe-keyframes.cjs` holds the three numbers and writes the rules into `src/site/index.css` (`node tools/wipe-keyframes.cjs && npm run build`). The Site head hook now makes three bar elements.
+- **Checked how:** bar positions calculated from the generated rules; staging check after publishing recorded in the project note `claude/single-pass-wipe-2026-12-08.md`.
+- **Needs Michael:** try it on staging, take a backup, `git pull`, then `npx wrangler deploy` for the mirror.
+
 ## 8 December 2026, 12:10 — Claude with Michael — Single-pass wipe between project pages (R-083)
 - **Changed:** project arrows and swipe now make one sweep (cross-document view transition): raspberry, coral and teal, 1.5 screens wide, 0.9s, the new project appearing behind its middle. Look in `src/site/index.css`, click half in `src/site/page-wipe-click.js`. A small `pagereveal` hook stays inline in the Site head (it must run before first paint), plus two `mwp-single` lines in the Home to Estimate transition script. Browsers without support keep the old two-part wipe.
 - **Michael:** of the first trial, "it works", then asked for no charcoal, a wider sweep, and the code in the jsDelivr deployment; "yes commit, push and publish".

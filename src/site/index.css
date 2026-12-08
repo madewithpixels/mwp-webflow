@@ -303,11 +303,11 @@ html.lenis body {
   transition-behavior: allow-discrete;
 }
 
-/* Single-pass wipe, project arrows and swipe: one band of raspberry, coral and teal, 1.5 screens wide, crosses once. The old
-   project is ahead of it, the new one appears behind its middle. The band element and html[data-mwp-single] come from the
-   pagereveal hook in the Site head; the click half is page-wipe-click.js. The element is one screen wide and scaled up,
-   because a snapshot of anything wider than the screen can be cropped. */
-.mwp-bars {
+/* single-pass wipe: start (written by tools/wipe-keyframes.cjs; change the numbers there, not here) */
+/* Project arrows and swipe: raspberry, coral and teal bars cross once, 3% of a screen wide at the edges and 55% in the middle. The old
+   project is ahead of them, the new one appears behind the middle bar. The bar elements and html[data-mwp-single] come from the
+   pagereveal hook in the Site head; the click half is page-wipe-click.js. "prev" is the same movement mirrored. */
+.mwp-bar {
   position: fixed;
   top: 0;
   bottom: 0;
@@ -315,53 +315,220 @@ html.lenis body {
   width: 100vw;
   z-index: 2147483647;
   pointer-events: none;
-  view-transition-name: mwp-bars;
 }
-html[data-mwp-single='next'] .mwp-bars {
-  background: linear-gradient(to right, var(--raspberry) 33.333%, var(--coral) 0 66.667%, var(--teal) 0);
+.mwp-bar-1 {
+  view-transition-name: mwp-bar-1;
+  background: var(--raspberry);
 }
-html[data-mwp-single='prev'] .mwp-bars {
-  background: linear-gradient(to left, var(--raspberry) 33.333%, var(--coral) 0 66.667%, var(--teal) 0);
+.mwp-bar-2 {
+  view-transition-name: mwp-bar-2;
+  background: var(--coral);
+}
+.mwp-bar-3 {
+  view-transition-name: mwp-bar-3;
+  background: var(--teal);
 }
 html[data-mwp-single]::view-transition-group(root),
-html[data-mwp-single]::view-transition-group(mwp-bars),
-html[data-mwp-single]::view-transition-old(root) {
+html[data-mwp-single]::view-transition-old(root),
+html[data-mwp-single]::view-transition-group(mwp-bar-1),
+html[data-mwp-single]::view-transition-group(mwp-bar-2),
+html[data-mwp-single]::view-transition-group(mwp-bar-3) {
   animation: none;
   mix-blend-mode: normal;
 }
+html[data-mwp-single='prev']::view-transition-group(mwp-bar-1),
+html[data-mwp-single='prev']::view-transition-group(mwp-bar-2),
+html[data-mwp-single='prev']::view-transition-group(mwp-bar-3) {
+  scale: -1 1;
+}
 html[data-mwp-single]::view-transition-new(root),
-html[data-mwp-single]::view-transition-new(mwp-bars) {
+html[data-mwp-single]::view-transition-new(mwp-bar-1),
+html[data-mwp-single]::view-transition-new(mwp-bar-2),
+html[data-mwp-single]::view-transition-new(mwp-bar-3) {
   mix-blend-mode: normal;
   transform-origin: 0 0;
-  animation-duration: 0.9s;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-duration: 1.2s;
+  animation-timing-function: linear;
   animation-fill-mode: both;
 }
 html[data-mwp-single='next']::view-transition-new(root) {
   animation-name: mwp-reveal-next;
 }
-html[data-mwp-single='next']::view-transition-new(mwp-bars) {
-  animation-name: mwp-bars-next;
-}
 html[data-mwp-single='prev']::view-transition-new(root) {
   animation-name: mwp-reveal-prev;
 }
-html[data-mwp-single='prev']::view-transition-new(mwp-bars) {
-  animation-name: mwp-bars-prev;
+html[data-mwp-single]::view-transition-new(mwp-bar-1) {
+  animation-name: mwp-bar-1;
 }
-@keyframes mwp-bars-next {
-  from { transform: translateX(100vw) scaleX(1.5); }
-  to { transform: translateX(-150vw) scaleX(1.5); }
+html[data-mwp-single]::view-transition-new(mwp-bar-2) {
+  animation-name: mwp-bar-2;
+}
+html[data-mwp-single]::view-transition-new(mwp-bar-3) {
+  animation-name: mwp-bar-3;
+}
+@keyframes mwp-bar-1 {
+  0% { transform: translateX(112vw) scaleX(0.0315); }
+  3.33% { transform: translateX(111.98vw) scaleX(0.0315); }
+  6.67% { transform: translateX(111.84vw) scaleX(0.0315); }
+  10% { transform: translateX(111.47vw) scaleX(0.0315); }
+  13.33% { transform: translateX(110.74vw) scaleX(0.0315); }
+  16.67% { transform: translateX(109.54vw) scaleX(0.0315); }
+  20% { transform: translateX(107.72vw) scaleX(0.0317); }
+  23.33% { transform: translateX(104.81vw) scaleX(0.0358); }
+  26.67% { transform: translateX(99.48vw) scaleX(0.0535); }
+  30% { transform: translateX(87.42vw) scaleX(0.1228); }
+  33.33% { transform: translateX(54.53vw) scaleX(0.3793); }
+  36.67% { transform: translateX(28.49vw) scaleX(0.5409); }
+  40% { transform: translateX(16.35vw) scaleX(0.5342); }
+  43.33% { transform: translateX(9.87vw) scaleX(0.4446); }
+  46.67% { transform: translateX(6.09vw) scaleX(0.3165); }
+  50% { transform: translateX(3.08vw) scaleX(0.1957); }
+  53.33% { transform: translateX(0.5vw) scaleX(0.1238); }
+  56.67% { transform: translateX(-1.25vw) scaleX(0.0917); }
+  60% { transform: translateX(-2.54vw) scaleX(0.0741); }
+  63.33% { transform: translateX(-3.93vw) scaleX(0.0597); }
+  66.67% { transform: translateX(-5.76vw) scaleX(0.0463); }
+  70% { transform: translateX(-8.17vw) scaleX(0.036); }
+  73.33% { transform: translateX(-11.15vw) scaleX(0.0315); }
+  76.67% { transform: translateX(-14.24vw) scaleX(0.0315); }
+  80% { transform: translateX(-16.74vw) scaleX(0.0315); }
+  83.33% { transform: translateX(-18.54vw) scaleX(0.0315); }
+  86.67% { transform: translateX(-19.74vw) scaleX(0.0315); }
+  90% { transform: translateX(-20.47vw) scaleX(0.0315); }
+  93.33% { transform: translateX(-20.84vw) scaleX(0.0315); }
+  96.67% { transform: translateX(-20.98vw) scaleX(0.0315); }
+  100% { transform: translateX(-21vw) scaleX(0.0315); }
+}
+@keyframes mwp-bar-2 {
+  0% { transform: translateX(115vw) scaleX(0.0315); }
+  3.33% { transform: translateX(114.98vw) scaleX(0.0315); }
+  6.67% { transform: translateX(114.84vw) scaleX(0.0315); }
+  10% { transform: translateX(114.47vw) scaleX(0.0315); }
+  13.33% { transform: translateX(113.74vw) scaleX(0.0315); }
+  16.67% { transform: translateX(112.54vw) scaleX(0.0315); }
+  20% { transform: translateX(110.74vw) scaleX(0.0315); }
+  23.33% { transform: translateX(108.24vw) scaleX(0.0315); }
+  26.67% { transform: translateX(104.68vw) scaleX(0.0361); }
+  30% { transform: translateX(99.55vw) scaleX(0.0532); }
+  33.33% { transform: translateX(92.31vw) scaleX(0.0912); }
+  36.67% { transform: translateX(82.44vw) scaleX(0.1583); }
+  40% { transform: translateX(69.62vw) scaleX(0.2582); }
+  43.33% { transform: translateX(54.19vw) scaleX(0.382); }
+  46.67% { transform: translateX(37.59vw) scaleX(0.4983); }
+  50% { transform: translateX(22.5vw) scaleX(0.5515); }
+  53.33% { transform: translateX(12.73vw) scaleX(0.4983); }
+  56.67% { transform: translateX(7.76vw) scaleX(0.382); }
+  60% { transform: translateX(4.71vw) scaleX(0.2582); }
+  63.33% { transform: translateX(1.89vw) scaleX(0.1583); }
+  66.67% { transform: translateX(-1.28vw) scaleX(0.0912); }
+  70% { transform: translateX(-4.72vw) scaleX(0.0532); }
+  73.33% { transform: translateX(-8.14vw) scaleX(0.0361); }
+  76.67% { transform: translateX(-11.24vw) scaleX(0.0315); }
+  80% { transform: translateX(-13.74vw) scaleX(0.0315); }
+  83.33% { transform: translateX(-15.54vw) scaleX(0.0315); }
+  86.67% { transform: translateX(-16.74vw) scaleX(0.0315); }
+  90% { transform: translateX(-17.47vw) scaleX(0.0315); }
+  93.33% { transform: translateX(-17.84vw) scaleX(0.0315); }
+  96.67% { transform: translateX(-17.98vw) scaleX(0.0315); }
+  100% { transform: translateX(-18vw) scaleX(0.0315); }
+}
+@keyframes mwp-bar-3 {
+  0% { transform: translateX(118vw) scaleX(0.0315); }
+  3.33% { transform: translateX(117.98vw) scaleX(0.0315); }
+  6.67% { transform: translateX(117.84vw) scaleX(0.0315); }
+  10% { transform: translateX(117.47vw) scaleX(0.0315); }
+  13.33% { transform: translateX(116.74vw) scaleX(0.0315); }
+  16.67% { transform: translateX(115.54vw) scaleX(0.0315); }
+  20% { transform: translateX(113.74vw) scaleX(0.0315); }
+  23.33% { transform: translateX(111.24vw) scaleX(0.0315); }
+  26.67% { transform: translateX(108.14vw) scaleX(0.0315); }
+  30% { transform: translateX(104.72vw) scaleX(0.036); }
+  33.33% { transform: translateX(101.28vw) scaleX(0.0463); }
+  36.67% { transform: translateX(98.11vw) scaleX(0.0597); }
+  40% { transform: translateX(95.29vw) scaleX(0.0741); }
+  43.33% { transform: translateX(92.24vw) scaleX(0.0917); }
+  46.67% { transform: translateX(87.27vw) scaleX(0.1238); }
+  50% { transform: translateX(77.5vw) scaleX(0.1957); }
+  53.33% { transform: translateX(62.41vw) scaleX(0.3165); }
+  56.67% { transform: translateX(45.81vw) scaleX(0.4446); }
+  60% { transform: translateX(30.38vw) scaleX(0.5342); }
+  63.33% { transform: translateX(17.56vw) scaleX(0.5409); }
+  66.67% { transform: translateX(7.69vw) scaleX(0.3793); }
+  70% { transform: translateX(0.45vw) scaleX(0.1228); }
+  73.33% { transform: translateX(-4.68vw) scaleX(0.0535); }
+  76.67% { transform: translateX(-8.24vw) scaleX(0.0358); }
+  80% { transform: translateX(-10.74vw) scaleX(0.0317); }
+  83.33% { transform: translateX(-12.54vw) scaleX(0.0315); }
+  86.67% { transform: translateX(-13.74vw) scaleX(0.0315); }
+  90% { transform: translateX(-14.47vw) scaleX(0.0315); }
+  93.33% { transform: translateX(-14.84vw) scaleX(0.0315); }
+  96.67% { transform: translateX(-14.98vw) scaleX(0.0315); }
+  100% { transform: translateX(-15vw) scaleX(0.0315); }
 }
 @keyframes mwp-reveal-next {
-  from { clip-path: inset(0 0 0 175vw); }
-  to { clip-path: inset(0 0 0 -75vw); }
-}
-@keyframes mwp-bars-prev {
-  from { transform: translateX(-150vw) scaleX(1.5); }
-  to { transform: translateX(100vw) scaleX(1.5); }
+  0% { clip-path: inset(0 0 0 116.5vw); }
+  3.33% { clip-path: inset(0 0 0 116.48vw); }
+  6.67% { clip-path: inset(0 0 0 116.34vw); }
+  10% { clip-path: inset(0 0 0 115.97vw); }
+  13.33% { clip-path: inset(0 0 0 115.24vw); }
+  16.67% { clip-path: inset(0 0 0 114.04vw); }
+  20% { clip-path: inset(0 0 0 112.24vw); }
+  23.33% { clip-path: inset(0 0 0 109.74vw); }
+  26.67% { clip-path: inset(0 0 0 106.41vw); }
+  30% { clip-path: inset(0 0 0 102.14vw); }
+  33.33% { clip-path: inset(0 0 0 96.8vw); }
+  36.67% { clip-path: inset(0 0 0 90.27vw); }
+  40% { clip-path: inset(0 0 0 82.45vw); }
+  43.33% { clip-path: inset(0 0 0 73.21vw); }
+  46.67% { clip-path: inset(0 0 0 62.43vw); }
+  50% { clip-path: inset(0 0 0 50vw); }
+  53.33% { clip-path: inset(0 0 0 37.57vw); }
+  56.67% { clip-path: inset(0 0 0 26.79vw); }
+  60% { clip-path: inset(0 0 0 17.55vw); }
+  63.33% { clip-path: inset(0 0 0 9.73vw); }
+  66.67% { clip-path: inset(0 0 0 3.2vw); }
+  70% { clip-path: inset(0 0 0 -2.14vw); }
+  73.33% { clip-path: inset(0 0 0 -6.41vw); }
+  76.67% { clip-path: inset(0 0 0 -9.74vw); }
+  80% { clip-path: inset(0 0 0 -12.24vw); }
+  83.33% { clip-path: inset(0 0 0 -14.04vw); }
+  86.67% { clip-path: inset(0 0 0 -15.24vw); }
+  90% { clip-path: inset(0 0 0 -15.97vw); }
+  93.33% { clip-path: inset(0 0 0 -16.34vw); }
+  96.67% { clip-path: inset(0 0 0 -16.48vw); }
+  100% { clip-path: inset(0 0 0 -16.5vw); }
 }
 @keyframes mwp-reveal-prev {
-  from { clip-path: inset(0 175vw 0 0); }
-  to { clip-path: inset(0 -75vw 0 0); }
+  0% { clip-path: inset(0 116.5vw 0 0); }
+  3.33% { clip-path: inset(0 116.48vw 0 0); }
+  6.67% { clip-path: inset(0 116.34vw 0 0); }
+  10% { clip-path: inset(0 115.97vw 0 0); }
+  13.33% { clip-path: inset(0 115.24vw 0 0); }
+  16.67% { clip-path: inset(0 114.04vw 0 0); }
+  20% { clip-path: inset(0 112.24vw 0 0); }
+  23.33% { clip-path: inset(0 109.74vw 0 0); }
+  26.67% { clip-path: inset(0 106.41vw 0 0); }
+  30% { clip-path: inset(0 102.14vw 0 0); }
+  33.33% { clip-path: inset(0 96.8vw 0 0); }
+  36.67% { clip-path: inset(0 90.27vw 0 0); }
+  40% { clip-path: inset(0 82.45vw 0 0); }
+  43.33% { clip-path: inset(0 73.21vw 0 0); }
+  46.67% { clip-path: inset(0 62.43vw 0 0); }
+  50% { clip-path: inset(0 50vw 0 0); }
+  53.33% { clip-path: inset(0 37.57vw 0 0); }
+  56.67% { clip-path: inset(0 26.79vw 0 0); }
+  60% { clip-path: inset(0 17.55vw 0 0); }
+  63.33% { clip-path: inset(0 9.73vw 0 0); }
+  66.67% { clip-path: inset(0 3.2vw 0 0); }
+  70% { clip-path: inset(0 -2.14vw 0 0); }
+  73.33% { clip-path: inset(0 -6.41vw 0 0); }
+  76.67% { clip-path: inset(0 -9.74vw 0 0); }
+  80% { clip-path: inset(0 -12.24vw 0 0); }
+  83.33% { clip-path: inset(0 -14.04vw 0 0); }
+  86.67% { clip-path: inset(0 -15.24vw 0 0); }
+  90% { clip-path: inset(0 -15.97vw 0 0); }
+  93.33% { clip-path: inset(0 -16.34vw 0 0); }
+  96.67% { clip-path: inset(0 -16.48vw 0 0); }
+  100% { clip-path: inset(0 -16.5vw 0 0); }
 }
+/* single-pass wipe: end */

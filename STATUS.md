@@ -11,8 +11,8 @@
 - **Changed, at Michael's direction:** About first half cut by a quarter (Tuning: Top Hold 0.86, Top Sweep 1.32, Marquee Length 0.75). "About Section Bottom" interaction now `top 55%` to `bottom 24%` (was `top 65%` to `bottom -10%`). "Pricing Section Desktop" pin ends `bottom -325%` (was -300%), with the push-out and CTA steps 0.219 units later, so the finished cards hold about 0.5 screen; Pricing Shapes Drop End 0.1435, Form End 0.3061, Card Stagger 0.0239.
 - **Scroll catcher:** the bottom panel could stop partway in. New optional attribute `data-snap-ahead` gives one section its own settle zone; set to 0.9 on `.about-section.bottom` ("let's go with your suggestions"). Other sections keep 0.35.
 - **Outputs:** `src/site/scroll-magnet.js`, built site script, Site footer pin, the attribute in Webflow.
-- **Checked how:** staging, desktop Chrome, simulated wheel scrolls (see the next entry or the chat for the result). Not judged on a real trackpad.
-- **Needs Michael:** try it on his trackpad, take a backup, `git pull`, then `npx wrangler deploy` for the mirror.
+- **Checked how:** published staging, desktop Chrome, 2044×1029, simulated wheel scrolls. Five downward scrolls (gentle and strong) all ended exactly on the panel; three upward ones were not pulled back. Not judged on a real trackpad. State: built, verified (live); acceptance pending.
+- **Needs Michael:** try it on his trackpad, take a backup, `git pull`. No mirror deploy needed (it only backs up the stylesheets).
 
 ## 8 December 2026, 14:55 — Claude with Michael — About section scroll lengths in Tuning variables (R-083)
 - **Changed:** Michael wants to retune the About scroll pacing by hand (approved: "yes."). Three lengths were fixed numbers in `src/home/about-sequence.js`; they now come from the Webflow "Tuning" variables `About Top Hold screens` (1.15), `About Top Sweep screens` (1.76) and `About Marquee Length` (1). The sweep is now counted in screen heights, not 1.1 x screen width: the same at 1440x900, shorter on wider windows.
@@ -32,13 +32,13 @@
 - **Changed:** Michael felt the one-pass movement had lost something. From a comparison mock-up he picked option A ("A definitely"): three full-screen colours, 100ms apart, each easing on its own as in the old two-part wipe, crossing once (1.35s). Replaces the swelling bars of 12:30.
 - **Outputs:** `tools/wipe-keyframes.cjs` rewritten; rules in `src/site/index.css`; Site head CSS pin updated (the head hook and the site script are unchanged).
 - **Checked how:** positions calculated from the generated rules; staging check recorded in the project note `claude/single-pass-wipe-2026-12-08.md`.
-- **Needs Michael:** try it on staging, take a backup, `git pull`, then `npx wrangler deploy` for the mirror.
+- **Needs Michael:** try it on staging, take a backup, `git pull`. No mirror deploy needed (it only backs up the stylesheets).
 
 ## 8 December 2026, 12:30 — Claude with Michael — Swelling bars in the single-pass wipe (R-083)
 - **Changed:** the three bars between project pages now start thin (3% of the screen), swell towards the middle (55%) and shrink again, with easing, over 1.2s. Michael picked those numbers from a mock-up ("build - give me exact steps").
 - **Outputs:** new `tools/wipe-keyframes.cjs` holds the three numbers and writes the rules into `src/site/index.css` (`node tools/wipe-keyframes.cjs && npm run build`). The Site head hook now makes three bar elements.
 - **Checked how:** bar positions calculated from the generated rules; staging check after publishing recorded in the project note `claude/single-pass-wipe-2026-12-08.md`.
-- **Needs Michael:** try it on staging, take a backup, `git pull`, then `npx wrangler deploy` for the mirror.
+- **Needs Michael:** try it on staging, take a backup, `git pull`. No mirror deploy needed (it only backs up the stylesheets).
 
 ## 8 December 2026, 12:10 — Claude with Michael — Single-pass wipe between project pages (R-083)
 - **Changed:** project arrows and swipe now make one sweep (cross-document view transition): raspberry, coral and teal, 1.5 screens wide, 0.9s, the new project appearing behind its middle. Look in `src/site/index.css`, click half in `src/site/page-wipe-click.js`. A small `pagereveal` hook stays inline in the Site head (it must run before first paint), plus two `mwp-single` lines in the Home to Estimate transition script. Browsers without support keep the old two-part wipe.

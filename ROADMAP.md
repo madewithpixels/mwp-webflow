@@ -450,13 +450,13 @@
 **Note:** Probably the same strapline as R-087, which you dropped on 1 November 2026 because it could not be reproduced (brief #186). This task suggests you are seeing it again, or a different case, so ask when and at what width it happens before digging in. (inferred — confirm) R-087's notes: the blur comes from the scroll-tied Home interaction "Hero Fade Out", and a second, empty copy of it exists. D-017 applies to scroll animation changes.
 **Re-test (4 November 2026, brief #268):** reproduced at every width, including on first load (`blur(5px)` stuck). Cause and fix options in STATUS, 4 November 2026 entry. R-087 is the same fault.
 
-### R-206 · Perf-list version tweaks
+### R-186 · Voice Focus SS's are odd. make better ones
 **State:** planned · **Evidence:** none · **Acceptance:** pending
-**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-222 (brand logos animation), R-223 (Estimate page: no lite switch, pill in the way) and R-183 (Our promise and Your website sections in the lite version).
-**Task:** 43612478 in your boss list
+**Review (Michael, roadmap review 24 November 2026):** still to do.
+**Task:** 43612484 in your boss list
 **From:** your task list, added 20 November 2026 (brief #590).
-**Done when:** the changes you want to the performance (lite/low) version are made and checked on a weak device, on published staging. (inferred — confirm)
-**Note:** 'Perf-list' read as the Perf-Lite version and its stylesheet (typo, inferred — confirm); what to tweak isn't said, so ask or list candidates (R-157, R-149). Related: R-102, R-123.
+**Done when:** the Voice Focus project has new, well-framed screenshots in place of the odd ones, on published staging. (inferred — confirm)
+**Note:** SS read as screenshots. Taking the new screenshots is work for an agent; choosing them is yours. Uploading to the CMS: not published by agents (D-104). Related: R-182.
 
 ### R-164 · Add more logos to the brand carousel. Make them all white SVG's
 **State:** planned · **Evidence:** none · **Acceptance:** pending
@@ -466,13 +466,13 @@
 **Done when:** Dark-to-white logo carousel: more logos are in the brand carousel, each a white SVG, on published staging at desktop and phone. (inferred — confirm)
 **Note:** You supply the logos or say which brands; I don't know the list or whether you have the SVG files (inferred — confirm). Check each file is a clean single-colour SVG, small in size, with alt text. No new class without approval (D-006).
 
-### R-186 · Voice Focus SS's are odd. make better ones
+### R-206 · Perf-list version tweaks
 **State:** planned · **Evidence:** none · **Acceptance:** pending
-**Review (Michael, roadmap review 24 November 2026):** still to do.
-**Task:** 43612484 in your boss list
+**Review (Michael, roadmap review 24 November 2026):** its subtasks in boss are R-222 (brand logos animation), R-223 (Estimate page: no lite switch, pill in the way) and R-183 (Our promise and Your website sections in the lite version).
+**Task:** 43612478 in your boss list
 **From:** your task list, added 20 November 2026 (brief #590).
-**Done when:** the Voice Focus project has new, well-framed screenshots in place of the odd ones, on published staging. (inferred — confirm)
-**Note:** SS read as screenshots. Taking the new screenshots is work for an agent; choosing them is yours. Uploading to the CMS: not published by agents (D-104). Related: R-182.
+**Done when:** the changes you want to the performance (lite/low) version are made and checked on a weak device, on published staging. (inferred — confirm)
+**Note:** 'Perf-list' read as the Perf-Lite version and its stylesheet (typo, inferred — confirm); what to tweak isn't said, so ask or list candidates (R-157, R-149). Related: R-102, R-123.
 
 ### R-174 · Estimate page
 **State:** planned · **Evidence:** none · **Acceptance:** pending

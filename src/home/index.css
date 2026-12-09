@@ -344,17 +344,6 @@
 
 /* Formerly registered scripts */
 
-  /* Pricing CTA arrow: phones only */
-  @media screen and (min-width: 479px) {
-    .instant-quote-btn.mobile .grad-arrow-wrapper {
-      display: none !important;
-    }
-  }
-  @media screen and (max-width: 478px) {
-    .instant-quote-btn.mobile .button-inner > div:first-child {
-      grid-area: auto !important;
-    }
-  }
   /* Upright tablets keep the tablet hero height */
   @media (min-width: 480px) and (max-width: 767px) and (orientation: portrait) {
     body {

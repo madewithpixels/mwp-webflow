@@ -43,6 +43,14 @@
   let active = null; // the .folio-list-link under the pointer
   let isShown = false;
 
+  // After a menu jump the list lands under a pointer that hasn't moved, so a preview would pop up by itself. Hold the previews
+  // (and the row highlight) until the pointer really moves. Wheel / scroll frames and the browser's synthetic post-scroll
+  // mousemove (no movement) don't count.
+  const RESUME_MOVE_PX = MWP.tune('folio-preview-resume-move-px', 4);
+  let paused = false;
+  let pauseX = null;
+  let pauseY = null;
+
   function positionPreview() {
     const flipX = mouseX + PREVIEW_GAP + PREVIEW_W > window.innerWidth;
     const x = flipX ? mouseX - PREVIEW_GAP - PREVIEW_W : mouseX + PREVIEW_GAP;
@@ -151,7 +159,7 @@
 
   // What's under the pointer right now (the preview itself ignores the pointer)
   function hitTest() {
-    if (!known) return;
+    if (!known || paused) return;
     const el = document.elementFromPoint(mouseX, mouseY);
     setActive((el && el.closest('.folio-list-link')) || null);
     if (isShown) positionPreview();
@@ -171,9 +179,50 @@
     known = true;
     queue();
   }
+  function onMove(e) {
+    if (paused) {
+      if (pauseX === null) {
+        pauseX = e.clientX;
+        pauseY = e.clientY;
+        return;
+      }
+      if (Math.hypot(e.clientX - pauseX, e.clientY - pauseY) < RESUME_MOVE_PX) return;
+      paused = false;
+    }
+    track(e);
+  }
+  function onWheel(e) {
+    if (paused) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      known = true;
+      return;
+    }
+    track(e);
+  }
+  function pauseUntilMove() {
+    paused = true;
+    pauseX = known ? mouseX : null;
+    pauseY = known ? mouseY : null;
+    setActive(null);
+  }
+  // Menu links that jump (capture phase, so it runs before the nav handler stops the event), a hash landing from another page,
+  // and the heatmap's own jump event (dev origin only)
+  document.addEventListener(
+    'click',
+    (e) => {
+      const a = e.target.closest && e.target.closest('.mwp-css-nav_link[href]');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (href === '/' || href.charAt(0) === '#' || href.indexOf('/#') === 0) pauseUntilMove();
+    },
+    true,
+  );
+  window.addEventListener('mwp:navigation-jump', pauseUntilMove);
+  if (location.hash) pauseUntilMove();
 
-  document.addEventListener('mousemove', track, { passive: true });
-  window.addEventListener('wheel', track, { passive: true }); // trackpad scrolls don't move the pointer, but say where it is
+  document.addEventListener('mousemove', onMove, { passive: true });
+  window.addEventListener('wheel', onWheel, { passive: true }); // trackpad scrolls don't move the pointer, but say where it is
   MWP.onScroll(queue);
   // Pointer left the window
   document.addEventListener('mouseout', (e) => {

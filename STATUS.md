@@ -7,6 +7,12 @@
 
 
 
+## 9 December 2026, 20:45 — Claude with Michael — First separator rides the folio wall while it parts (R-083)
+
+- **Changed:** Michael asked whether the first separator could rise with the bottom of the folio wall during the parting and come back down afterwards. New `src/home/separator-rides-wall.js`, imported in `src/home/index.js`. It follows the front folded row, only while the fold is under way; off with reduced motion. Not yet committed, shipped or published.
+- **Checked how:** the same code run in Chrome on the published staging page, at 2044×973 and in frames of 390×760, 820×900 and 844×390: the line sits under the wall through the parting and returns to the bottom. Checked at scroll stops; motion, Safari and real devices not checked. Not built locally. Evidence: none until shipped. Acceptance: pending.
+- **Needs Michael:** `npm run ship`, new Home footer tag, publish to staging, try it.
+
 ## 8 December 2026, 17:47 — Claude with Michael — Bevel on the contact button's hover and focus (R-083)
 
 - **Changed:** Michael: "add a slight bevel to the Get in touch button hover and focus state in the contact form - I've already done the resting state". Top edge on hover and focus is now a lighter raspberry; new Palette variable "Raspberry Light" (`--raspberry-light`, the style tool flattens a colour mix written directly). Resting state untouched. Published to staging only. Michael also deployed the mirror (version 0840b2f7) and pulled with boss's roadmap-order commit on top.

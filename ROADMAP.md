@@ -684,6 +684,15 @@ Related: R-035 (marquee typography), R-098 (gap above the pricing cards), R-032,
 **Done when:** the separator's first grow animation has a better feel, agreed by Michael from options, on published staging at desktop. (inferred — confirm)
 **Note:** 'Initial' read as the grow when the page first loads or the first separator scrolls in (inferred — confirm). Options first (D-007): show two or three motion ideas and Michael picks. Related: R-034.
 
+### R-210 · Add MWP:Lab to portfolio section
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Review (Michael, roadmap review 24 November 2026):** still to do, likely phase two.
+**Review (Michael, roadmap review 24 November 2026):** the projects to add, from boss: SmashBurger, Griddle, Lattice, .boss, Content Studio / HG Installs, Cookie Consent Banner.
+**Task:** 43612517 in your boss list
+**From:** your task list, added 24 November 2026 (brief #595).
+**Done when:** MWP:Lab appears in the portfolio section on the Home page like the other projects, with its image, title and link, on published staging. (inferred — confirm)
+**Note:** The task reads 'Add MWP' in the brief; boss's list has it as 'Add MWP:Lab to portfolio section'. Whether it is a new project page or a link out, and where it sits in the order, aren't said, and the images and text need to come from you (inferred — confirm). Portfolio items are CMS items; creating one is not done without your say-so.
+
 ### R-181 · Hero Folio Wall Explorer.
 **State:** planned · **Evidence:** none · **Acceptance:** pending
 **Review (Michael, roadmap review 24 November 2026):** still wanted, probably phase two.
@@ -771,15 +780,6 @@ Related: R-035 (marquee typography), R-098 (gap above the pricing cards), R-032,
 **From:** your task list, added 24 November 2026 (brief #595).
 **Done when:** when 'Your website. Built to last.' appears, nothing visibly moves up or down; only the intended slide and stagger are seen, on published staging in Chrome at desktop. (inferred — confirm)
 **Note:** Your fix: lengthen the lead-in so the section settles before the staggers start. Carries on R-151 (the slide in from the right built 12 November 2026, brief #581). Animation timing: check in Claude in Chrome, and see the D-017 notes before changing scroll animations. Related: R-179, R-183.
-
-### R-210 · Add MWP:Lab to portfolio section
-**State:** planned · **Evidence:** none · **Acceptance:** pending
-**Review (Michael, roadmap review 24 November 2026):** still to do, likely phase two.
-**Review (Michael, roadmap review 24 November 2026):** the projects to add, from boss: SmashBurger, Griddle, Lattice, .boss, Content Studio / HG Installs, Cookie Consent Banner.
-**Task:** 43612517 in your boss list
-**From:** your task list, added 24 November 2026 (brief #595).
-**Done when:** MWP:Lab appears in the portfolio section on the Home page like the other projects, with its image, title and link, on published staging. (inferred — confirm)
-**Note:** The task reads 'Add MWP' in the brief; boss's list has it as 'Add MWP:Lab to portfolio section'. Whether it is a new project page or a link out, and where it sits in the order, aren't said, and the images and text need to come from you (inferred — confirm). Portfolio items are CMS items; creating one is not done without your say-so.
 
 ### R-211 · The edges of the slanted gradient fade at the start of the Tickler Marquee section are visible as the section scrolls over the 'Our promise' content.
 **State:** done (Michael, roadmap review 24 November 2026; same issue as R-179) · **Evidence:** none · **Acceptance:** accepted (Michael, roadmap review 24 November 2026)

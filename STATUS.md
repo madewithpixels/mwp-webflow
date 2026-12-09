@@ -7,6 +7,13 @@
 
 
 
+## 9 December 2026, 22:50 — Claude with Michael — Work comes up sooner; the pricing line sits on the bottom edge
+
+- Michael: empty scroll between the pricing CTA and Work. In Webflow, `Portfolio` at 1280px and up: margin-top -50svh -> -75svh.
+- Then: the pricing line floated about 11px off the bottom, with Portfolio's line showing under it. The "Pricing Section Desktop" interaction was moving it along with the other separators.
+- `pricing-exit.js`: holds the line on the bottom edge, and widens it to match Portfolio's line (which overhangs the screen) before the two swap.
+- **Needs Michael:** `npm run ship`, then the home script tag, publish to staging.
+
 ## 9 December 2026, 22:30 — Claude with Michael — Folio top gap, and the shadow at the scroll catch
 
 - Michael: a band of folio missing under the line at the top; the catch stopped with the folio's shadow still on screen, needing another scroll.

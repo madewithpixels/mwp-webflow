@@ -34,8 +34,13 @@
   });
   line.className = 'seperator has-bg-slate mwp-pricing-line';
   line.setAttribute('aria-hidden', 'true');
-  line.style.cssText = 'position:fixed;left:0;right:0;bottom:0;margin:0;z-index:500;pointer-events:none;visibility:hidden';
+  line.style.cssText = 'position:fixed;left:0;right:0;width:auto;bottom:0;margin:0;z-index:500;pointer-events:none;visibility:hidden';
   document.body.appendChild(line);
+  // "Pricing Section Desktop" slides the separators out of the way and catches this one too (it lifted it off the
+  // bottom edge): hold it down
+  var hold = document.createElement('style');
+  hold.textContent = '.mwp-pricing-line{transform:none!important}';
+  document.head.appendChild(hold);
 
   function progress() {
     var sp = s.parentElement,
@@ -99,6 +104,11 @@
       if (b.dataset.mwpSlide) b.style.transform = 'translateX(' + px(b.style.transform.replace('translateX(', '')) * widen + 'px)';
       if (show >= 1) b.style.visibility = 'hidden';
     });
+    // Portfolio's line overhangs the screen: widen to match it on the way, so the two meet as one
+    var near = ease(clamp(1 - (landing.getBoundingClientRect().top - vh) / vh)),
+      over = getComputedStyle(landing);
+    line.style.left = px(over.marginLeft) * near + 'px';
+    line.style.right = px(over.marginRight) * near + 'px';
     line.style.opacity = show;
     line.style.visibility = show > 0 && landing.getBoundingClientRect().top > vh - h + 0.5 ? '' : 'hidden';
   }

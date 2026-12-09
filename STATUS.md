@@ -12,6 +12,7 @@
 - **Changed:** Michael asked whether the first separator could rise with the bottom of the folio wall during the parting and come back down afterwards. New `src/home/separator-rides-wall.js`, imported in `src/home/index.js`. It follows the front folded row, only while the fold is under way; off with reduced motion. Not yet committed, shipped or published.
 - **Checked how:** the same code run in Chrome on the published staging page, at 2044×973 and in frames of 390×760, 820×900 and 844×390: the line sits under the wall through the parting and returns to the bottom. Checked at scroll stops; motion, Safari and real devices not checked. Not built locally. Evidence: none until shipped. Acceptance: pending.
 - **Needs Michael:** `npm run ship`, new Home footer tag, publish to staging, try it.
+- **Follow-up, 20:50:** shipped as 0bb2270; Michael on staging: "it doesn't quite match the movement of the bottom edge". Cause: the script read the wall before GSAP moved it (about 54px behind at speed). Now runs on GSAP's ticker; the same change tried on staging held within 0.4px during a wheel scroll at 2044×1029. Needs shipping again.
 
 ## 8 December 2026, 17:47 — Claude with Michael — Bevel on the contact button's hover and focus (R-083)
 

@@ -1,6 +1,13 @@
 /* Pricing desktop colour shapes (was Home footer inline script). Cut unchanged. */
   // Pricing (desktop): scroll-tied colour shapes; text and CTA are the native "Pricing Section Desktop" interaction
   (function () {
+    // The pin is 8 screens: the 7-screen sequence, plus one screen where everything stands still so the cards can be read.
+    // This turns a share of the pin into a share of the sequence. Keep with "Pricing Section Desktop" (end "bottom -550%").
+    MWP.pricingSequence = function (p) {
+      var HOLD_AT = 0.47,
+        x = (p * 8) / 7;
+      return x <= HOLD_AT ? x : x <= HOLD_AT + 1 / 7 ? HOLD_AT : x - 1 / 7;
+    };
     var START = MWP.tune('pricing-shapes-start', 0), // hold before the first card drops (share of the pin)
       DROP_END = MWP.tune('pricing-shapes-drop-end', 0.15),
       FORM_END = MWP.tune('pricing-shapes-form-end', 0.32),
@@ -38,7 +45,7 @@
       // progress through the pin (.pin-spacer)
       var sp = s.parentElement;
       var host = sp && sp.classList.contains('pin-spacer') ? sp : s;
-      return clamp(-host.getBoundingClientRect().top / Math.max(1, host === s ? s.offsetHeight : host.offsetHeight - s.offsetHeight));
+      return MWP.pricingSequence(clamp(-host.getBoundingClientRect().top / Math.max(1, host === s ? s.offsetHeight : host.offsetHeight - s.offsetHeight)));
     }
     function measure() {
       if (!desktop.matches) return;

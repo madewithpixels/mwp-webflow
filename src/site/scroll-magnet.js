@@ -1,6 +1,7 @@
 // Scroll magnet (desktop): sections with the attribute data-snap catch a downward scroll at their start, keeping its speed
 // and absorbing the trackpad's leftover coasting; a slow scroll that stops just short of (or just past) a start glides the
 // last bit. data-snap="" catches at the top; a number lands that many screen heights in (data-snap="1").
+// data-snap-progress="0.5" on a pinned section catches that far through its pin.
 // Off for reduced motion and while the menu is open; menu jumps are never caught.
 (function () {
   'use strict';
@@ -41,6 +42,12 @@
   function starts() {
     // absolute scroll position of each data-snap section's start (a GSAP pin's .pin-spacer if it has one)
     var out = [];
+    document.querySelectorAll('[data-snap-progress]').forEach(function (el) {
+      var spacer = el.parentElement;
+      if (!spacer || !spacer.classList.contains('pin-spacer')) return; // not pinned at this size
+      var p = parseFloat(el.getAttribute('data-snap-progress')) || 0;
+      out.push(window.scrollY + spacer.getBoundingClientRect().top + p * (spacer.offsetHeight - el.offsetHeight));
+    });
     document.querySelectorAll('[data-snap]').forEach(function (el) {
       if (!el.offsetHeight) return; // hidden at this breakpoint
       var p = el.parentElement,

@@ -9,6 +9,7 @@ import './scroll-cue.js';
 import './hero-nav.js';
 import './ticker.js';
 import './pricing.js';
+import './pricing-exit.js';
 import './heart-morph.js';
 import './about-sequence.js';
 import './logo-marquee.js';

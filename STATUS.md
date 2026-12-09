@@ -7,6 +7,13 @@
 
 
 
+## 9 December 2026, 21:30 — Claude with Michael — Pricing cards leave through their own mask and become the line (R-083)
+
+- **Changed:** Michael asked (experimental, he has a backup) for the card text to stagger off the opposite way, the mask to take the cards to the bottom as a separator that stays through the pricing call-to-action, and Portfolio to capture it. New `src/home/pricing-exit.js`. On a prototype: "it works", with the call-to-action to arrive later to stop the cross-fade; then "Yes that works. Build it". "Pricing Section Desktop" still needs its "Cards push out left" action removed and the call-to-action actions moved later; that goes in with the new script tag. Not yet committed, shipped or published.
+- **Checked how:** prototype in Chrome on staging, about 2044×1029 and 2044×973, at scroll stops. Not checked: motion, Safari, other desktop sizes. Evidence: none until shipped. Acceptance: pending.
+- **Needs Michael:** `npm run ship`, publish to staging, try it.
+- **Follow-up, 21:30:** Michael: "the cards need an extra beat of still time to be readable though - it's too easy to skip past them in a single scroll". Pin 7 → 8 screens, the extra screen standing still on the cards; the scroll catcher (`src/site/scroll-magnet.js`, new `data-snap-progress`) now stops a flick there. Needs the interaction end at `bottom -550%` and both script tags (site and home). Not yet tried in a browser.
+
 ## 9 December 2026, 21:15 — Claude with Michael — Intro keeps only its top separator (R-083)
 
 - **Changed:** Michael: "the intro section should only have the top sep - the next one comes in with about.top and stays right until it breaks out into the pricing cards". New `src/home/separator-handover.js`: the folio wall's line is hidden once the Intro's top line reaches it. At tablet and below, where About's own line is switched off, it shows again on About's top edge. About's line was not moved: on desktop it already behaves as described. Not yet committed, shipped or published.

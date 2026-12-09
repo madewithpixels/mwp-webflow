@@ -155,12 +155,17 @@
     var layerChecked = false;
     var pairs = null;
 
+    // testi-reveal.js: the wall stays still while the bubbles leave, instead of scrolling away
+    function held() {
+      return (testi && parseFloat(testi.getAttribute('data-mwp-held'))) || 0;
+    }
     function scrolled(vh) {
       var tr = testi.getBoundingClientRect();
       var at = START_UNIT / 192, // how far through the wall's timeline
+        height = tr.height - held(), // without the extra screen the wall is held for
         units = parseFloat(testi.getAttribute('data-mwp-reveal')) || 0;
       // with the reveal (testi-reveal.js) the timeline starts at the top of the screen and has 8 more units up front
-      var startTop = units ? -((at * units + 8) / (units + 8)) * tr.height : vh - at * (tr.height + vh);
+      var startTop = units ? -((at * units + 8) / (units + 8)) * height : vh - at * (height + vh);
       return startTop - tr.top;
     }
     function progress(vh) {
@@ -174,7 +179,7 @@
     function assign(vh, vw) {
       var cr = contact.getBoundingClientRect();
       // pair by start/end positions so scrolling up and down picks the same bubbles
-      var back = Math.max(0, scrolled(vh));
+      var back = held() ? 0 : Math.max(0, scrolled(vh)); // a held wall's tiles are still where they started
       var shift = cr.top - END_AT * vh;
       var chips = Array.prototype.slice.call(testi.querySelectorAll('.testi-wall_chip')).filter(function (c) {
         return !c.closest('.testi-wall_backrow');

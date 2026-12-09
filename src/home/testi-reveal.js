@@ -1,12 +1,18 @@
 /* Folio to testimonials (desktop): the wall is already in place and the folio section lifts off it, casting a shadow.
    No line of its own at the top of the wall. The wall's opening tilt runs slower, so it is still turning as it is uncovered.
+   One line: Portfolio's own is lent to the page, so it stays at the top through the testimonials and Contact.
+   At the far end the wall does not scroll away: it stays put and fades (heart-morph.js) while Contact comes up over it.
    Adjusts the "Testimonial Wall" interaction in place; everything is put back below 992px, with reduced motion or in lite. */
 (function () {
   var testi = document.querySelector('.testi-wall'),
     port = document.querySelector('section.portfolio'),
     box = port && port.querySelector(':scope > .container'),
-    seam = document.querySelector('.content-main > .seperator.is-position-sticky-top');
-  if (!testi || !box || !seam) return;
+    seam = document.querySelector('.content-main > .seperator.is-position-sticky-top:not(.is-in-portfolio)'),
+    line = port && port.querySelector(':scope > .seperator.is-in-portfolio'),
+    contact = document.querySelector('.content-main > .contact'),
+    sticky = testi && testi.querySelector('.testi-wall_sticky'),
+    shade = testi && testi.querySelector('.testi-wall_bg-overlay');
+  if (!testi || !box || !seam || !line || !contact || !sticky || !shade) return;
   var desktop = window.matchMedia('(min-width: 992px)'),
     reduce = MWP.reduce,
     root = document.documentElement;
@@ -33,6 +39,7 @@
       tl.mwpWas ||
       (tl.mwpWas = {
         start: st.vars.start,
+        end: st.vars.end,
         duration: tl.duration(),
         tweens: tl.getChildren(false, true, true).map(function (k) {
           return { k: k, s: k.startTime(), d: k.duration() };
@@ -46,6 +53,8 @@
     });
     // from the moment the wall is in place (it is hidden until then), not from when its top edge enters the screen
     st.vars.start = slow ? 'clamp(top top)' : was.start;
+    // the section is one screen taller for the held wall; the timeline still ends where it did
+    st.vars.end = slow ? 'clamp(bottom-=' + window.innerHeight + ' top)' : was.end;
     return was.duration;
   }
   function attr(name, v) {
@@ -56,6 +65,11 @@
     testi.style.height = testi.style.marginTop = '';
     port.style.paddingBottom = port.style.zIndex = port.style.boxShadow = port.style.clipPath = '';
     box.style.paddingBottom = seam.style.display = '';
+    port.style.marginTop = line.style.marginTop = '';
+    port.insertBefore(line, port.firstChild);
+    contact.style.marginTop = contact.style.position = contact.style.zIndex = '';
+    sticky.style.visibility = shade.style.visibility = '';
+    testi.removeAttribute('data-mwp-held');
     testi.removeAttribute('data-mwp-reveal');
     attr('data-snap', snap);
     attr('data-nav-offset', nav);
@@ -74,7 +88,17 @@
         units = retime(st, true),
         unit = (testi.offsetHeight + vh) / units, // scroll distance of one timeline unit, as it was
         space = getComputedStyle(port).paddingBottom;
-      testi.style.height = unit * (units + EXTRA) + 'px';
+      // one screen more of the pinned wall, with Contact pulled up over it: same place on the page, wall held still
+      testi.style.height = unit * (units + EXTRA) + vh + 'px';
+      contact.style.marginTop = -vh + 'px';
+      contact.style.position = 'relative';
+      contact.style.zIndex = '1';
+      testi.setAttribute('data-mwp-held', vh); // read by heart-morph.js
+      // the folio's line moves out of its section, into the same spot, so it never has to let go
+      var lift = getComputedStyle(port).marginTop;
+      port.parentNode.insertBefore(line, port);
+      line.style.marginTop = lift;
+      port.style.marginTop = -line.offsetHeight + 'px';
       testi.style.marginTop = -vh + 'px';
       // the folio's own line holds on to the end of the section: the space after the list moves inside its container
       port.style.paddingBottom = '0px';
@@ -89,6 +113,13 @@
       testi.setAttribute('data-nav-offset', (menu / vh).toFixed(3));
     }
     window.ScrollTrigger.refresh();
+    spent();
+  }
+  // once Contact fills the screen the faded wall must not come back as it scrolls off
+  function spent() {
+    if (!on) return;
+    var v = contact.getBoundingClientRect().top <= 1 ? 'hidden' : '';
+    if (sticky.style.visibility !== v) sticky.style.visibility = shade.style.visibility = v;
   }
   function resized() {
     var now = window.innerWidth + 'x' + window.innerHeight;
@@ -108,6 +139,7 @@
       });
     } else if (++tries < 80) setTimeout(wait, 250);
   })();
+  MWP.onScroll(spent);
   MWP.onResize(resized);
   if (reduce.addEventListener) reduce.addEventListener('change', apply);
   new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-lite'] });

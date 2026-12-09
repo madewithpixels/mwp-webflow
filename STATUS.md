@@ -7,6 +7,13 @@
 
 
 
+## 9 December 2026, 22:20 — Claude with Michael — One line to the end; the wall holds while the bubbles leave
+
+- Michael did not like a line capping the leaving wall (wiped on from the right or not): it drew the eye to the clipped bubbles. Instead the folio's line stays pinned through the testimonials, and the wall must not clip.
+- `testi-reveal.js`: Portfolio's line is lent to `.content-main` (stays to the end of the page); wall section one screen taller with Contact pulled up over it, so the wall stays put while it fades; timeline end adjusted to match.
+- `heart-morph.js`: allows for the held wall (start point, tile positions).
+- **Needs Michael:** `npm run ship`, then the home script tag, publish to staging. Not yet seen running as built.
+
 ## 9 December 2026, 22:10 — Claude with Michael — Folio lifts off the testimonial wall
 
 - Michael chose the mock-up with the wall already in place and a shadow from the folio, no line on the wall ("bingo").

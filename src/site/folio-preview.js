@@ -22,9 +22,16 @@
 
   // The one rule Webflow's UI can't express (it needs :not): while the script is in charge, the browser's own :hover on a row
   // the pointer is no longer really over (trackpad scroll) shows nothing. The look itself is the Designer's is-hovered class.
+  // The neutral padding is read from a row that isn't hovered (it varies by breakpoint), so it can't go stale if the Designer changes.
   const css = document.createElement('style');
-  css.textContent = ['html.mwp-folio-js .folio-list-link:hover:not(.is-hovered){padding-left:0;background-color:transparent;font-style:normal}', '@media (min-width:1920px){html.mwp-folio-js .folio-list-link:hover:not(.is-hovered){padding-left:2rem}}'].join('\n');
+  css.textContent = 'html.mwp-folio-js .folio-list-link:hover:not(.is-hovered){padding-left:var(--mwp-folio-pad,0px);background-color:transparent;font-style:normal}';
   document.head.appendChild(css);
+  function syncBasePad() {
+    const calm = Array.from(folioItems).find((el) => !el.matches(':hover') && !el.classList.contains('is-hovered'));
+    if (calm) document.documentElement.style.setProperty('--mwp-folio-pad', getComputedStyle(calm).paddingLeft);
+  }
+  syncBasePad();
+  window.addEventListener('resize', syncBasePad, { passive: true });
   document.documentElement.classList.add('mwp-folio-js');
 
   const preview = document.createElement('div');

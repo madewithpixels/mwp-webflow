@@ -586,6 +586,43 @@
     }
   }
 
+/* Folio wall trim (moved here from the "Folio Trim (CSS)" embed, 9 Dec 2026). Tiles never on screen (measured at 2044x973) were deleted in the Designer. Rows are centred flex boxes and the drift is a % of row width, so each row gets padding equal to the space the deleted tiles took: width, centre and drift are unchanged. If tiles are added or removed in a row, change its --fw-trim-l / --fw-trim-r (tile counts). Hidden, not deleted (display: none, so the lazy images are never fetched; easy to undo): rows 0-1 (nth-child 1-2: they leave before the staggered fade fills them) keep one tile of height and their original width; row 7 (nth-child 8) hides its first two tiles (writingsheffield02, kadow01) and last tile (kadow02), compensated in its --fw-trim values (5 / 3). Row 8 (nth-child 9) is fully shown. */
+
+  .folio-wall {
+    --fw-step: calc(max(24svh, 14vw) + 0.5rem);
+  }
+  @media (scripting: none) {
+    .folio-wall {
+      --fw-step: calc(17svh + 1.2svh);
+    }
+  }
+  .folio-wall_row {
+    padding-left: calc(var(--fw-trim-l, 0) * var(--fw-step));
+    padding-right: calc(var(--fw-trim-r, 0) * var(--fw-step));
+  }
+  .folio-wall_row:nth-child(1) { --fw-trim-l: 2; --fw-trim-r: 1; }
+  .folio-wall_row:nth-child(2) { --fw-trim-l: 2; --fw-trim-r: 1; }
+  .folio-wall_row:nth-child(3) { --fw-trim-l: 2; --fw-trim-r: 1; }
+  .folio-wall_row:nth-child(4) { --fw-trim-l: 2; --fw-trim-r: 1; }
+  .folio-wall_row:nth-child(5) { --fw-trim-l: 1; --fw-trim-r: 1; }
+  .folio-wall_row:nth-child(6) { --fw-trim-l: 1; --fw-trim-r: 2; }
+  .folio-wall_row:nth-child(7) { --fw-trim-l: 1; --fw-trim-r: 0; }
+  .folio-wall_row:nth-child(8) { --fw-trim-l: 5; --fw-trim-r: 3; }
+  .folio-wall_row:nth-child(9) { --fw-trim-l: 10; --fw-trim-r: 2; }
+  /* Rows 0-1: never seen. Hide the tiles, keep the original size (17 tiles wide, 1 tile high) */
+  .folio-wall_row:nth-child(-n + 2) {
+    min-width: calc(17 * var(--fw-step) - 0.5rem);
+    min-height: calc(var(--fw-step) - 0.5rem);
+  }
+  .folio-wall_row:nth-child(-n + 2) > * {
+    display: none;
+  }
+  /* Row 7: hide the first two and the last tile (the padding above compensates) */
+  .folio-wall_row:nth-child(8) > :nth-child(-n + 2),
+  .folio-wall_row:nth-child(8) > :nth-child(n + 12) {
+    display: none;
+  }
+
 /* No JavaScript (scripting: none): the scroll-pinned sections become a plain page. Reuses nothing from the JS build. Browsers without the scripting media feature (before Chrome 120, Safari 17, Firefox 113) skip it. CSS-only animation stands in for the scroll effects. The Instant Estimate needs JavaScript, so its links are hidden. */
 
   @keyframes mwp-folio-drift {
@@ -718,8 +755,7 @@
       justify-items: start;
       padding: 0 6vw 8svh;
     }
-    .folio-wall-strapline,
-    .folio-wall-strapline.mobile {
+    .folio-wall-strapline {
       margin-top: 0.75rem;
     }
     /* 3. logo carousel: a vertical loop, no script */

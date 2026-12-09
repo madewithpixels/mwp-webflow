@@ -104,11 +104,16 @@
       if (b.dataset.mwpSlide) b.style.transform = 'translateX(' + px(b.style.transform.replace('translateX(', '')) * widen + 'px)';
       if (show >= 1) b.style.visibility = 'hidden';
     });
-    // Portfolio's line overhangs the screen: widen to match it on the way, so the two meet as one
+    // Portfolio's line splits its colours at other points: ease to match on the way, so the two meet as one
     var near = ease(clamp(1 - (landing.getBoundingClientRect().top - vh) / vh)),
-      over = getComputedStyle(landing);
-    line.style.left = px(over.marginLeft) * near + 'px';
-    line.style.right = px(over.marginRight) * near + 'px';
+      parts = landing.children;
+    if (near > 0 && parts.length === 3) {
+      var w = line.offsetWidth,
+        gap = px(getComputedStyle(line).columnGap),
+        x1 = w / 3 + (parts[1].getBoundingClientRect().left - w / 3) * near,
+        x2 = (2 * w) / 3 + (parts[2].getBoundingClientRect().left - (2 * w) / 3) * near;
+      line.style.gridTemplateColumns = x1 - gap + 'px ' + (x2 - x1 - gap) + 'px 1fr';
+    } else line.style.gridTemplateColumns = '';
     line.style.opacity = show;
     line.style.visibility = show > 0 && landing.getBoundingClientRect().top > vh - h + 0.5 ? '' : 'hidden';
   }

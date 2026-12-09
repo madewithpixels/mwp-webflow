@@ -7,6 +7,13 @@
 
 
 
+## 9 December 2026, 23:00 — Claude with Michael — Sideways scroll from the lent line
+
+- Michael: horizontal overflow in the testimonials. The page was 102px too wide at 2044px: Portfolio's line, moved into `.content-main`, kept its side overhang.
+- `testi-reveal.js`: the lent line fits the screen, with its colour splits where they were.
+- `pricing-exit.js`: matches those splits by column widths, no longer by overhanging.
+- **Needs Michael:** `npm run ship`, then the home script tag, publish to staging.
+
 ## 9 December 2026, 22:50 — Claude with Michael — Work comes up sooner; the pricing line sits on the bottom edge
 
 - Michael: empty scroll between the pricing CTA and Work. In Webflow, `Portfolio` at 1280px and up: margin-top -50svh -> -75svh.

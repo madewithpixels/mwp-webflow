@@ -67,6 +67,7 @@
     port.style.paddingBottom = port.style.zIndex = port.style.boxShadow = port.style.clipPath = '';
     box.style.paddingBottom = seam.style.display = '';
     port.style.marginTop = line.style.marginTop = port.style.display = '';
+    line.style.marginLeft = line.style.marginRight = line.style.gridTemplateColumns = '';
     port.insertBefore(line, port.firstChild);
     contact.style.marginTop = contact.style.position = contact.style.zIndex = '';
     sticky.style.visibility = shade.style.visibility = '';
@@ -96,9 +97,17 @@
       contact.style.zIndex = '1';
       testi.setAttribute('data-mwp-held', vh); // read by heart-morph.js
       // the folio's line moves out of its section, into the same spot, so it never has to let go
-      var lift = getComputedStyle(port).marginTop;
+      var lift = getComputedStyle(port).marginTop,
+        look = getComputedStyle(line),
+        over = -parseFloat(look.marginLeft) || 0, // it overhangs each side of the screen, cancelled by the section's padding
+        cols = look.gridTemplateColumns.split(' ').map(parseFloat);
       port.parentNode.insertBefore(line, port);
       line.style.marginTop = lift;
+      // outside the section that overhang would widen the page: fit the screen, colours split where they did
+      if (over > 0 && cols.length === 3) {
+        line.style.marginLeft = line.style.marginRight = '0px';
+        line.style.gridTemplateColumns = cols[0] - over + 'px ' + cols[1] + 'px 1fr';
+      }
       port.style.marginTop = -line.offsetHeight + 'px';
       port.style.display = 'flow-root'; // with the line gone, the container's top margin would collapse out and leave a gap
       testi.style.marginTop = -vh + 'px';

@@ -7,6 +7,12 @@
 
 
 
+## 9 December 2026, 22:30 — Claude with Michael — Folio top gap, and the shadow at the scroll catch
+
+- Michael: a band of folio missing under the line at the top; the catch stopped with the folio's shadow still on screen, needing another scroll.
+- `testi-reveal.js`: Portfolio is `flow-root` while the line is lent out (its container's top margin was collapsing through, about 200px at desktop); the wall's catch lands 260px further on, so the shadow leaves in the same glide.
+- **Needs Michael:** `npm run ship`, then the home script tag, publish to staging.
+
 ## 9 December 2026, 22:20 — Claude with Michael — One line to the end; the wall holds while the bubbles leave
 
 - Michael did not like a line capping the leaving wall (wiped on from the right or not): it drew the eye to the clipped bubbles. Instead the folio's line stays pinned through the testimonials, and the wall must not clip.

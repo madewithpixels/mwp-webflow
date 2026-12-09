@@ -21,6 +21,7 @@
   var SHADOW = '0 1px 0 rgba(0,0,0,.35), 0 20px 36px rgba(0,0,0,.45), 0 72px 160px rgba(0,0,0,.55)';
   var snap = testi.getAttribute('data-snap'),
     nav = testi.getAttribute('data-nav-offset');
+  var SHADOW_REACH = 260; // px SHADOW hangs below the folio (72 + 160, and a little over)
   var on = false,
     size = '';
 
@@ -65,7 +66,7 @@
     testi.style.height = testi.style.marginTop = '';
     port.style.paddingBottom = port.style.zIndex = port.style.boxShadow = port.style.clipPath = '';
     box.style.paddingBottom = seam.style.display = '';
-    port.style.marginTop = line.style.marginTop = '';
+    port.style.marginTop = line.style.marginTop = port.style.display = '';
     port.insertBefore(line, port.firstChild);
     contact.style.marginTop = contact.style.position = contact.style.zIndex = '';
     sticky.style.visibility = shade.style.visibility = '';
@@ -99,6 +100,7 @@
       port.parentNode.insertBefore(line, port);
       line.style.marginTop = lift;
       port.style.marginTop = -line.offsetHeight + 'px';
+      port.style.display = 'flow-root'; // with the line gone, the container's top margin would collapse out and leave a gap
       testi.style.marginTop = -vh + 'px';
       // the folio's own line holds on to the end of the section: the space after the list moves inside its container
       port.style.paddingBottom = '0px';
@@ -108,7 +110,8 @@
       port.style.clipPath = 'inset(0 0 -320px 0)'; // shadow below only
       seam.style.display = 'none';
       testi.setAttribute('data-mwp-reveal', units); // read by heart-morph.js
-      testi.setAttribute('data-snap', '1'); // scroll catcher: once the wall is fully uncovered
+      // scroll catcher: once the wall is uncovered and the folio's shadow has left the screen with it
+      testi.setAttribute('data-snap', ((vh + SHADOW_REACH) / vh).toFixed(3));
       var menu = (parseFloat(nav) || 0) * vh + vh + EXTRA * unit; // menu jump: same point in the wall's story as before
       testi.setAttribute('data-nav-offset', (menu / vh).toFixed(3));
     }

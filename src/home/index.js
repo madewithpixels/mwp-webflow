@@ -4,6 +4,7 @@ import './scroll-order-and-menu-jump.js';
 import './folio-wall-lift.js';
 import './separator-rides-wall.js';
 import './separator-handover.js';
+import './testi-reveal.js';
 import './pricing-stacked-switch.js';
 import './scroll-cue.js';
 import './hero-nav.js';

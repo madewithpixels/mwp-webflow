@@ -157,7 +157,10 @@
 
     function scrolled(vh) {
       var tr = testi.getBoundingClientRect();
-      var startTop = vh - (START_UNIT / 192) * (tr.height + vh);
+      var at = START_UNIT / 192, // how far through the wall's timeline
+        units = parseFloat(testi.getAttribute('data-mwp-reveal')) || 0;
+      // with the reveal (testi-reveal.js) the timeline starts at the top of the screen and has 8 more units up front
+      var startTop = units ? -((at * units + 8) / (units + 8)) * tr.height : vh - at * (tr.height + vh);
       return startTop - tr.top;
     }
     function progress(vh) {

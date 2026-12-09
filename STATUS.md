@@ -7,6 +7,13 @@
 
 
 
+## 9 December 2026, 22:10 — Claude with Michael — Folio lifts off the testimonial wall
+
+- Michael chose the mock-up with the wall already in place and a shadow from the folio, no line on the wall ("bingo").
+- New `src/home/testi-reveal.js` (desktop, motion on, not lite): wall pulled up one screen behind Portfolio; its opening tilt retimed (10 → 18 timeline units); Portfolio's line holds to the end of the section; the standalone line before the wall is hidden (it also no longer shows over the sections after).
+- Also adjusts the wall's menu jump and scroll catch, and the speech-bubble fly-off start (`heart-morph.js`).
+- **Needs Michael:** `npm run ship`, then the home script tag, publish to staging, try it.
+
 ## 9 December 2026, 21:30 — Claude with Michael — Pricing cards leave through their own mask and become the line (R-083)
 
 - **Changed:** Michael asked (experimental, he has a backup) for the card text to stagger off the opposite way, the mask to take the cards to the bottom as a separator that stays through the pricing call-to-action, and Portfolio to capture it. New `src/home/pricing-exit.js`. On a prototype: "it works", with the call-to-action to arrive later to stop the cross-fade; then "Yes that works. Build it". "Pricing Section Desktop" still needs its "Cards push out left" action removed and the call-to-action actions moved later; that goes in with the new script tag. Not yet committed, shipped or published.

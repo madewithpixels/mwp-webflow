@@ -1,0 +1,114 @@
+/* Folio to testimonials (desktop): the wall is already in place and the folio section lifts off it, casting a shadow.
+   No line of its own at the top of the wall. The wall's opening tilt runs slower, so it is still turning as it is uncovered.
+   Adjusts the "Testimonial Wall" interaction in place; everything is put back below 992px, with reduced motion or in lite. */
+(function () {
+  var testi = document.querySelector('.testi-wall'),
+    port = document.querySelector('section.portfolio'),
+    box = port && port.querySelector(':scope > .container'),
+    seam = document.querySelector('.content-main > .seperator.is-position-sticky-top');
+  if (!testi || !box || !seam) return;
+  var desktop = window.matchMedia('(min-width: 992px)'),
+    reduce = MWP.reduce,
+    root = document.documentElement;
+  var BUILD = 10, // timeline units the interaction spends tilting the wall flat
+    EXTRA = 8; // units added to that, so it turns more slowly
+  var SHADOW = '0 1px 0 rgba(0,0,0,.35), 0 20px 36px rgba(0,0,0,.45), 0 72px 160px rgba(0,0,0,.55)';
+  var snap = testi.getAttribute('data-snap'),
+    nav = testi.getAttribute('data-nav-offset');
+  var on = false,
+    size = '';
+
+  function trigger() {
+    var ST = window.ScrollTrigger;
+    if (!ST) return null;
+    return (
+      ST.getAll().filter(function (t) {
+        return t.trigger === testi && t.animation && t.animation.getChildren;
+      })[0] || null
+    );
+  }
+  function retime(st, slow) {
+    var tl = st.animation;
+    var was =
+      tl.mwpWas ||
+      (tl.mwpWas = {
+        start: st.vars.start,
+        duration: tl.duration(),
+        tweens: tl.getChildren(false, true, true).map(function (k) {
+          return { k: k, s: k.startTime(), d: k.duration() };
+        }),
+      });
+    var stretch = (BUILD + EXTRA) / BUILD;
+    was.tweens.forEach(function (w) {
+      var opening = w.s < BUILD;
+      if (w.d && opening) w.k.duration(slow ? w.d * stretch : w.d);
+      w.k.startTime(!slow ? w.s : opening ? w.s * stretch : w.s + EXTRA);
+    });
+    // from the moment the wall is in place (it is hidden until then), not from when its top edge enters the screen
+    st.vars.start = slow ? 'clamp(top top)' : was.start;
+    return was.duration;
+  }
+  function attr(name, v) {
+    if (v === null) testi.removeAttribute(name);
+    else testi.setAttribute(name, v);
+  }
+  function clear() {
+    testi.style.height = testi.style.marginTop = '';
+    port.style.paddingBottom = port.style.zIndex = port.style.boxShadow = port.style.clipPath = '';
+    box.style.paddingBottom = seam.style.display = '';
+    testi.removeAttribute('data-mwp-reveal');
+    attr('data-snap', snap);
+    attr('data-nav-offset', nav);
+  }
+  function apply() {
+    var st = trigger();
+    var want = !!st && desktop.matches && !reduce.matches && !root.hasAttribute('data-lite');
+    if (!want && !on) return;
+    clear();
+    if (!want) {
+      on = false;
+      if (st) retime(st, false);
+    } else {
+      on = true;
+      var vh = window.innerHeight,
+        units = retime(st, true),
+        unit = (testi.offsetHeight + vh) / units, // scroll distance of one timeline unit, as it was
+        space = getComputedStyle(port).paddingBottom;
+      testi.style.height = unit * (units + EXTRA) + 'px';
+      testi.style.marginTop = -vh + 'px';
+      // the folio's own line holds on to the end of the section: the space after the list moves inside its container
+      port.style.paddingBottom = '0px';
+      box.style.paddingBottom = space;
+      port.style.zIndex = '2';
+      port.style.boxShadow = SHADOW;
+      port.style.clipPath = 'inset(0 0 -320px 0)'; // shadow below only
+      seam.style.display = 'none';
+      testi.setAttribute('data-mwp-reveal', units); // read by heart-morph.js
+      testi.setAttribute('data-snap', '1'); // scroll catcher: once the wall is fully uncovered
+      var menu = (parseFloat(nav) || 0) * vh + vh + EXTRA * unit; // menu jump: same point in the wall's story as before
+      testi.setAttribute('data-nav-offset', (menu / vh).toFixed(3));
+    }
+    window.ScrollTrigger.refresh();
+  }
+  function resized() {
+    var now = window.innerWidth + 'x' + window.innerHeight;
+    if (now === size) return;
+    size = now;
+    apply();
+  }
+  // the interaction is set up after this script runs, so wait for it
+  var tries = 0;
+  (function wait() {
+    if (trigger()) {
+      size = window.innerWidth + 'x' + window.innerHeight;
+      apply();
+      window.ScrollTrigger.addEventListener('refresh', function () {
+        var st = trigger();
+        if (st && !st.animation.mwpWas) requestAnimationFrame(apply); // the interaction was rebuilt
+      });
+    } else if (++tries < 80) setTimeout(wait, 250);
+  })();
+  MWP.onResize(resized);
+  if (reduce.addEventListener) reduce.addEventListener('change', apply);
+  new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-lite'] });
+})();

@@ -7,6 +7,12 @@
 
 
 
+## 9 December 2026, 21:15 — Claude with Michael — Intro keeps only its top separator (R-083)
+
+- **Changed:** Michael: "the intro section should only have the top sep - the next one comes in with about.top and stays right until it breaks out into the pricing cards". New `src/home/separator-handover.js`: the folio wall's line is hidden once the Intro's top line reaches it. At tablet and below, where About's own line is switched off, it shows again on About's top edge. About's line was not moved: on desktop it already behaves as described. Not yet committed, shipped or published.
+- **Checked how:** the same code run in Chrome on staging in frames of 1440×800, 820×900, 390×760 and 844×390, scrolling down and back up. Checked at scroll stops; motion, Safari and real devices not checked. Evidence: none until shipped. Acceptance: pending.
+- **Needs Michael:** `npm run ship`, new Home footer tag, publish to staging, try it.
+
 ## 9 December 2026, 20:45 — Claude with Michael — First separator rides the folio wall while it parts (R-083)
 
 - **Changed:** Michael asked whether the first separator could rise with the bottom of the folio wall during the parting and come back down afterwards. New `src/home/separator-rides-wall.js`, imported in `src/home/index.js`. It follows the front folded row, only while the fold is under way; off with reduced motion. Not yet committed, shipped or published.

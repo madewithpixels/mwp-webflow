@@ -2,6 +2,13 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 9 December 2026 — Codex with Michael — Design review of published staging
+
+- **Changed and outputs** — Reviewed the opening, first scroll and the route from Pricing to Contact (R-221, R-225, R-226 and R-083). Feedback is in this chat. The site was read only.
+- **Checked how** — Replayed the opening in Chrome on the Mac Studio at 2044 × 1029. Sampled the first five seconds twice, including the individual pixels travelling from the central heart to the upper left. Scrolled through the folio wall, pricing, Work, testimonials and Contact. Viewed the Voice Focus case study and the 390 × 844 phone layout in the built-in browser.
+- **Still open** — The comparison uses the earlier centred desktop design recorded on 24 November. The exact previous review was unavailable. Phone timing and Safari remain unchecked.
+- **Needs Michael and next useful action** — At the next staging check and backup, see whether the Sheffield line catches your eye during a normal first visit. It carries the clearest introduction to the studio and was easy to miss beside the coral controls.
+
 
 
 

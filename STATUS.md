@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 11:20 — Claude with Michael — Contact ripple transition removed (R-083)
+
+- **Changed:** Michael: "tbh i don't like it! Can we drop it all and go back to the previous 'seps meet in the middle' transition?" Both Webflow pins put back and published to staging; the ripple code is removed from this repo and faulty-terminal 1.17.0 is reverted.
+- **Outputs:** Home footer pin `ae567b2`; site footer terminal pin `8238870` (1.16.0). `src/home/contact-launch.js` removed; `dist/home.min.js` as at `c86042f`.
+- **Still open:** The two-line transition is as it was before this work; no verdict on it recorded here.
+- **Needs Michael:** try the contact form on staging, check and back up, update the local folders.
+- **Next useful action:** none for the ripple.
+
 ## 10 December 2026, 11:15 — Claude with Michael — Contact form ripples into the success page (R-083)
 
 - **Changed:** Michael asked for "a specific page transition from the contact form submit button" using the success page's Faulty Terminal and a ripple from the button. Built and published to staging. He then asked: "the ripple needs much more dynamic in-out-easing". Released and published to staging.

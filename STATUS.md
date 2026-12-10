@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 12:25 — Claude with Michael — "There is no spoon" animation plays again
+
+- **Changed:** Michael asked why it was not playing, then approved the fix. The Webflow interaction "There is no spoon" now targets the `404 message` class instead of anything within `Utility Page Content`. Timing unchanged. Published to staging.
+- **Cause:** the published animation had an empty class filter, so it had nothing to animate. Why Webflow dropped it is not proven.
+- **Checked how:** Chrome on the Mac, staging, desktop width: letters hidden for 2 s, then rise and fade in on the 404; both success pages go from hidden to shown. Phone and tablet not checked.
+- **Needs Michael:** look at the 404 and both success pages on staging, check and back up.
+- **Next useful action:** none.
+
 ## 10 December 2026, 12:20 — Claude with Michael — faulty-terminal licence reminder (R-231)
 
 - **Changed:** R-231 added to the roadmap: serve the final faulty-terminal release from Cloudflare, for licence reasons. Michael asked for the reminder. In faulty-terminal, branch `licence/react-bits-notice` adds the React Bits notice to the repo and the built files.

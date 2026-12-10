@@ -4,12 +4,12 @@
 
 ## 10 December 2026, 11:15 — Claude with Michael — Contact form ripples into the success page (R-083)
 
-- **Changed:** Michael asked for "a specific page transition from the contact form submit button" using the success page's Faulty Terminal and a ripple from the button. Built and published to staging. He then asked: "the ripple needs much more dynamic in-out-easing". That change is built but not published.
-- **Outputs:** `src/home/contact-launch.js` (new), `src/home/index.js`, `dist/home.min.js`. Home footer pinned to `9107dce` (was `ae567b2`). For the easing: faulty-terminal 1.17.0 (`rippleCurve: 5`, quart in-out) and an updated `contact-launch.js`, uncommitted.
-- **Checked how:** Chrome on the Mac, staging, 2044 x 1029, published `9107dce`, using the staging test trigger: ripple about 1.2 s, median frame 10 ms, no errors, no restyling of Home, Back returns to Home. The form was not sent. The easing change is build-checked only. Not checked: Safari, Firefox, phones, a real send.
-- **Still open:** Publish the stronger easing. Rollback of the transition: Home footer pin back to `ae567b2`.
-- **Needs Michael:** approve releasing the easing change; then send the form once on staging, check and back up.
-- **Next useful action:** release faulty-terminal 1.17.0, move the two pins, publish to staging.
+- **Changed:** Michael asked for "a specific page transition from the contact form submit button" using the success page's Faulty Terminal and a ripple from the button. Built and published to staging. He then asked: "the ripple needs much more dynamic in-out-easing". Released and published to staging.
+- **Outputs:** `src/home/contact-launch.js` (new), `src/home/index.js`, `dist/home.min.js`. For the easing: faulty-terminal 1.17.0 (`72d57a5`, `rippleCurve: 5`, quart in-out). Home footer pinned to `11ab96a` (was `ae567b2`); site footer terminal pinned to `72d57a5` (was `8238870`).
+- **Checked how:** Chrome on the Mac, staging, 2044 x 1029, published `9107dce`, using the staging test trigger. Published `11ab96a`: ripple 1.57 s with a slow start, fast middle and long settle, median frame 20 ms, no errors. Terminal 1.17.0 loads on the 404 and both success pages. On `9107dce`: no restyling of Home, Back returns to Home. The form was not sent. Not checked: Safari, Firefox, phones, a real send.
+- **Still open:** Rollback: Home footer pin back to `ae567b2` removes the transition; site footer terminal back to `8238870` (1.16.0, with its old integrity hash).
+- **Needs Michael:** send the form once on staging, judge the easing, check and back up, update the local folders.
+- **Next useful action:** Michael's verdict on the easing and speed.
 
 ## 10 December 2026, 09:05 — Claude with Michael — Page passes: stronger easing and a sharp menu zoom; arrows stay central (R-083)
 

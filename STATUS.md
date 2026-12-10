@@ -2,6 +2,15 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 11:15 — Claude with Michael — Contact form ripples into the success page (R-083)
+
+- **Changed:** Michael asked for "a specific page transition from the contact form submit button" using the success page's Faulty Terminal and a ripple from the button. Built and published to staging. He then asked: "the ripple needs much more dynamic in-out-easing". That change is built but not published.
+- **Outputs:** `src/home/contact-launch.js` (new), `src/home/index.js`, `dist/home.min.js`. Home footer pinned to `9107dce` (was `ae567b2`). For the easing: faulty-terminal 1.17.0 (`rippleCurve: 5`, quart in-out) and an updated `contact-launch.js`, uncommitted.
+- **Checked how:** Chrome on the Mac, staging, 2044 x 1029, published `9107dce`, using the staging test trigger: ripple about 1.2 s, median frame 10 ms, no errors, no restyling of Home, Back returns to Home. The form was not sent. The easing change is build-checked only. Not checked: Safari, Firefox, phones, a real send.
+- **Still open:** Publish the stronger easing. Rollback of the transition: Home footer pin back to `ae567b2`.
+- **Needs Michael:** approve releasing the easing change; then send the form once on staging, check and back up.
+- **Next useful action:** release faulty-terminal 1.17.0, move the two pins, publish to staging.
+
 ## 10 December 2026, 09:05 — Claude with Michael — Page passes: stronger easing and a sharp menu zoom; arrows stay central (R-083)
 
 - **Changed:** Michael: "the page transitions need in-out-easing to make it feel more dynamic", the project arrows "get pulled toward the centre when the bar grows - they should remain central", and the menu's arrow zoom was "pixellated". Both new passes now ease in and out much more strongly; each arrow stays centred in its strip; from the menu, the striped tile and arrow are redrawn as shapes and the old page fades to slate behind them.

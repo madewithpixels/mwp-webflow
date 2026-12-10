@@ -13,6 +13,8 @@
 
   var TO = '/contact-success';
   var ARMED_MS = 60000; // how long after a send the redirect still counts as ours
+  var RIPPLE_MS = 1500;
+  var QUART = 5; // Faulty Terminal's quart in-out curve (1.17.0), the same strength as the other page passes
   var button = form.querySelector('[type=submit]');
   var layer = null, term = null, inst = null, doc = null;
   var preparing = false, armed = 0, shown = false, anims = [];
@@ -112,7 +114,17 @@
   }
 
   function easeInOut(x) {
-    return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(2 - 2 * x, 4) / 2;
+  }
+
+  // end the ripple just past the farthest corner, so the slow-down happens on screen
+  function tune(x, y) {
+    var squash = Number(inst.getParam('rippleAspect')) || 1.23;
+    var dx = Math.max(x, innerWidth - x);
+    var dy = Math.max(y, innerHeight - y) * squash;
+    inst.setParam('rippleCurve', QUART);
+    inst.setParam('rippleDuration', RIPPLE_MS);
+    inst.setParam('rippleReach', (Math.sqrt(dx * dx + dy * dy) * 1.08) / (innerHeight * (inst.overscanScale || 1)));
   }
 
   // the ring's size on screen, from the engine's own settings
@@ -130,6 +142,7 @@
     var b = button.getBoundingClientRect();
     var x = b.left + b.width / 2;
     var y = b.top + b.height / 2;
+    tune(x, y);
     var r = ring();
     layer.style.clipPath = 'ellipse(0px 0px at ' + x + 'px ' + y + 'px)';
     layer.style.visibility = 'visible';
@@ -142,9 +155,9 @@
       var e = el.getBoundingClientRect();
       var dx = e.left + e.width / 2 - x;
       var dy = e.top + e.height / 2 - y;
-      var d = Math.sqrt(dx * dx + dy * dy);
+      var d = Math.sqrt(dx * dx + dy * r.squash * (dy * r.squash));
       var reachAt = Math.min(1, d / r.reach);
-      var t = reachAt < 0.5 ? Math.sqrt(reachAt / 2) : 1 - Math.sqrt((1 - reachAt) / 2); // ease reversed
+      var t = reachAt < 0.5 ? Math.pow(reachAt / 8, 0.25) : 1 - Math.pow(2 * (1 - reachAt), 0.25) / 2; // ease reversed
       var push = d ? 48 / d : 0;
       anims.push(
         el.animate([{ translate: '0 0', opacity: 1 }, { translate: dx * push + 'px ' + dy * push + 'px', opacity: 0 }], {

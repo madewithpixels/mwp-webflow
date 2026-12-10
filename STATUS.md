@@ -2,6 +2,15 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 09:05 — Claude with Michael — Page passes: stronger easing and a sharp menu zoom; arrows stay central (R-083)
+
+- **Changed:** Michael: "the page transitions need in-out-easing to make it feel more dynamic", the project arrows "get pulled toward the centre when the bar grows - they should remain central", and the menu's arrow zoom was "pixellated". Both new passes now ease in and out much more strongly; each arrow stays centred in its strip; from the menu, the striped tile and arrow are redrawn as shapes and the old page fades to slate behind them.
+- **Outputs:** `src/arrive/index.js`, `src/site/page-pass.js`, `project-arrow-grow.js`, `index.css`. Webflow site code pinned to `3f39da1` (stylesheet, `arrive.min.js`, `site.min.js`). Published to staging only.
+- **Checked how:** Chrome on the Mac, staging, 2044 × 1029: the right arrow measured central in its widened strip; the menu link arrives on the estimate page with the tile's shape and colours passed across. Sharpness seen only in a slowed local copy with stand-in pages. Not checked: easing by eye, Safari, other widths.
+- **Still open:** Rollback: all three pins to `e2f7ec7`.
+- **Needs Michael:** try the menu link, the pricing button and the arrows on staging; update the local folder and the Cloudflare mirror.
+- **Next useful action:** his verdict on the speed and feel.
+
 ## 10 December 2026, 08:35 — Claude, while Michael was away — Two new page changes, growing project arrows, the clipped "s" (R-083)
 
 - **Changed:** Michael's four requests. (1) Going to the estimate page from the open menu or the pricing button now zooms into and through the slate arrow. (2) Sending the contact form should bring a line from the top and one from the bottom together, then part them to show the success page. (3) On desktop the previous and next arrows on project pages grow as the pointer gets close. (4) The "s" of "websites" in the folio wall heading is no longer cut off. He said: "You can commit abs push this session".

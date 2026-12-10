@@ -3,6 +3,7 @@
 // last bit. data-snap="" catches at the top; a number lands that many screen heights in (data-snap="1").
 // data-snap-progress="0.5" on a pinned section catches that far through its pin.
 // data-snap-ahead="1.4" gives one section its own settle zone before its start (screen heights), in place of the Tuning default.
+// data-snap-wait="300" is how long the scroll must be still before settling on that section (ms), in place of the Tuning default.
 // Off for reduced motion and while the menu is open; menu jumps are never caught.
 (function () {
   'use strict';
@@ -40,7 +41,18 @@
     var l = window.lenis;
     return desktop.matches && !reduce.matches && !(l && l.isStopped);
   }
-  var longZones = [];
+  var longZones = [],
+    waits = []; // sections with their own settle wait: where each starts, and how long (ms)
+  function waitFor(s) {
+    for (var i = 0; i < waits.length; i++) if (Math.abs(waits[i].at - s) < 1) return waits[i].ms;
+    return REST_MS;
+  }
+  // the first check comes after the shortest wait on the page; a longer one is then seen out in check()
+  var FIRST_MS = REST_MS;
+  document.querySelectorAll('[data-snap-wait]').forEach(function (el) {
+    var ms = parseFloat(el.getAttribute('data-snap-wait'));
+    if (ms >= 0 && ms < FIRST_MS) FIRST_MS = ms;
+  });
   function zone(s) {
     for (var i = 0; i < longZones.length; i++) if (longZones[i].at === s) return longZones[i].ahead;
     return AHEAD;
@@ -49,6 +61,7 @@
     // absolute scroll position of each data-snap section's start (a GSAP pin's .pin-spacer if it has one)
     var out = [];
     longZones = []; // sections with their own settle zone: where each starts, and how far before it (screens)
+    waits = [];
     document.querySelectorAll('[data-snap-progress]').forEach(function (el) {
       var spacer = el.parentElement;
       if (!spacer || !spacer.classList.contains('pin-spacer')) return; // not pinned at this size
@@ -71,6 +84,8 @@
       var start = window.scrollY + h.getBoundingClientRect().top + held + at * window.innerHeight;
       var ahead = parseFloat(el.getAttribute('data-snap-ahead'));
       if (ahead > 0) longZones.push({ at: start, ahead: ahead });
+      var ms = parseFloat(el.getAttribute('data-snap-wait'));
+      if (ms >= 0) waits.push({ at: start, ms: ms });
       out.push(start);
     });
     return out;
@@ -159,7 +174,7 @@
   );
 
   // ---- 2. SETTLE ----
-  function check() {
+  function check(waited) {
     moving = false;
     if (!armed || !down || gliding || absorbing || !active()) return;
     var vh = window.innerHeight,
@@ -173,6 +188,11 @@
       }
     });
     if (best === null) return;
+    var need = waitFor(y + best);
+    if (need > waited) {
+      timer = setTimeout(check, need - waited, need);
+      return;
+    }
     armed = false;
     var dur = 0.45 + Math.min(1, Math.abs(best) / (Math.max(AHEAD, PAST) * vh)) * 0.45;
     // a long pull (data-snap-ahead) takes longer, so what is tied to the scroll can still be seen
@@ -208,7 +228,7 @@
       if (y !== lastY) down = y > lastY;
       lastY = y;
       clearTimeout(timer);
-      timer = setTimeout(check, REST_MS);
+      timer = setTimeout(check, FIRST_MS, FIRST_MS);
     },
     { passive: true },
   );

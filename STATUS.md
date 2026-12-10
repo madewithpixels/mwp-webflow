@@ -2,6 +2,21 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 14:55 — Claude with Michael — Scroll catcher wait, per section (R-083)
+
+- **Changed:** Michael: "yes i want it set per section". New attribute `data-snap-wait` (ms) sets how long the scroll must be still before settling on that section; without it the Tuning value "Magnet Settle Wait ms" applies. Added to the Contact section as `140`, the same as before.
+- **Outputs:** `src/site/scroll-magnet.js`; `dist/site.min.js` once shipped.
+- **Checked how:** simulated scroll against the source script (waits of 0, 60, 140 and 600 ms). Not tried on staging.
+- **Needs Michael:** ship, then the Site footer pin moves from `d0fafd5` to the new commit and is published.
+
+## 10 December 2026, 14:45 — Claude with Michael — Contact section settles at the bottom (R-083)
+
+- **Changed:** Michael: "make it stronger so that the section always settles right to the bottom of the viewport and finishes the bubble to qutoe anim". The Contact section now has `data-snap="0.505"` and `data-snap-ahead="1.4"`; the scroll catcher reads the second again (a version of it was reverted on 8 December).
+- **Outputs:** `src/site/scroll-magnet.js`, `dist/site.min.js` (`d0fafd5`, shipped by Michael). Site footer pin moved from `2b0403c` to `d0fafd5`. Not published when this entry was written.
+- **Checked how:** simulated scroll against the source script; distances measured on staging in Chrome on the Mac at 2044 x 1029 before the change. The change itself has not been tried on staging.
+- **Needs Michael:** publish to staging and try it on desktop; commit this file (the next ship does it).
+- **Rollback:** footer pin back to `2b0403c`; remove the two attributes.
+
 ## 10 December 2026, 13:05 — Claude with Michael — Estimate zoom: the arrow centres first (R-083)
 
 - **Changed:** Michael: "I feel like the arrow needs to centre itself before the zoom". After a mock-up in a browser tab he asked for the old arrow to disappear and the new one to be sharper, then "better - build it". From the menu and the pricing button the striped tile now glides to the middle, rests briefly, then zooms through the arrow. The original tile is hidden as the page is left. The arrow's round ends are drawn finely. Built as option A (with the pause); he did not name A or B.

@@ -2,6 +2,7 @@
 // and absorbing the trackpad's leftover coasting; a slow scroll that stops just short of (or just past) a start glides the
 // last bit. data-snap="" catches at the top; a number lands that many screen heights in (data-snap="1").
 // data-snap-progress="0.5" on a pinned section catches that far through its pin.
+// data-snap-ahead="1.4" gives one section its own settle zone before its start (screen heights), in place of the Tuning default.
 // Off for reduced motion and while the menu is open; menu jumps are never caught.
 (function () {
   'use strict';
@@ -39,9 +40,15 @@
     var l = window.lenis;
     return desktop.matches && !reduce.matches && !(l && l.isStopped);
   }
+  var longZones = [];
+  function zone(s) {
+    for (var i = 0; i < longZones.length; i++) if (longZones[i].at === s) return longZones[i].ahead;
+    return AHEAD;
+  }
   function starts() {
     // absolute scroll position of each data-snap section's start (a GSAP pin's .pin-spacer if it has one)
     var out = [];
+    longZones = []; // sections with their own settle zone: where each starts, and how far before it (screens)
     document.querySelectorAll('[data-snap-progress]').forEach(function (el) {
       var spacer = el.parentElement;
       if (!spacer || !spacer.classList.contains('pin-spacer')) return; // not pinned at this size
@@ -61,7 +68,10 @@
         held = spacer.offsetHeight - pinned.offsetHeight + el.getBoundingClientRect().top - pinned.getBoundingClientRect().top;
       }
       var at = parseFloat(el.getAttribute('data-snap')) || 0; // optional: land this many screen heights INTO the section
-      out.push(window.scrollY + h.getBoundingClientRect().top + held + at * window.innerHeight);
+      var start = window.scrollY + h.getBoundingClientRect().top + held + at * window.innerHeight;
+      var ahead = parseFloat(el.getAttribute('data-snap-ahead'));
+      if (ahead > 0) longZones.push({ at: start, ahead: ahead });
+      out.push(start);
     });
     return out;
   }
@@ -158,13 +168,15 @@
     starts().forEach(function (s) {
       var top = s - y; // the section start, measured from the screen top
       var startedAbove = startY < s - 2; // never pull someone back who was already inside the section
-      if (startedAbove && top <= AHEAD * vh && top >= -PAST * vh && Math.abs(top) > 2) {
+      if (startedAbove && top <= zone(s) * vh && top >= -PAST * vh && Math.abs(top) > 2) {
         if (best === null || Math.abs(top) < Math.abs(best)) best = top;
       }
     });
     if (best === null) return;
     armed = false;
     var dur = 0.45 + Math.min(1, Math.abs(best) / (Math.max(AHEAD, PAST) * vh)) * 0.45;
+    // a long pull (data-snap-ahead) takes longer, so what is tied to the scroll can still be seen
+    dur += Math.min(0.7, Math.max(0, best / vh - AHEAD) * 0.6);
     var l = window.lenis;
     if (l && l.scrollTo) {
       gliding = true;

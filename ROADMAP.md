@@ -62,7 +62,7 @@
 | 2 | Desktop polish | R-031–R-038, R-074–R-076, R-079–R-088, R-094–R-099, R-112, R-132, R-133, R-134, R-135 (R-135 folded into R-134), R-147, R-150–R-153, R-155, R-164–R-166, R-169, R-170, R-179–R-183, R-185–R-188–R-191, R-195, R-202, R-207, R-208, R-210–R-214, R-218–R-221, R-225–R-227 |
 | 3 | Phone and tablet | R-039–R-045, R-093, R-113, R-114, R-121, R-122, R-125–R-131, R-136–R-141, R-148, R-149, R-154, R-156–R-163, R-167, R-168, R-175–R-178, R-197, R-198, R-200, R-201, R-203–R-205, R-209, R-215–R-217 |
 | 4 | Estimate page | R-046–R-051, R-106–R-111, R-115, R-116, R-124, R-142, R-171–R-174, R-199 |
-| 5 | Launch prep and launch | R-052–R-063, R-102, R-123, R-143, R-144, R-192–R-194, R-196, R-206 |
+| 5 | Launch prep and launch | R-052–R-063, R-102, R-123, R-143, R-144, R-192–R-194, R-196, R-206, R-231 |
 | 6 | After launch (your Phase 2) | R-064–R-073, R-100, R-228 |
 | 7 | SmashBurger, once it's finished | R-030, R-077, R-078 |
 | — | Already built | R-001–R-028 |
@@ -1654,6 +1654,15 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Done when:** a small set of the wall's images (about 256px WebP) is in this repo and served through jsDelivr. On the low tier (and touch, if you want it) the perf watcher swaps each tile's address by filename before the full-size image is requested. High-tier and desktop show the same images as now. The iPad Air 2 loads and scrolls the wall with less memory in use. Checked on published staging. (inferred — confirm)
 **Depends on:** the perf watcher (the tier script in R-102, which runs early in the head, before the images load); R-122; and the first script being served from jsDelivr (R-117, D-023). So the watcher is built in the new `src/` and is the first script to switch over.
 **Note:** you chose a second small set swapped by script, rather than one smaller set for everyone, because a smaller set would look soft on a retina desktop at the wall's 1.6x exit scale. The existing mapping is in the compressed asset map in the project notes (`<name>-wall.webp`). The repo grows by about 100 small images (an estimate of roughly a megabyte or two in all). The workspace can't reach Webflow's CDN, so the source images come through the browser pane or from your own files. Full detail: `docs/perf-and-stability-brief.md`.
+
+### R-231 · Serve the final faulty-terminal release from Cloudflare, not jsDelivr (licence)
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Task:** none in your boss list
+**From:** your message of 10 December 2026: "update the mwp-webflow site roadmap docs with a reminder to serve the final release from cloudflare and keep the repo public".
+**Why:** faulty-terminal is a port of a React Bits component (MIT + Commons Clause). It may be used inside a website, but the component itself may not be redistributed, even as a port. A public repo holding it very likely counts.
+**Done when:** (1) the final faulty-terminal build is served from Cloudflare (static files, free), under a versioned file name, with the CORS header the integrity check needs; (2) the site footer points at it, checked on published staging; (3) the repo question below is settled. (inferred — confirm)
+**Open question for Michael:** you wrote "keep the repo public". Claude's advice is that keeping `madewithpixels/faulty-terminal` public needs David Haz's written permission; without it, make it private once the site no longer loads new files from it through jsDelivr. Not a lawyer's opinion.
+**Note:** do not put the built file in this repo (`mwp-webflow` is served through jsDelivr, so it is public too): deploy it from the faulty-terminal repo. Webflow's code boxes take 50,000 characters and the file is about 188,000; its assets do not accept `.js`. Related: R-055, R-229.
 
 ### R-057 · Set debugPanel: false in FaultyTerminalConfig
 **State:** dropped (Michael, roadmap review 24 November 2026: superseded by R-190: the debug panel stays, opened from the heart's centre pixel; confirmed by Michael, 8 December 2026: "the debug panel stays") · **Evidence:** none · **Acceptance:** n/a

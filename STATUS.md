@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 12:20 — Claude with Michael — faulty-terminal licence reminder (R-231)
+
+- **Changed:** R-231 added to the roadmap: serve the final faulty-terminal release from Cloudflare, for licence reasons. Michael asked for the reminder. In faulty-terminal, branch `licence/react-bits-notice` adds the React Bits notice to the repo and the built files.
+- **Checked how:** read the React Bits `LICENSE.md`. Nothing on the site changed; staging still loads faulty-terminal `8238870` (1.16.0).
+- **Still open:** whether the faulty-terminal repo stays public (see R-231).
+- **Needs Michael:** answer that question; commit these two files.
+- **Next useful action:** none until the final release.
+
 ## 10 December 2026, 11:20 — Claude with Michael — Contact ripple transition removed (R-083)
 
 - **Changed:** Michael: "tbh i don't like it! Can we drop it all and go back to the previous 'seps meet in the middle' transition?" Both Webflow pins put back and published to staging; the ripple code is removed from this repo and faulty-terminal 1.17.0 is reverted.

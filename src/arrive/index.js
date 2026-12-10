@@ -27,14 +27,14 @@
         newFrames = [];
       for (var i = 0; i <= 60; i++) {
         var p = i / 60,
-          e = p * p * (3 - 2 * p),
+          e = p < 0.5 ? 8 * p * p * p * p : 1 - Math.pow(2 - 2 * p, 4) / 2, // strong ease in and out
           s = Math.pow(end, e),
           x = fx + (w / 2 - fx) * e,
           y = fy + (h / 2 - fy) * e,
           o = Math.min(s, 60); // the old page's picture stops growing here; by then it is flat colour
         oldFrames.push({ transform: 'translate(' + (x - fx * o) + 'px,' + (y - fy * o) + 'px) scale(' + o + ')' });
         newFrames.push({
-          opacity: Math.min(1, p / 0.35),
+          opacity: Math.min(1, e / 0.28),
           clipPath:
             'polygon(' +
             ARROW.map(function (a) {

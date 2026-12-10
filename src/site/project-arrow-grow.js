@@ -31,6 +31,7 @@
       if (it.icon) {
         it.icon.style.transition = on ? 'scale 0.15s ease-out' : '';
         it.icon.style.scale = n ? String(1 + (ARROW - 1) * n) : '';
+        it.icon.style.marginInline = on ? 'auto' : ''; // its box stops at 40px wide: keep it centred in the wider strip
       }
     });
   }

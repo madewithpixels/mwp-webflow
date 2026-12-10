@@ -757,14 +757,14 @@ html[data-mwp-pass='shut']::view-transition-group(mwp-shut-bottom) {
   animation: mwp-shut-bottom 1500ms both;
 }
 @keyframes mwp-shut-top {
-  0% { translate: 0 calc(0.5rem - 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  0% { translate: 0 calc(0.5rem - 100%); animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
   40% { translate: 0 0; }
-  60% { translate: 0 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  60% { translate: 0 0; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
   100% { translate: 0 -100%; }
 }
 @keyframes mwp-shut-bottom {
-  0% { translate: 0 calc(100% - 0.5rem); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  0% { translate: 0 calc(100% - 0.5rem); animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
   40% { translate: 0 0; }
-  60% { translate: 0 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  60% { translate: 0 0; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
   100% { translate: 0 100%; }
 }

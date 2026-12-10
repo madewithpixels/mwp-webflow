@@ -727,7 +727,7 @@ html[data-mwp-pass='zoom']::view-transition-old(root) {
 .mwp-shut {
   position: fixed;
   left: 0;
-  width: 100%;
+  width: 100vw;
   height: calc(50% + 1px);
   z-index: 2147483647;
   pointer-events: none;

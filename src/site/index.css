@@ -30,7 +30,8 @@
   /* Stops split-text letter and line masks clipping glyph overhang (tight letter-spacing + text-stroke). Add a header's class here when its letters are clipped. */
   .big-bg-header .gsap_split_letter-mask,
   .portfolio-header .gsap_split_letter-mask,
-  .folio-wall-heading .gsap_split_line-mask {
+  .folio-wall-heading .gsap_split_line-mask,
+  ._404-message .gsap_split_letter-mask {
     padding-left: 0.06em;
     padding-right: 0.06em;
     margin-left: -0.06em;

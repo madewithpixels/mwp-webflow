@@ -4,15 +4,34 @@
 (function () {
   'use strict';
   var KEY = 'mwp-pass';
-  var ZOOM_MS = 1200;
-  // The arrow's outline in its own 20 x 20 drawing, rounded ends included. FOCUS is a solid point at its corner: the camera aims there.
-  var ARROW = [
-    [6.28, 5.22], [5.75, 5], [5.22, 5.22], [5, 5.75], [5.22, 6.28], [12.44, 13.5],
-    [6.75, 13.5], [6.22, 13.72], [6, 14.25], [6.22, 14.78], [6.75, 15],
-    [14.25, 15], [14.78, 14.78], [15, 14.25],
-    [15, 6.75], [14.78, 6.22], [14.25, 6], [13.72, 6.22], [13.5, 6.75], [13.5, 12.44],
-  ];
-  var FOCUS = 14;
+  // The zoom has three beats: the tile glides to the middle of the screen, rests, then the camera goes through the arrow.
+  var MOVE_MS = 550,
+    HOLD_MS = 100,
+    ZOOM_MS = 1100;
+  var TILE_PX = 150; // a smaller tile grows towards this on the way to the middle (never beyond 2.4 times), so it can be seen
+
+  // The arrow's outline in its own 20 x 20 drawing: round ends of radius 0.75, drawn finely enough to stay round when huge.
+  function arc(x, y, from, to) {
+    var n = Math.ceil(Math.abs(to - from) / 4.5),
+      pts = [];
+    for (var i = 0; i <= n; i++) {
+      var a = ((from + ((to - from) * i) / n) * Math.PI) / 180;
+      pts.push([x + 0.75 * Math.cos(a), y + 0.75 * Math.sin(a)]);
+    }
+    return pts;
+  }
+  var ARROW = [].concat(
+    arc(5.75, 5.75, -45, -225),
+    [[12.44, 13.5]],
+    arc(6.75, 14.25, -90, -270),
+    arc(14.25, 14.25, 90, 0),
+    arc(14.25, 6.75, 0, -180),
+    [[13.5, 12.44]],
+  );
+
+  function clamp(v) {
+    return v < 0 ? 0 : v > 1 ? 1 : v;
+  }
 
   // the outline of the striped tile, rounded corners included, in page pixels
   function outline(t) {
@@ -23,8 +42,8 @@
       [t.x + t.w - t.r[2], t.y + t.h - t.r[2], t.r[2], 0],
       [t.x + t.r[3], t.y + t.h - t.r[3], t.r[3], 90],
     ].forEach(function (c) {
-      for (var i = 0; i <= 8; i++) {
-        var a = ((c[3] + i * 11.25) * Math.PI) / 180;
+      for (var i = 0; i <= 16; i++) {
+        var a = ((c[3] + i * 5.625) * Math.PI) / 180;
         pts.push([c[0] + c[2] * Math.cos(a), c[1] + c[2] * Math.sin(a)]);
       }
     });
@@ -49,52 +68,53 @@
         w = innerWidth,
         h = innerHeight,
         unit = d.s / 20,
-        fx = d.x + (FOCUS - 10) * unit,
-        fy = d.y + (FOCUS - 10) * unit,
         end = (Math.sqrt(w * w + h * h) / (0.9 * unit)) * 1.1,
-        t = d.tile, // the small arrow of the menu: redrawn as true shapes, so it stays sharp
-        ring = t && outline(t),
-        fill = t && stripes(t),
+        t = d.tile, // redrawn as true shapes, so it stays sharp; the original was hidden before the old page was pictured
+        grow = Math.max(1, Math.min(2.4, TILE_PX / t.w)),
+        ring = outline(t),
+        fill = stripes(t),
+        total = MOVE_MS + HOLD_MS + ZOOM_MS,
+        count = Math.round((total * 60) / 1000),
         oldFrames = [],
         newFrames = [],
         tileFrames = [];
-      for (var i = 0; i <= 60; i++) {
-        var p = i / 60,
-          e = p < 0.5 ? 8 * p * p * p * p : 1 - Math.pow(2 - 2 * p, 4) / 2, // strong ease in and out
-          s = Math.pow(end, e),
-          x = fx + (w / 2 - fx) * e,
-          y = fy + (h / 2 - fy) * e,
-          o = Math.min(s, t ? 4 : 60); // the old page's picture stops growing here; by then it is flat colour, or faded out
-        var arrow = ARROW.map(function (a) {
-          return (x + (a[0] - FOCUS) * unit * s).toFixed(1) + 'px ' + (y + (a[1] - FOCUS) * unit * s).toFixed(1) + 'px';
+      for (var i = 0; i <= count; i++) {
+        var ms = (total * i) / count,
+          p = clamp(ms / MOVE_MS),
+          q = clamp((ms - MOVE_MS - HOLD_MS) / ZOOM_MS),
+          a = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2, // the glide
+          b = q < 0.5 ? 8 * q * q * q * q : 1 - Math.pow(2 - 2 * q, 4) / 2, // the zoom: strong ease in and out
+          near = 1 + (grow - 1) * a,
+          s = near * Math.pow(end / near, b),
+          x = d.x + (w / 2 - d.x) * a, // where the arrow's centre is now
+          y = d.y + (h / 2 - d.y) * a;
+        var point = function (px, py) {
+          return (x + (px - d.x) * s).toFixed(1) + 'px ' + (y + (py - d.y) * s).toFixed(1) + 'px';
+        };
+        var arrow = ARROW.map(function (v) {
+          return point(d.x + (v[0] - 10) * unit, d.y + (v[1] - 10) * unit);
         });
-        var old = { transform: 'translate(' + (x - fx * o) + 'px,' + (y - fy * o) + 'px) scale(' + o + ')' };
-        if (t) old.opacity = Math.max(0, 1 - e / 0.2);
-        oldFrames.push(old);
-        newFrames.push({ opacity: t ? 1 : Math.min(1, e / 0.28), clipPath: 'polygon(' + arrow.join(',') + ')' });
-        if (t) {
-          var edge = ring.map(function (a) {
-            return (x + (a[0] - fx) * s).toFixed(1) + 'px ' + (y + (a[1] - fy) * s).toFixed(1) + 'px';
-          });
-          tileFrames.push({
-            backgroundImage: fill,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: (t.w * s).toFixed(1) + 'px 100%',
-            backgroundPosition: (x + (t.x - fx) * s).toFixed(1) + 'px 0px',
-            // the tile with the arrow cut out of it
-            clipPath: 'polygon(evenodd,' + edge.concat(edge[0], arrow, arrow[0], edge[0]).join(',') + ')',
-          });
-        }
+        var edge = ring.map(function (v) {
+          return point(v[0], v[1]);
+        });
+        oldFrames.push({ opacity: 1 - clamp(a * 1.15) }); // to the slate behind
+        newFrames.push({ opacity: clamp(b / 0.28), clipPath: 'polygon(' + arrow.join(',') + ')' });
+        tileFrames.push({
+          backgroundImage: fill,
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: (t.w * s).toFixed(1) + 'px 100%',
+          backgroundPosition: (x + (t.x - d.x) * s).toFixed(1) + 'px 0px',
+          // the tile with the arrow cut out of it
+          clipPath: 'polygon(evenodd,' + edge.concat(edge[0], arrow, arrow[0], edge[0]).join(',') + ')',
+        });
       }
-      var opt = { duration: ZOOM_MS, easing: 'linear', fill: 'both' };
+      var opt = { duration: total, easing: 'linear', fill: 'both' };
       opt.pseudoElement = '::view-transition-old(root)';
       root.animate(oldFrames, opt);
       opt.pseudoElement = '::view-transition-new(root)';
       root.animate(newFrames, opt);
-      if (t) {
-        opt.pseudoElement = '::view-transition-group(mwp-zoom-tile)';
-        root.animate(tileFrames, opt);
-      }
+      opt.pseudoElement = '::view-transition-group(mwp-zoom-tile)';
+      root.animate(tileFrames, opt);
     }, function () {});
   }
 
@@ -120,13 +140,12 @@
         return root.appendChild(el);
       });
     } else {
-      if (d.tile) {
-        // an invisible element: the tile is painted on the transition's own copy of it (src/site/index.css)
-        var tile = document.createElement('div');
-        tile.className = 'mwp-zoom-tile';
-        tile.setAttribute('aria-hidden', 'true');
-        panels = [root.appendChild(tile)];
-      }
+      if (!d.tile) return vt.skipTransition(); // marked by an older copy of the leaving script
+      // an invisible element: the tile is painted on the transition's own copy of it (src/site/index.css)
+      var tile = document.createElement('div');
+      tile.className = 'mwp-zoom-tile';
+      tile.setAttribute('aria-hidden', 'true');
+      panels = [root.appendChild(tile)];
       zoom(d, vt);
     }
     vt.finished.finally(function () {

@@ -2,6 +2,15 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 13:05 — Claude with Michael — Estimate zoom: the arrow centres first (R-083)
+
+- **Changed:** Michael: "I feel like the arrow needs to centre itself before the zoom". After a mock-up in a browser tab he asked for the old arrow to disappear and the new one to be sharper, then "better - build it". From the menu and the pricing button the striped tile now glides to the middle, rests briefly, then zooms through the arrow. The original tile is hidden as the page is left. The arrow's round ends are drawn finely. Built as option A (with the pause); he did not name A or B.
+- **Outputs:** `src/arrive/index.js`, `src/site/page-pass.js`, `dist/arrive.min.js`, `dist/site.min.js`.
+- **Checked how:** local copy with stand-in pages in headless Chromium, slowed: one tile only, centres, zooms, arrives; Back shows the original again. Not yet checked on staging, Safari, iPhone or the pricing button in the built version.
+- **Still open:** not published when this entry was written. Rollback: `arrive.min.js` tag back to `3f39da1` and site footer pin to its previous value.
+- **Needs Michael:** say whether to publish to staging.
+- **Next useful action:** publish, then try both buttons.
+
 ## 10 December 2026, 12:25 — Claude with Michael — 404 and success paragraph letters no longer clipped
 
 - **Changed:** Michael: "the chars in the P are being clipped by the GSAP spans". Added `._404-message .gsap_split_letter-mask` to the clipping rule in `src/site/index.css` (`a065cbe`). Site header `site.min.css` pin moved from `3f39da1` to `a065cbe`, published to staging.

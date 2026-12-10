@@ -16,4 +16,6 @@ import './portfolio-arrows.js';
 import './page-wipe-core.js';
 import './page-wipe-click.js';
 import './menu-wipe.js';
+import './page-pass.js';
+import './project-arrow-grow.js';
 import './dev-tools.js';

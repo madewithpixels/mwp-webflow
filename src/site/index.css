@@ -27,9 +27,10 @@
     margin-bottom: calc(var(--_structure---split-line-distance) * -1);
   }
 
-  /* Stops split-text letter masks clipping glyph overhang (tight letter-spacing + text-stroke). Add a header's class here when its letters are clipped. */
+  /* Stops split-text letter and line masks clipping glyph overhang (tight letter-spacing + text-stroke). Add a header's class here when its letters are clipped. */
   .big-bg-header .gsap_split_letter-mask,
-  .portfolio-header .gsap_split_letter-mask {
+  .portfolio-header .gsap_split_letter-mask,
+  .folio-wall-heading .gsap_split_line-mask {
     padding-left: 0.06em;
     padding-right: 0.06em;
     margin-left: -0.06em;
@@ -709,3 +710,61 @@ html[data-mwp-single='prev']::view-transition-group(mwp-bar-3) {
   100% { opacity: 1; }
 }
 /* single-pass wipe: end */
+
+/* Page passes (src/arrive/index.js adds html[data-mwp-pass] while one runs) */
+html[data-mwp-pass]::view-transition-group(root),
+html[data-mwp-pass]::view-transition-old(root),
+html[data-mwp-pass]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* arrow zoom into /estimate: the movement is scripted; the old page grows from its top left corner */
+html[data-mwp-pass='zoom']::view-transition-old(root) {
+  transform-origin: 0 0;
+}
+/* contact success: the top and bottom separators meet in the middle, then part. As with the single-pass wipe, the elements are
+   invisible and the colour is painted on the transition's own copies. */
+.mwp-shut {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: calc(50% + 1px);
+  z-index: 2147483647;
+  pointer-events: none;
+}
+.mwp-shut-top {
+  top: 0;
+  view-transition-name: mwp-shut-top;
+}
+.mwp-shut-bottom {
+  bottom: 0;
+  view-transition-name: mwp-shut-bottom;
+}
+html[data-mwp-pass='shut']::view-transition-new(root) {
+  animation: mwp-switch 1500ms linear both;
+}
+html[data-mwp-pass]::view-transition-new(mwp-shut-top),
+html[data-mwp-pass]::view-transition-new(mwp-shut-bottom) {
+  animation: none;
+  opacity: 0;
+}
+html[data-mwp-pass='shut']::view-transition-group(mwp-shut-top) {
+  background: linear-gradient(90deg, var(--raspberry) 33.33%, var(--coral) 33.33% 66.67%, var(--teal) 66.67%) bottom / 100% 0.5rem no-repeat, var(--slate);
+  animation: mwp-shut-top 1500ms both;
+}
+html[data-mwp-pass='shut']::view-transition-group(mwp-shut-bottom) {
+  background: linear-gradient(90deg, var(--raspberry) 33.33%, var(--coral) 33.33% 66.67%, var(--teal) 66.67%) top / 100% 0.5rem no-repeat, var(--slate);
+  animation: mwp-shut-bottom 1500ms both;
+}
+@keyframes mwp-shut-top {
+  0% { translate: 0 calc(0.5rem - 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  40% { translate: 0 0; }
+  60% { translate: 0 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { translate: 0 -100%; }
+}
+@keyframes mwp-shut-bottom {
+  0% { translate: 0 calc(100% - 0.5rem); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  40% { translate: 0 0; }
+  60% { translate: 0 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { translate: 0 100%; }
+}

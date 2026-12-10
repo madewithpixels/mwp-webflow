@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 12:25 — Claude with Michael — 404 and success paragraph letters no longer clipped
+
+- **Changed:** Michael: "the chars in the P are being clipped by the GSAP spans". Added `._404-message .gsap_split_letter-mask` to the clipping rule in `src/site/index.css` (`a065cbe`). Site header `site.min.css` pin moved from `3f39da1` to `a065cbe`, published to staging.
+- **Checked how:** published header differs from the previous one by that pin only; 404 on staging in Chrome on the Mac, desktop width. Success pages share the class; not looked at again. Phone and tablet not checked.
+- **Still open:** the Cloudflare mirror still has the old stylesheet until `npx wrangler deploy` is run.
+- **Needs Michael:** check and back up, pull, update the mirror.
+- **Next useful action:** none.
+
 ## 10 December 2026, 12:25 — Claude with Michael — "There is no spoon" animation plays again
 
 - **Changed:** Michael asked why it was not playing, then approved the fix. The Webflow interaction "There is no spoon" now targets the `404 message` class instead of anything within `Utility Page Content`. Timing unchanged. Published to staging.

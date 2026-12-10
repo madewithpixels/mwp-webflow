@@ -2,6 +2,15 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 08:35 — Claude, while Michael was away — Two new page changes, growing project arrows, the clipped "s" (R-083)
+
+- **Changed:** Michael's four requests. (1) Going to the estimate page from the open menu or the pricing button now zooms into and through the slate arrow. (2) Sending the contact form should bring a line from the top and one from the bottom together, then part them to show the success page. (3) On desktop the previous and next arrows on project pages grow as the pointer gets close. (4) The "s" of "websites" in the folio wall heading is no longer cut off. He said: "You can commit abs push this session".
+- **Outputs:** `src/arrive/index.js` (new, `dist/arrive.min.js`), `src/site/page-pass.js` and `project-arrow-grow.js` (new), `src/site/index.css`. In Webflow site code: site stylesheet and footer script pinned to `e2f7ec7`, a new `arrive.min.js` tag in the head, and the older menu slide told to stand aside. Published to staging only.
+- **Checked how:** Chrome on the Mac, staging, 2044 × 1029. Menu link and pricing button both arrive on the estimate page. The success page loads cleanly with the transition set by hand; the form was not sent. Arrows grow and reset. The heading's "s" is whole. The two animations were watched only in a slowed local copy with stand-in pages, not on staging. Not checked: Safari, iPhone, Firefox, phone and tablet widths, reduced motion.
+- **Still open:** A small fix after the publish (the contact lines span the whole window where a scrollbar takes up space) is in the repo but not pinned in Webflow; the next ship picks it up. Rollback: stylesheet pin back to `7495adc`, footer script to `02f30f1`, remove the `arrive.min.js` tag.
+- **Needs Michael:** update the local folder, upload to the Cloudflare mirror, check and back up, and try all four on staging.
+- **Next useful action:** Michael's verdict on the speed and feel of the two transitions.
+
 ## 9 December 2026 — Codex with Michael — Design review of published staging
 
 - **Changed and outputs** — Reviewed the opening, first scroll and the route from Pricing to Contact (R-221, R-225, R-226 and R-083). Feedback is in this chat. The site was read only.

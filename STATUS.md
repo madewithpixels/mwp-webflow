@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 10 December 2026, 22:00 — Claude with Michael — Intro slides over the Folio wall
+
+- **Changed:** Michael: "instead of the hero section scrolling up and out, we should leave it in place and bring the about .intro section in over the top", then "much better - build it" (read as approving the trial). In Webflow: `.folio-wall` height 1270svh to 1370svh, `.intro` margin-top -100svh, "Folio Wall" interaction end `bottom top` to `bottom bottom` (same animation timing; nothing below moves).
+- **Outputs:** Webflow Designer (not published); `src/home/index.css` stops the Intro covering the wall in lite and no-JavaScript views (shipped with this entry; Home head pin to follow).
+- **Checked how:** trial of the same values on staging in Chrome, 2044 px wide: wall stays at the top while the Intro rises over it; Intro position and page height unchanged. Published version, phone, tablet, Safari, lite and no-JavaScript not checked.
+- **Needs Michael:** publish to staging; publish to staging, try it, check and back up, pull. Mirror not updated from this session: `npx wrangler deploy`.
+- **Rollback:** the three Webflow values back as above.
+
 ## 10 December 2026, 14:55 — Claude with Michael — Scroll catcher wait, per section (R-083)
 
 - **Changed:** Michael: "yes i want it set per section". New attribute `data-snap-wait` (ms) sets how long the scroll must be still before settling on that section; without it the Tuning value "Magnet Settle Wait ms" applies. Added to the Contact section as `140`, the same as before.

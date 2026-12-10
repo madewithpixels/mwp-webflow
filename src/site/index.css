@@ -722,6 +722,24 @@ html[data-mwp-pass]::view-transition-new(root) {
 html[data-mwp-pass='zoom']::view-transition-old(root) {
   transform-origin: 0 0;
 }
+/* from the menu's small arrow: the old page fades to slate, and the striped tile is redrawn over the top so it stays sharp */
+html[data-mwp-pass='zoom']::view-transition-group(root) {
+  background: var(--slate);
+}
+.mwp-zoom-tile {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  view-transition-name: mwp-zoom-tile;
+}
+html[data-mwp-pass]::view-transition-group(mwp-zoom-tile),
+html[data-mwp-pass]::view-transition-new(mwp-zoom-tile) {
+  animation: none;
+}
+html[data-mwp-pass]::view-transition-new(mwp-zoom-tile) {
+  opacity: 0;
+}
 /* contact success: the top and bottom separators meet in the middle, then part. As with the single-pass wipe, the elements are
    invisible and the colour is painted on the transition's own copies. */
 .mwp-shut {

@@ -27,18 +27,42 @@
     return url.origin === location.origin && clean(url.pathname) === '/estimate' && clean(location.pathname) !== '/estimate' ? a : null;
   }
 
+  // the menu's arrow is small, so its picture would blur when blown up: send its tile's shape and stripes to be redrawn sharp
+  function tileOf(el) {
+    var r = el.getBoundingClientRect(),
+      bands = [],
+      radius = [0, 0, 0, 0];
+    Array.prototype.forEach.call(el.querySelectorAll('div'), function (n) {
+      var c = getComputedStyle(n).backgroundColor,
+        b = n.getBoundingClientRect();
+      if (b.width && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') bands.push([b.left - r.left, b.right - r.left, c]);
+    });
+    [el].concat(Array.prototype.slice.call(el.querySelectorAll('div'))).some(function (n) {
+      var s = getComputedStyle(n);
+      radius = [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map(function (v) {
+        return parseFloat(v) || 0;
+      });
+      return radius.some(Boolean);
+    });
+    return bands.length ? { x: r.left, y: r.top, w: r.width, h: r.height, r: radius, b: bands } : null;
+  }
+
   document.addEventListener(
     'click',
     function (e) {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce.matches) return;
       var a = estimateLink(e.target);
       if (!a) return;
-      var r = null;
+      var r = null,
+        tile = null;
       var pricing = a.closest('.pricing');
-      if (a.closest('[data-mwp-panel]')) r = onScreen(a.querySelector('.grad-arrow-wrapper svg'));
+      if (a.closest('[data-mwp-panel]')) {
+        r = onScreen(a.querySelector('.grad-arrow-wrapper svg'));
+        if (r) tile = tileOf(a.querySelector('.grad-arrow-wrapper'));
+      }
       // pricing: the big arrow where it is on screen, else the button's own
       else if (pricing) r = onScreen(pricing.querySelector('.grad-arrow-wrapper.xxl svg')) || onScreen(a.querySelector('.grad-arrow-wrapper svg'));
-      if (r) mark({ k: 'zoom', to: '/estimate', x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.min(r.width, r.height) });
+      if (r) mark({ k: 'zoom', to: '/estimate', x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.min(r.width, r.height), tile: tile });
     },
     true,
   );

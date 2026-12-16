@@ -879,10 +879,8 @@
     .content-wrapper.is-about-track {
       height: auto;
     }
-    .about-section .about-top-h4,
-    .about-section .content-wrapper.top,
-    .about-section .built-to-last-heading,
-    .about-section .paragraph.is-about-para {
+    .about-section .about-stage,
+    .about-section .content-wrapper.top {
       position: static;
       min-height: 0;
       margin-top: 0;

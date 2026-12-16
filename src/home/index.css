@@ -870,3 +870,22 @@
   html[data-lite] .intro {
     margin-top: 0;
   }
+
+/* About on phones: the Webflow interactions stack each heading and its paragraphs in one sticky spot.
+   With reduced motion or no JavaScript nothing animates, so put them back in normal order. */
+
+  @media (max-width: 767px) and (prefers-reduced-motion: reduce), (max-width: 767px) and (scripting: none) {
+    .is-twocol.is-about-stage,
+    .content-wrapper.is-about-track {
+      height: auto;
+    }
+    .about-section .about-top-h4,
+    .about-section .content-wrapper.top,
+    .about-section .built-to-last-heading,
+    .about-section .paragraph.is-about-para {
+      position: static;
+      min-height: 0;
+      margin-top: 0;
+      margin-bottom: 2rem;
+    }
+  }

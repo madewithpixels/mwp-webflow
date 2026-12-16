@@ -879,11 +879,20 @@
     .content-wrapper.is-about-track {
       height: auto;
     }
+    .about-section .about-phone-big {
+      display: none;
+    }
+    .about-section .big-bg-header.ethos,
+    .about-section .big-bg-header.tech {
+      display: block;
+    }
     .about-section .about-stage,
     .about-section .content-wrapper.top {
       position: static;
       min-height: 0;
       margin-top: 0;
       margin-bottom: 2rem;
+      padding-top: 0;
+      padding-bottom: 0;
     }
   }

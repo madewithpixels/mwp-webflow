@@ -691,6 +691,12 @@
       overflow: hidden;
       background-color: var(--slate, #2b464e);
     }
+    /* tablet and phone: Webflow adds a screen above the wall for the H1 scroll hold; without JS that screen is empty */
+    @media (max-width: 991px) {
+      .folio-wall {
+        margin-top: 60svh;
+      }
+    }
     .folio-wall-blanker {
       display: none;
     }

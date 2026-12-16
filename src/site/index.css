@@ -738,7 +738,10 @@ html[data-mwp-pass]::view-transition-group(mwp-zoom-tile),
 html[data-mwp-pass]::view-transition-new(mwp-zoom-tile) {
   animation: none;
 }
+/* both pictures of the tile are unseen (the old one is the real button arrow): only the group's painted copy shows */
+html[data-mwp-pass]::view-transition-old(mwp-zoom-tile),
 html[data-mwp-pass]::view-transition-new(mwp-zoom-tile) {
+  animation: none;
   opacity: 0;
 }
 /* contact success: the top and bottom separators meet in the middle, then part. As with the single-pass wipe, the elements are

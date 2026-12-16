@@ -9,6 +9,19 @@
 - **Checked how:** trial of the same values on staging in Chrome, 2044 px wide: wall stays at the top while the Intro rises over it; Intro position and page height unchanged. Published version, phone, tablet, Safari, lite and no-JavaScript not checked.
 - **Needs Michael:** publish to staging; publish to staging, try it, check and back up, pull. Mirror not updated from this session: `npx wrangler deploy`.
 - **Rollback:** the three Webflow values back as above.
+## 14 December 2026 — Codex — Five white logos in Webflow (R-164)
+
+- **Changed and outputs** — Replaced the English Heritage, University of Nottingham, Speedo, BBC and Armitage Shanks SVGs in the Brands folder using the Designer’s Replace command.
+- **Checked how** — Read back the five original asset IDs and display names. Each stored filename contains the MD5 of its local white SVG and each byte size matches. The Home carousel in the Designer references all five replacement URLs.
+- **Still open** — One carousel image uses the Armitage Shanks file with the alt text “English Heritage logo”. The same mismatch was present before replacing Armitage Shanks.
+- **Needs Michael / next useful action** — Publish to staging when ready, check the carousel at desktop and phone widths and back up.
+
+## 14 December 2026 — Codex — Five white brand logos (R-164)
+
+- **Changed and outputs** — Prepared white SVGs for English Heritage, the University of Nottingham, Speedo, BBC and Armitage Shanks in `assets/brand-logos/`.
+- **Checked how** — Matched the five local source filenames and byte sizes to the Webflow Brands folder. Rendered each source and white copy locally. Each pair had identical dimensions and per-pixel transparency, and the solid artwork was pure white.
+- **Still open** — The white copies are local. Adding them to the carousel and checking desktop and phone on staging remain open.
+- **Needs Michael / next useful action** — Check the five files on a dark background and back them up.
 
 ## 10 December 2026, 14:55 — Claude with Michael — Scroll catcher wait, per section (R-083)
 

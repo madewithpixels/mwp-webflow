@@ -55,25 +55,18 @@
     return bands.length ? { x: r.left, y: r.top, w: r.width, h: r.height, r: radius, b: bands } : null;
   }
 
-  // the arrow that is about to travel: it leaves this page as the picture of it is taken, so only the moving one is seen
+  // the arrow that is about to travel: named as the zoom tile, so the picture of this page is taken without it while it stays on
+  // screen (hiding it instead showed as a flash before the next page arrived)
   var leaving = null,
-    hidden = [];
-  function showAgain() {
-    hidden.forEach(function (h) {
-      h[0].style.visibility = h[1];
-    });
-    hidden = [];
-  }
+    named = null;
   addEventListener('pageswap', function (e) {
     if (!e.viewTransition || !leaving) return;
-    [leaving].concat(Array.prototype.slice.call(leaving.querySelectorAll('*'))).forEach(function (n) {
-      hidden.push([n, n.style.visibility]);
-      n.style.visibility = 'hidden';
-    });
+    named = leaving;
+    named.style.viewTransitionName = 'mwp-zoom-tile';
   });
   addEventListener('pageshow', function () {
-    showAgain(); // back from the estimate page
-    leaving = null;
+    if (named) named.style.viewTransitionName = ''; // back from the estimate page
+    named = leaving = null;
   });
 
   document.addEventListener(

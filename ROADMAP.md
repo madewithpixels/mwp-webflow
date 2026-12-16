@@ -459,12 +459,12 @@
 **Note:** SS read as screenshots. Taking the new screenshots is work for an agent; choosing them is yours. Uploading to the CMS: not published by agents (D-104). Related: R-182.
 
 ### R-164 · Add more logos to the brand carousel. Make them all white SVG's
-**State:** planned · **Evidence:** none · **Acceptance:** pending
+**State:** in progress · **Evidence:** verified (local, five white SVGs only) · **Acceptance:** pending
 **Review (Michael, roadmap review 24 November 2026):** still wanted (in progress in boss).
 **Task:** 43612436 in your boss list
 **From:** your task list, added 20 November 2026 (brief #590).
 **Done when:** Dark-to-white logo carousel: more logos are in the brand carousel, each a white SVG, on published staging at desktop and phone. (inferred — confirm)
-**Note:** You supply the logos or say which brands; I don't know the list or whether you have the SVG files (inferred — confirm). Check each file is a clean single-colour SVG, small in size, with alt text. No new class without approval (D-006).
+**Progress (14 December 2026):** Replaced English Heritage, University of Nottingham, Speedo, BBC and Armitage Shanks in the Webflow Brands folder. The Home carousel in the Designer references all five white files. See STATUS for the checks against the local artwork in `assets/brand-logos/` and one existing alt text mismatch. Desktop and phone checks on published staging remain open.
 
 ### R-206 · Perf-list version tweaks
 **State:** planned · **Evidence:** none · **Acceptance:** pending

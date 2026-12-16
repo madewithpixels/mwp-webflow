@@ -11,6 +11,7 @@ import './hero-nav.js';
 import './ticker.js';
 import './pricing.js';
 import './pricing-exit.js';
+import './pricing-stack-phone.js';
 import './heart-morph.js';
 import './about-sequence.js';
 import './about-phone-heading.js';

@@ -58,3 +58,7 @@ British English, plain language, dates written out (24 October 2026). Update in 
 
 ## 10. Reporting into boss
 Not switched on for this repo yet. When boss's Webflow projects work (boss R-115) registers this site, follow boss's AGENTS.md §10 here too. Until then: do the work, write STATUS, and let Michael commit.
+
+## Native Webflow first
+
+Never write custom code (CSS or JavaScript) where the native Webflow UI can handle it. If the tools cannot set it in Webflow, give Michael the Designer steps. If it really cannot be done natively, say why and ask before writing code.

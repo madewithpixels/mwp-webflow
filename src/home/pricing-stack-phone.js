@@ -15,9 +15,11 @@
   // same width as Webflow's mobile portrait breakpoint
   var phone = window.matchMedia('(max-width: 478px)');
 
-  // 0, or negative by however much the element is taller than the screen
-  function pin(height) {
-    return 'min(0px, 100dvh - ' + height + 'px)';
+  // 0, or negative by however much the element is taller than the screen.
+  // The cards are measured against lvh, the height they are built to (min-height 100lvh): against dvh a card
+  // that fits would pin higher by the height of Safari's toolbar and slide its heading under the nav.
+  function pin(height, unit) {
+    return 'min(0px, 100' + (unit || 'lvh') + ' - ' + height + 'px)';
   }
 
   function set() {
@@ -32,7 +34,7 @@
       })
       .join('');
     css += '.pricing-wrapper{top:calc(' + pin(last) + ' - ' + (wrapper.offsetHeight - last) + 'px)}';
-    css += '.pricing-cta{top:' + pin(cta.offsetHeight) + '}';
+    css += '.pricing-cta{top:' + pin(cta.offsetHeight, 'dvh') + '}';
     // lvh, not dvh: these change the page's layout, which must not move when Safari's toolbar shows or hides
     css += '.section-clipping-mask > .container{min-height:calc(' + cta.offsetHeight + 'px + 100lvh)}';
     css += 'section.portfolio{margin-top:-100lvh}';

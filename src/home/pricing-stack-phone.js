@@ -17,7 +17,7 @@
 
   // 0, or negative by however much the element is taller than the screen
   function pin(height) {
-    return 'min(0px, 100svh - ' + height + 'px)';
+    return 'min(0px, 100dvh - ' + height + 'px)';
   }
 
   function set() {
@@ -33,8 +33,8 @@
       .join('');
     css += '.pricing-wrapper{top:calc(' + pin(last) + ' - ' + (wrapper.offsetHeight - last) + 'px)}';
     css += '.pricing-cta{top:' + pin(cta.offsetHeight) + '}';
-    css += '.section-clipping-mask > .container{min-height:calc(' + cta.offsetHeight + 'px + 100svh)}';
-    css += 'section.portfolio{margin-top:-100svh}';
+    css += '.section-clipping-mask > .container{min-height:calc(' + cta.offsetHeight + 'px + 100dvh)}';
+    css += 'section.portfolio{margin-top:-100dvh}';
     style.textContent = '@media (max-width: 478px){' + css + '}';
   }
 

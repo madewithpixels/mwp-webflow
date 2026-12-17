@@ -889,10 +889,15 @@
     .about-section .about-stage,
     .about-section .content-wrapper.top {
       position: static;
+      height: auto;
       min-height: 0;
       margin-top: 0;
       margin-bottom: 2rem;
       padding-top: 0;
       padding-bottom: 0;
+    }
+    .about-section .about-top-h4,
+    .about-section .built-to-last-heading {
+      position: static;
     }
   }

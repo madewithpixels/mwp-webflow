@@ -33,8 +33,9 @@
       .join('');
     css += '.pricing-wrapper{top:calc(' + pin(last) + ' - ' + (wrapper.offsetHeight - last) + 'px)}';
     css += '.pricing-cta{top:' + pin(cta.offsetHeight) + '}';
-    css += '.section-clipping-mask > .container{min-height:calc(' + cta.offsetHeight + 'px + 100dvh)}';
-    css += 'section.portfolio{margin-top:-100dvh}';
+    // lvh, not dvh: these change the page's layout, which must not move when Safari's toolbar shows or hides
+    css += '.section-clipping-mask > .container{min-height:calc(' + cta.offsetHeight + 'px + 100lvh)}';
+    css += 'section.portfolio{margin-top:-100lvh}';
     style.textContent = '@media (max-width: 478px){' + css + '}';
   }
 

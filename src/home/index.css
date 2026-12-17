@@ -639,6 +639,26 @@
   .folio-wall .folio-wall_row:nth-child(7) { translate: 0 calc(var(--_animation---folio-part-5, 0) * (var(--fw-base) - (50% + var(--_tuning---folio-fold-step-pct, 8) * 2%) - 2 * (100% + 8px - var(--_tuning---folio-fold-step-pct, 8) * 1%))) !important; }
 }
 
+/* Folio wall separator (17 Dec 2026): a second line inside the wall, moved by the same sums as the front row (nth-child 7, above) so it can't trail it. separator-rides-wall.js measures --fw-row-bottom / --fw-row-h and swaps it with the sticky line. Change the row 7 rules and these together. */
+.folio-wall_sticky > .seperator {
+  position: absolute;
+  top: var(--fw-row-bottom, 100%);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  z-index: 20;
+  visibility: hidden;
+  pointer-events: none;
+  translate: 0 calc(var(--_animation---folio-part-5, 0) * ((var(--_tuning---folio-fold-height-vh, 16.7) - 50) * 1vh - 2 * (var(--fw-row-h, 0px) + 8px - var(--_tuning---folio-fold-step-pct, 8) * var(--fw-row-h, 0px) / 100)));
+}
+/* no draw-in on this one: it takes over from a line that is already drawn */
+.folio-wall_sticky > .seperator > * {
+  transform: none !important;
+}
+@media (max-width: 479px) and (orientation: portrait) {
+  .folio-wall .folio-wall_sticky > .seperator { translate: 0 calc(var(--_animation---folio-part-5, 0) * (var(--fw-base) - (var(--fw-row-h, 0px) * 0.5 + var(--_tuning---folio-fold-step-pct, 8) * var(--fw-row-h, 0px) / 50) - 2 * (var(--fw-row-h, 0px) + 8px - var(--_tuning---folio-fold-step-pct, 8) * var(--fw-row-h, 0px) / 100))); }
+}
+
 /* No JavaScript (scripting: none): the scroll-pinned sections become a plain page. Reuses nothing from the JS build. Browsers without the scripting media feature (before Chrome 120, Safari 17, Firefox 113) skip it. CSS-only animation stands in for the scroll effects. The Instant Estimate needs JavaScript, so its links are hidden. */
 
   @keyframes mwp-folio-drift {

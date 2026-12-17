@@ -612,6 +612,33 @@
     display: none;
   }
 
+/* Folio Fold (moved here from the "Folio Fold (CSS)" embed, 17 Dec 2026): fold height, step, fade start and depth opacities come from the Tuning collection; progress comes from Animation > Folio Part 1-5 */
+.folio-wall_row:nth-child(3) { translate: 0 calc(var(--_animation---folio-part-1, 0) * ((var(--_tuning---folio-fold-height-vh, 16.7) - 50) * 1vh + 2 * (100% + 8px - var(--_tuning---folio-fold-step-pct, 8) * 1%))) !important; }
+.folio-wall_row:nth-child(4) { translate: 0 calc(var(--_animation---folio-part-2, 0) * ((var(--_tuning---folio-fold-height-vh, 16.7) - 50) * 1vh + 1 * (100% + 8px - var(--_tuning---folio-fold-step-pct, 8) * 1%))) !important; }
+.folio-wall_row:nth-child(5) { translate: 0 calc(var(--_animation---folio-part-3, 0) * ((var(--_tuning---folio-fold-height-vh, 16.7) - 50) * 1vh)) !important; }
+.folio-wall_row:nth-child(6) { translate: 0 calc(var(--_animation---folio-part-4, 0) * ((var(--_tuning---folio-fold-height-vh, 16.7) - 50) * 1vh - 1 * (100% + 8px - var(--_tuning---folio-fold-step-pct, 8) * 1%))) !important; }
+.folio-wall_row:nth-child(7) { translate: 0 calc(var(--_animation---folio-part-5, 0) * ((var(--_tuning---folio-fold-height-vh, 16.7) - 50) * 1vh - 2 * (100% + 8px - var(--_tuning---folio-fold-step-pct, 8) * 1%))) !important; }
+/* fade = 0 until the fold passes the Fade Start %, then rises to 1 as the row lands */
+.folio-wall_row:nth-child(3) .folio-wall_img { opacity: calc(1 - min(1, max(0, (var(--_animation---folio-part-1, 0) - var(--_tuning---folio-fade-start-pct, 75) / 100) / (1 - var(--_tuning---folio-fade-start-pct, 75) / 100))) * (1 - var(--_tuning---folio-depth-1-opacity-pct, 25) / 100)) !important; }
+.folio-wall_row:nth-child(4) .folio-wall_img { opacity: calc(1 - min(1, max(0, (var(--_animation---folio-part-2, 0) - var(--_tuning---folio-fade-start-pct, 75) / 100) / (1 - var(--_tuning---folio-fade-start-pct, 75) / 100))) * (1 - var(--_tuning---folio-depth-2-opacity-pct, 38) / 100)) !important; }
+.folio-wall_row:nth-child(5) .folio-wall_img { opacity: calc(1 - min(1, max(0, (var(--_animation---folio-part-3, 0) - var(--_tuning---folio-fade-start-pct, 75) / 100) / (1 - var(--_tuning---folio-fade-start-pct, 75) / 100))) * (1 - var(--_tuning---folio-depth-3-opacity-pct, 55) / 100)) !important; }
+.folio-wall_row:nth-child(6) .folio-wall_img { opacity: calc(1 - min(1, max(0, (var(--_animation---folio-part-4, 0) - var(--_tuning---folio-fade-start-pct, 75) / 100) / (1 - var(--_tuning---folio-fade-start-pct, 75) / 100))) * (1 - var(--_tuning---folio-depth-4-opacity-pct, 75) / 100)) !important; }
+.folio-wall_row:nth-child(7) .folio-wall_img { opacity: calc(1 - min(1, max(0, (var(--_animation---folio-part-5, 0) - var(--_tuning---folio-fade-start-pct, 75) / 100) / (1 - var(--_tuning---folio-fade-start-pct, 75) / 100))) * (1 - var(--_tuning---folio-depth-5-opacity-pct, 100) / 100)) !important; }
+/* Strapline: GSAP splits it into lines whose mask clips (overflow: clip). Its line-height is under 1, so the site head's 0.05em fix is too small for the serif descenders. More room at the bottom, cancelled by the negative margin so the layout doesn't move. */
+.folio-wall-strapline .gsap_split_line-mask {
+  padding-bottom: 0.3em;
+  margin-bottom: -0.3em;
+}
+/* Portrait phones (17 Dec 2026): the folded stack ends one section padding above the heading. 87vw = the heading and strapline block (raise it if the wording gets longer); 7px = the colour line. Folio Fold Height vh is not used here. */
+@media (max-width: 479px) and (orientation: portrait) {
+  .folio-wall { --fw-base: calc(50lvh - 87vw - var(--_structure---section-padding) - 7px); }
+  .folio-wall .folio-wall_row:nth-child(3) { translate: 0 calc(var(--_animation---folio-part-1, 0) * (var(--fw-base) - (50% + var(--_tuning---folio-fold-step-pct, 8) * 2%) + 2 * (100% + 8px - var(--_tuning---folio-fold-step-pct, 8) * 1%))) !important; }
+  .folio-wall .folio-wall_row:nth-child(4) { translate: 0 calc(var(--_animation---folio-part-2, 0) * (var(--fw-base) - (50% + var(--_tuning---folio-fold-step-pct, 8) * 2%) + 1 * (100% + 8px - var(--_tuning---folio-fold-step-pct, 8) * 1%))) !important; }
+  .folio-wall .folio-wall_row:nth-child(5) { translate: 0 calc(var(--_animation---folio-part-3, 0) * (var(--fw-base) - (50% + var(--_tuning---folio-fold-step-pct, 8) * 2%))) !important; }
+  .folio-wall .folio-wall_row:nth-child(6) { translate: 0 calc(var(--_animation---folio-part-4, 0) * (var(--fw-base) - (50% + var(--_tuning---folio-fold-step-pct, 8) * 2%) - 1 * (100% + 8px - var(--_tuning---folio-fold-step-pct, 8) * 1%))) !important; }
+  .folio-wall .folio-wall_row:nth-child(7) { translate: 0 calc(var(--_animation---folio-part-5, 0) * (var(--fw-base) - (50% + var(--_tuning---folio-fold-step-pct, 8) * 2%) - 2 * (100% + 8px - var(--_tuning---folio-fold-step-pct, 8) * 1%))) !important; }
+}
+
 /* No JavaScript (scripting: none): the scroll-pinned sections become a plain page. Reuses nothing from the JS build. Browsers without the scripting media feature (before Chrome 120, Safari 17, Firefox 113) skip it. CSS-only animation stands in for the scroll effects. The Instant Estimate needs JavaScript, so its links are hidden. */
 
   @keyframes mwp-folio-drift {

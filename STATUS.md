@@ -2,6 +2,19 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## Night-shift self-test - 18 December 2026 (Claude)
+
+Brief #619. Read-only: nothing was changed, published or backed up in Webflow, and nothing was signed in to.
+
+- **Page:** https://madewithpixels-dev.webflow.io/ opened in a new Chrome tab (Claude in Chrome).
+- **Page title:** "Independent Web Design in Sheffield | madewithpixels".
+- **First H1:** "Website design in Sheffield since 2008" (the only H1 on the page).
+- **Console:** one warning, no errors. The warning, from the faulty-terminal script on jsDelivr: "[faulty-terminal] no does-ripple after 5000ms — fading in without the reveal. Add the interaction, or set ripple=false."
+- **Network:** 96 requests (the page itself plus 95 files it loaded), counted from the browser's own timing record after about 4 seconds. The slowest file was `maps.js` from mwp-interaction-maps.madewithpixels.workers.dev, 237 ms. The page itself took about 1.0 second to load.
+- **Webflow site:** named "madewithpixels" (short name madewithpixels-dev, ID 683cced100c63d0f60a847a3). It has 49 pages, one of them a draft (the "Project Page" template). No custom domain is attached. Last published 18 December 2026, 11:31.
+- **Tabs:** the tab I used was closed.
+- **Caveats:** the network log tool only starts recording when first called, so it returned nothing for this load; the request count comes from the page's own timing record instead. The Console tool also starts recording when first called, but it did capture the warning above. Evidence: verified (live, staging, Chrome on the Mac Studio, window size not changed). The Webflow audits were not run, as nothing was changed.
+
 ## 10 December 2026, 22:00 — Claude with Michael — Intro slides over the Folio wall
 
 - **Changed:** Michael: "instead of the hero section scrolling up and out, we should leave it in place and bring the about .intro section in over the top", then "much better - build it" (read as approving the trial). In Webflow: `.folio-wall` height 1270svh to 1370svh, `.intro` margin-top -100svh, "Folio Wall" interaction end `bottom top` to `bottom bottom` (same animation timing; nothing below moves).

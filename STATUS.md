@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 24 December 2026, evening — Claude with Michael — Landscape feedback round
+
+- **Changed:** Michael's six notes ("90% there. The hero needs work"), Mobile landscape only. (1) Heart pixels 12px to 10px (Logo > Pixel Size, Mobile (L) mode). (2) The H1 is off the first screen: landscape now uses the portrait hand-over (Hero Fade Out Tablet on, Hero Fade Out Desktop off at small), folio wall margin back to 160svh. (3) About headings end level with the last line of the paragraph. (4) The ticker marquee is back: the desktop sequence, with Promise to Sectors Sweep and Marquee Exit Reveal now on at small. (5) Pricing name and black strapline sit bottom left, level with the price. (6) "Hello." never wraps.
+- **Outputs:** Webflow styles, one variable and four interactions, published to staging. `src/home/index.css`, `src/home/about-sequence.js`, `src/home/ticker.js`: committed, **not shipped yet**. Until they ship, the marquee and the pricing alignment are not right on staging in landscape.
+- **Checked how:** staging in Chrome on the Mac with the `src/` changes patched in, 667 x 375 and 756 x 340. Portrait 390 x 700: same page height as before (33,973 with and without), hero, About and Pricing looked at; turning landscape to portrait leaves no gap. Not checked: lite mode in landscape, a simulator or a phone.
+- **Needs Michael:** ship, then the Home head and Home footer pins move and MWPPerf is re-registered.
+- **Rollback:** his Webflow backup of 24 December, about 14:30 (undoes the whole landscape pass).
+
 ## 24 December 2026, afternoon — Claude with Michael — Privacy page, lite hero, landscape pins
 
 - **Changed:** Michael: "Yes fix both", then "and commit". (1) `/privacy-policy` scrolls: it now uses the Content use page's classes (Content Main, Container + Content Use, Content Use H1), the terminal is fixed behind the text (FT Wrapper + Fixed), and the heading's `ft-thanks` id is cleared, so the big "Privacy" word cut out of the terminal is gone. (2) Lite mode: MWPPerf looks for `.hero-content-wrapper`; the hero rules moved from `src/perf-low` to `src/home/index.css` ("Lite hero"), and the nav goes left on desktop and landscape phones. (3) Landscape menu: the close button moves left when opened from the hero.

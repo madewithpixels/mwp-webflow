@@ -13,7 +13,7 @@
     const section = document.querySelector('[data-mwp-sequence]') || document.querySelector('.ticker');
     const rows = Array.from(document.querySelectorAll('.ticker__row'));
     if (!section || !rows.length) return;
-    const desktop = MWP.desktop;
+    const desktop = window.matchMedia('(min-width: 992px), (min-width: 480px) and (max-width: 767px)'); // the full About sequence: desktop and landscape phones
 
     // hide the separator dash glyph (the bar stays)
     document.querySelectorAll('.ticker__item .dash').forEach((dash) => {

@@ -20,11 +20,16 @@
       let wipeDistance = 0;
       let textDistance = 0;
       let lastSequenceHeight = 0;
+      const stage = panel.closest('.about-section');
+      const landscapePhone = window.matchMedia('(min-width: 480px) and (max-width: 767px)');
 
       function measureSequence(height) {
         if (!sequence || !wipePhase || !maskPhase) return;
         // lengths come from the Webflow "Tuning" variables (hold and sweep in screen heights)
-        readDistance = height * MWP.tune('about-top-hold-screens', 1.15);
+        // landscape phones: the panel may be taller than the screen; it scrolls to its end first, then holds
+        const extra = landscapePhone.matches && stage ? Math.max(0, stage.offsetHeight - height) : 0;
+        sequence.style.setProperty('--about-stage-top', -extra + 'px');
+        readDistance = height * MWP.tune('about-top-hold-screens', 1.15) + extra;
         wipeDistance = height * MWP.tune('about-top-sweep-screens', 1.76);
         // mask (marquee) phase scroll distance = the heading's width x "About Marquee Length"
         textDistance = heading.getBoundingClientRect().width * MWP.tune('about-marquee-length', 1);
@@ -83,7 +88,17 @@
       function sync() {
         queued = false;
         const p = panel.getBoundingClientRect();
-        if (!p.width || !p.height) return;
+        if (!p.width || !p.height) {
+          // marquee hidden (portrait): give back the height set for landscape, or turning the phone leaves a gap
+          if (lastSequenceHeight) {
+            lastSequenceHeight = 0;
+            sequence.style.height = '';
+            sequence.style.removeProperty('--about-stage-top');
+            needsMeasure = true;
+            requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+          }
+          return;
+        }
         if (needsMeasure) {
           needsMeasure = false;
           const type = getComputedStyle(heading);

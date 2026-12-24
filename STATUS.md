@@ -2,6 +2,15 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 24 December 2026 — Claude with Michael — Mobile landscape pass
+
+- **Changed:** Michael: "take a stab at optimising the site for mobile landscape. You have free reign", then "Where the screen size warrants it - I'd like to use the desktop layout for the Hero section". Home at Mobile landscape: hero uses the desktop layout and its fade-out; Intro, About, Focus, Pricing cards, estimate panel and Contact are two columns; nothing pinned. Estimate: title clear of the menu button. Every value portrait used to inherit is now set on Mobile portrait.
+- **Outputs:** Webflow styles (small and tiny only) and five interactions: Hero Fade Out Desktop and Hero Nav Slide Desktop now also run at small; Hero Fade Out Tablet no longer does; About Top / Bottom Stage Phone (small only) retimed. Published to staging twice. In `src/`: `home/index.css`, `home/hero-nav.js`, `site/index.css` (nav slides on landscape phones; open menu in two columns so it fits), `arrive/phone-landscape.js` (big phones held sideways use Mobile landscape). **Not shipped yet**: until then the burger sits over the heart in the landscape hero.
+- **Checked how:** staging in Chrome on the Mac, in frames of 756 x 340 and 756 x 280. Portrait at 390 and 430 px compared with the version before, element by element: no visible difference, same page height. All classes compared before and after: nothing changed at Tablet or Desktop. iPhone 18 Pro simulator, landscape, Safari: hero, menu, Pricing and the estimate panel. The `src/` nav and menu rules were tried by injection only; `phone-landscape.js` has not been run on a device.
+- **Still open:** (1) `/privacy-policy` cannot scroll at any width: Utility Page Wrap is one screen high with overflow hidden. (2) Lite mode still looks for `.hero-container`, renamed in the hero redesign, so its hero hand-over does nothing on desktop, tablet and portrait. Neither was touched.
+- **Needs Michael:** ship, then the pins move (Site head site.min.css and arrive.min.js, Home head home.min.css, Home footer home.min.js) and staging is published.
+- **Rollback:** his Webflow backup of 24 December, about 14:30.
+
 ## Night-shift self-test - 18 December 2026 (Claude)
 
 Brief #619. Read-only: nothing was changed, published or backed up in Webflow, and nothing was signed in to.

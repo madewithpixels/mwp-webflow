@@ -566,12 +566,30 @@
     }
   }
 
-/* Hero nav (desktop): sits top-right in the hero, slides to the left once the H1 has faded. The "Hero Nav Right" variable (1 = right, 0 = left) is animated by the Hero Nav Slide Desktop interaction; the script measures how far right is. No script = nav stays left. */
+/* Hero nav (desktop and landscape phones): sits top-right in the hero, slides to the left once the H1 has faded. The "Hero Nav Right" variable (1 = right, 0 = left) is animated by the Hero Nav Slide Desktop interaction; the script measures how far right is. No script = nav stays left. */
 
-  @media (min-width: 992px) {
+  /* Landscape phones (Webflow's Mobile landscape, 24 Dec 2026): the hero uses the desktop layout, so the nav slides there too. The buttons sit together at the left, as on desktop. */
+  @media (min-width: 480px) and (max-width: 767px) {
+    .header .mwp-css-nav_inner {
+      justify-content: flex-start;
+    }
+  }
+  @media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
     .header .mwp-css-nav_inner > .mwp-css-nav_menu,
     .header .mwp-css-nav_inner > .nav-block-wrapper {
       transform: translateX(calc(var(--mwp-nav-shift, 0px) * var(--_animation---hero-nav-right, 0)));
+    }
+  }
+
+  /* Lite has no scroll animation, so on landscape phones the tagline and scroll cue go, and the nav moves left, once the Folio wall covers the hero (MWPPerf sets data-lite-past) */
+  @media (min-width: 480px) and (max-width: 767px) {
+    html[data-lite][data-lite-past] .hero-h1,
+    html[data-lite][data-lite-past] .scroll-wrapper {
+      visibility: hidden;
+    }
+    html[data-lite][data-lite-past] .header .mwp-css-nav_inner > .mwp-css-nav_menu,
+    html[data-lite][data-lite-past] .header .mwp-css-nav_inner > .nav-block-wrapper {
+      transform: none;
     }
   }
 
@@ -921,7 +939,8 @@
 /* About on phones: the Webflow interactions stack each heading and its paragraphs in one sticky spot.
    With reduced motion or no JavaScript nothing animates, so put them back in normal order. */
 
-  @media (max-width: 767px) and (prefers-reduced-motion: reduce), (max-width: 767px) and (scripting: none) {
+  /* portrait phones only: since 24 Dec 2026 landscape phones show the heading and paragraphs side by side, with nothing stacked */
+  @media (max-width: 479px) and (prefers-reduced-motion: reduce), (max-width: 479px) and (scripting: none) {
     .is-twocol.is-about-stage,
     .content-wrapper.is-about-track {
       height: auto;

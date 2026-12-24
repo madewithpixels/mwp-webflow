@@ -1,3 +1,8 @@
+// Big phones held sideways (24 Dec 2026): iPhone Air, Pro Max and most Androids are wider than 767px in landscape, so they got
+// Webflow's Tablet styles. This gives every sideways phone the same 760px page width, so they all use Mobile landscape in the Designer.
+// It runs from the blocking tag in the Site head, so the page is never drawn at the other width first. Upright phones and tablets are untouched.
+import './phone-landscape.js';
+
 // Page passes, arrival half: the arrow zoom into /estimate and the two separators closing on /contact-success.
 // Loaded by a plain (blocking) tag in the Site head, after the view transition script there, because pagereveal fires before
 // the deferred bundle runs. The click and submit half is src/site/page-pass.js; the look of the separators is in src/site/index.css.

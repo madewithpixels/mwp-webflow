@@ -5,9 +5,9 @@
 ## 24 December 2026, evening — Claude with Michael — Landscape feedback round
 
 - **Changed:** Michael's six notes ("90% there. The hero needs work"), Mobile landscape only. (1) Heart pixels 12px to 10px (Logo > Pixel Size, Mobile (L) mode). (2) The H1 is off the first screen: landscape now uses the portrait hand-over (Hero Fade Out Tablet on, Hero Fade Out Desktop off at small), folio wall margin back to 160svh. (3) About headings end level with the last line of the paragraph. (4) The ticker marquee is back: the desktop sequence, with Promise to Sectors Sweep and Marquee Exit Reveal now on at small. (5) Pricing name and black strapline sit bottom left, level with the price. (6) "Hello." never wraps.
-- **Outputs:** Webflow styles, one variable and four interactions, published to staging. `src/home/index.css`, `src/home/about-sequence.js`, `src/home/ticker.js`: committed, **not shipped yet**. Until they ship, the marquee and the pricing alignment are not right on staging in landscape.
-- **Checked how:** staging in Chrome on the Mac with the `src/` changes patched in, 667 x 375 and 756 x 340. Portrait 390 x 700: same page height as before (33,973 with and without), hero, About and Pricing looked at; turning landscape to portrait leaves no gap. Not checked: lite mode in landscape, a simulator or a phone.
-- **Needs Michael:** ship, then the Home head and Home footer pins move and MWPPerf is re-registered.
+- **Outputs:** Webflow styles, one variable and four interactions, published to staging. `src/home/index.css`, `src/home/about-sequence.js`, `src/home/ticker.js`: shipped by Michael as `c39c098`. Home head, Home footer and MWPPerf (now 0.6.8) point at it; staging published.
+- **Checked how:** staging in Chrome on the Mac with the `src/` changes patched in, 667 x 375 and 756 x 340. Portrait 390 x 700: same page height as before (33,973 with and without), hero, About and Pricing looked at; turning landscape to portrait leaves no gap. After the ship, live staging at 667 x 375 (hero, marquee, pricing, lite mode hero and About) and 390 x 700 (pricing, page height). Not checked: a simulator or a phone.
+- **Could move to native:** the pricing grid is in `src/home/index.css` only because grid is not written through the Webflow tools. Settings are in the comment above the rule.
 - **Rollback:** his Webflow backup of 24 December, about 14:30 (undoes the whole landscape pass).
 
 ## 24 December 2026, afternoon — Claude with Michael — Privacy page, lite hero, landscape pins

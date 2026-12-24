@@ -581,12 +581,31 @@
     }
   }
 
-  /* Lite has no scroll animation, so on landscape phones the tagline and scroll cue go, and the nav moves left, once the Folio wall covers the hero (MWPPerf sets data-lite-past) */
+  /* Landscape phones: opened from the hero, the close button would sit on the menu's second column, so it moves to its left position */
   @media (min-width: 480px) and (max-width: 767px) {
-    html[data-lite][data-lite-past] .hero-h1,
-    html[data-lite][data-lite-past] .scroll-wrapper {
-      visibility: hidden;
+    .header .mwp-css-nav_inner > .mwp-css-nav_menu[open] {
+      transform: none;
+      transition: transform 0.3s ease;
     }
+  }
+
+/* Lite hero (24 Dec 2026; was in src/perf-low, and dead since the hero redesign renamed .hero-container). Lite has no scroll animation, so MWPPerf
+   fades .hero-content-wrapper out as the Folio wall comes up, sets --lite-p (0 to 1) on it over the scroll before that, and data-lite-past on <html> once the wall has covered the hero. */
+  /* tablets and portrait phones: the logo hands over to the H1 lines (Hero Fade Out Tablet) */
+  @media (max-width: 479px), (min-width: 768px) and (max-width: 991px) {
+    html[data-lite] .hero-content-wrapper .logo-wrapper { opacity: clamp(0, calc(1 - var(--lite-p, 0) / 0.25), 1) !important; }
+    html[data-lite] .hero-content-wrapper .h1-line-01 { opacity: clamp(0, calc((var(--lite-p, 0) - 0.2) / 0.2), 1) !important; }
+    html[data-lite] .hero-content-wrapper .h1-line-02 { opacity: clamp(0, calc((var(--lite-p, 0) - 0.3) / 0.2), 1) !important; }
+    html[data-lite] .hero-content-wrapper .h1-line-03 { opacity: clamp(0, calc((var(--lite-p, 0) - 0.4) / 0.2), 1) !important; }
+  }
+  @media (max-width: 479px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 991px) and (prefers-reduced-motion: reduce) {
+    html[data-lite] .hero-content-wrapper .logo-wrapper { opacity: 0 !important; }
+    html[data-lite] .hero-content-wrapper .h1-line-01,
+    html[data-lite] .hero-content-wrapper .h1-line-02,
+    html[data-lite] .hero-content-wrapper .h1-line-03 { opacity: 1 !important; }
+  }
+  /* desktop and landscape phones: the nav goes to its left position */
+  @media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
     html[data-lite][data-lite-past] .header .mwp-css-nav_inner > .mwp-css-nav_menu,
     html[data-lite][data-lite-past] .header .mwp-css-nav_inner > .nav-block-wrapper {
       transform: none;

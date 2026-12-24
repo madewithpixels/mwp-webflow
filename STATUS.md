@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 24 December 2026, afternoon — Claude with Michael — Privacy page, lite hero, landscape pins
+
+- **Changed:** Michael: "Yes fix both", then "and commit". (1) `/privacy-policy` scrolls: it now uses the Content use page's classes (Content Main, Container + Content Use, Content Use H1), the terminal is fixed behind the text (FT Wrapper + Fixed), and the heading's `ft-thanks` id is cleared, so the big "Privacy" word cut out of the terminal is gone. (2) Lite mode: MWPPerf looks for `.hero-content-wrapper`; the hero rules moved from `src/perf-low` to `src/home/index.css` ("Lite hero"), and the nav goes left on desktop and landscape phones. (3) Landscape menu: the close button moves left when opened from the hero.
+- **Outputs:** pins moved to `f9ccc93` (Site head site.min.css and arrive.min.js, Home head, Home footer) and published to staging. `src/home/index.css`, `src/perf/perf.js`, `src/perf-low/index.css` committed, **not shipped yet**.
+- **Checked how:** staging in Chrome on the Mac: Privacy at 2044, 756 and 390 px; landscape menu at 756 x 340. Lite and the close button by injection only.
+- **Needs Michael:** ship, then move the Home head pin and re-register MWPPerf (new address, integrity and version).
+- **Rollback:** pins back to `e58900a` (site.min.css), `2b0403c` (arrive), `18f6392` (home.min.css), `5efd79b` (home.min.js). Privacy: Webflow backup.
+
 ## 24 December 2026 — Claude with Michael — Mobile landscape pass
 
 - **Changed:** Michael: "take a stab at optimising the site for mobile landscape. You have free reign", then "Where the screen size warrants it - I'd like to use the desktop layout for the Hero section". Home at Mobile landscape: hero uses the desktop layout and its fade-out; Intro, About, Focus, Pricing cards, estimate panel and Contact are two columns; nothing pinned. Estimate: title clear of the menu button. Every value portrait used to inherit is now set on Mobile portrait.

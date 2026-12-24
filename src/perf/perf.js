@@ -566,7 +566,7 @@
       // Hero copy (logo block with its strapline, the h1, the estimate button) fades out as the Folio wall comes up over it: the wall is
       // see-through between the tiles, so the copy would otherwise show through. Starts as the wall's top edge enters the screen and is
       // gone by the time it reaches 40% of the way up. One opacity on the hero container, written only while the wall is on the move.
-      var hc = document.querySelector('.hero-container');
+      var hc = document.querySelector('.hero-content-wrapper');
       if (hc) {
         var vh = window.innerHeight || 1;
         var fade = Math.max(0, Math.min(1, (vh - top) / (vh * 0.6)));
@@ -576,7 +576,7 @@
         }
         // Tablet/phone: the full site hands the hero over from the logo to the H1 lines as the visitor scrolls (the Hero Fade Out Tablet animation).
         // Lite has no scroll animation, so the progress (0 to 1) over the scroll runway before the Folio wall arrives goes into --lite-p, and
-        // the lite stylesheet turns it into the logo fading out and the H1 lines fading in (14 Nov 2026).
+        // src/home/index.css ("Lite hero") turns it into the logo fading out and the H1 lines fading in (14 Nov 2026).
         var sy = window.pageYOffset || 0;
         var hp = Math.max(0, Math.min(1, sy / Math.max(200, top + sy - vh)));
         hp = Math.round(hp * 200) / 200;

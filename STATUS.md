@@ -2,6 +2,16 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 26 December 2026 — Claude with Michael — Folio wall: the copy decides where the wall stops
+
+- **Changed:** Michael: "Ideally - we'd have an approach that gives precendence to the copy, adjusting the depth of the folio fold height and step parameters to suit", then, from three versions tried in the browser, number 3: the gap between the colour line and the copy equals the gap under the copy, at every size; "the copy decides". One script, `src/home/folio-wall.js`, replaces `folio-wall-lift.js`, `separator-rides-wall.js` and `separator-handover.js` (moved to `src/_retired/home/`). It measures the copy, sets the wall's bottom edge and the step so the rows reach the top of the screen, and picks stacked or one-line copy by the room there is: stacked unless the front row would be cut off by the top of the screen. The fold, its fallback for portrait phones and the riding colour line are now one set of sums in `src/home/index.css`. The Webflow interaction is unchanged.
+- **Outputs:** `src/home/folio-wall.js`, `src/home/index.js`, `src/home/index.css`. **Not committed, shipped or published.** No Webflow style, variable or interaction changed.
+- **How to adjust it:** both gaps come from the bottom margin of `folio-wall_header-wrapper`; type sizes stay in the Designer. Tuning > Folio Fold Height vh and Folio Fold Step pct are no longer read (left in place).
+- **Checked how:** the built home bundle swapped into frames of published staging, in Chrome on the Mac. Copy and wall at 17 sizes from 320 x 568 to 1920 x 1000, including resizing and turning between them. Colour lines and page height compared with the live version at 48 scroll points (1440 x 800, 820 x 1180, 393 x 759): the same. Not checked: Safari, Firefox, a real phone or its toolbar, lite mode, reduced motion.
+- **Still open:** the one-line (Landscape) heading and strapline need Desktop values in the Designer, or they wrap on short laptop windows.
+- **Needs Michael:** those Designer values, ship, then the Home head and Home footer pins move and staging is published. Try it on a phone.
+- **Rollback:** pins back to `abb2a88` (home.min.css) and `c39c098` (home.min.js).
+
 ## 24 December 2026, evening — Claude with Michael — Landscape feedback round
 
 - **Changed:** Michael's six notes ("90% there. The hero needs work"), Mobile landscape only. (1) Heart pixels 12px to 10px (Logo > Pixel Size, Mobile (L) mode). (2) The H1 is off the first screen: landscape now uses the portrait hand-over (Hero Fade Out Tablet on, Hero Fade Out Desktop off at small), folio wall margin back to 160svh. (3) About headings end level with the last line of the paragraph. (4) The ticker marquee is back: the desktop sequence, with Promise to Sectors Sweep and Marquee Exit Reveal now on at small. (5) Pricing name and black strapline sit bottom left, level with the price. (6) "Hello." never wraps.

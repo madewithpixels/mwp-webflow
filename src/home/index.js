@@ -1,9 +1,7 @@
 // Home bundle: scripts that were inline in the Home page head and footer, in their old run order.
 import './testi-backrows.js';
 import './scroll-order-and-menu-jump.js';
-import './folio-wall-lift.js';
-import './separator-rides-wall.js';
-import './separator-handover.js';
+import './folio-wall.js';
 import './testi-reveal.js';
 import './pricing-stacked-switch.js';
 import './scroll-cue.js';

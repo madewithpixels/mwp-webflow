@@ -1,0 +1,30 @@
+<script>
+  // Portfolio + estimate pages fade the terminal in; elsewhere wait up to 5s for the Hero interaction's does-ripple before the fallback fade
+  window.FaultyTerminalConfig = Object.assign({ warmStart: false }, location.pathname.startsWith('/portfolio/') || /^\/estimate\/?$/.test(location.pathname) ? { reveal: 'fade' } : { revealFallback: 5000 });
+  // Character size: the Webflow variable "FT cell size" (Logo collection, per breakpoint; higher = bigger), applied by the snippet below.
+</script>
+<!-- faulty-terminal 1.18.0 + hidden game (STAGING ONLY: pinned to game/roadmap-v2 commit c3a06a5, SRI; the game file loads from beside it on first Play click). Was game/claude 47e8d5e. Keep the version in step with the faulty-terminal repo (webflow/faulty-terminal-loader.html).
+     The snippet before it takes the cell size from the Webflow variable "FT cell size" (Logo collection, breakpoint modes);
+     it runs before the deferred engine, and a terminal with its own data-ft-cell-px keeps it. -->
+<script>
+  document.querySelectorAll('[data-faulty-terminal],[class*="faulty-terminal"]').forEach(function (el) {
+    if (!el.hasAttribute('data-ft-cell-px')) el.setAttribute('data-ft-cell-px', 'var(--_logo---ft-cell-size)');
+  });
+</script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/gh/madewithpixels/faulty-terminal@c3a06a5b6b64dffade1d662ac8cbfb26457606fb/dist/faulty-terminal.min.js"
+  integrity="sha384-dfYF1jzRAaPiRQoOwFO2QsoWpZKQJEO6lw6rZ/VECzD20T7ofYCNitKTdQbmisLH"
+  crossorigin="anonymous"
+  data-faulty-terminal-version="1.18.0"
+  onerror="
+    console.error('faulty-terminal 1.18.0: CDN script failed to load; .faulty-terminal elements will stay empty.');
+    window.dispatchEvent(new CustomEvent('faulty-terminal:cdn-error', { detail: { version: '1.18.0' } }));
+  "
+></script>
+<!-- Site bundle: every custom script for every page (src/site/ in github.com/madewithpixels/mwp-webflow), Lenis included. Pinned to a release; deferred, so it runs before DOMContentLoaded. To release: change the tag here (and the CSS link in the Site head). -->
+<script defer src="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@9538be1/dist/site.min.js"></script>
+
+<!-- Google Analytics, held back until the visitor accepts analytics. Leave Webflow's own Google Analytics field empty. -->
+<script type="text/plain" data-cc-category="analytics" data-src="https://www.googletagmanager.com/gtag/js?id=G-VRSMQ9CNPH"></script>
+<script type="text/plain" data-cc-category="analytics">gtag('js',new Date());gtag('config','G-VRSMQ9CNPH');</script>

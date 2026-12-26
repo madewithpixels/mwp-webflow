@@ -1,3 +1,15 @@
+// Everything that must run before first paint, on every page. Loaded by a plain (blocking) tag in the Site head, after site.min.css.
+// Order matters: the two transition scripts and the page wipe check session flags that the scripts after them clear.
+import '../_shared/core.js';
+import './opened-scrolled.js';
+import './view-transition.js';
+import './page-wipe-head.js';
+import './single-pass-wipe.js';
+import './terminal-settings.js';
+import './menu-arrival-cover.js';
+import './logo-hide.js';
+import './frame-probe.js';
+
 // Big phones held sideways (24 Dec 2026): iPhone Air, Pro Max and most Androids are wider than 767px in landscape, so they got
 // Webflow's Tablet styles. This gives every sideways phone the same 760px page width, so they all use Mobile landscape in the Designer.
 // It runs from the blocking tag in the Site head, so the page is never drawn at the other width first. Upright phones and tablets are untouched.
@@ -6,7 +18,7 @@ import './keep-place-cover.js';
 import './cookie-banner-hold.js';
 
 // Page passes, arrival half: the arrow zoom into /estimate and the two separators closing on /contact-success.
-// Loaded by a plain (blocking) tag in the Site head, after the view transition script there, because pagereveal fires before
+// Loaded by a plain (blocking) tag in the Site head, because pagereveal fires before
 // the deferred bundle runs. The click and submit half is src/site/page-pass.js; the look of the separators is in src/site/index.css.
 (function () {
   'use strict';

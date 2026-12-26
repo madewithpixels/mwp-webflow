@@ -9,14 +9,16 @@ The Webflow page boxes hold almost no code now. The custom JavaScript is built f
 | Where in Webflow | What it loads | Source |
 |---|---|---|
 | Site settings, header (registered script) | `perf.min.js` (MWPPerf), its own bundle, runs first | `src/perf/` |
+| Site settings, header (custom code) | `arrive.min.js`, every page, before first paint | `src/arrive/` |
 | Site footer | `site.min.js`, every page | `src/site/` |
 | Home page footer | `home.min.js`, Home only | `src/home/` |
 | Site settings, header (custom code) | `site.min.css`, every page (a stylesheet link) | `src/site/index.css` |
 | Home page, header (custom code) | `home.min.css`, Home only (a stylesheet link) | `src/home/index.css` |
 
 Each tag is pinned to a commit id, for example `.../mwp-webflow@4d73d91/dist/home.min.js`. Never use `@latest` or a branch name. A new commit id means a new
-address, so jsDelivr and browsers never serve a stale file. The pre-paint scripts (arrival cover, page wipe head, logo hide) stay inline in
-the Webflow boxes on purpose, because they must run before first paint. The cookie banner's settings, its "denied by default" signal and the held-back
+address, so jsDelivr and browsers never serve a stale file. Code that must run before first paint (shared core, opened-scrolled check, page transitions,
+arrival cover, logo hide, terminal settings) is in `arrive.min.js`, a plain blocking tag: never add `defer` or `async` to it. The shared core is also in
+`site.min.js`, which only uses its copy if `arrive.min.js` failed to load. The cookie banner's settings, its "denied by default" signal and the held-back
 Google Analytics tags stay there too; the rest of the banner is in the bundles (`src/_vendor/cookie-consent/README.txt`). The two stylesheets are pinned the same way (to the commit that last changed the
 CSS, which can be older than the script pins).
 
@@ -27,12 +29,15 @@ The heatmap/clickmap tool is built separately with Codex. Its loader stays in th
 
 ```
 src/
-  perf/        every page, first     -> dist/perf.min.js
+  arrive/      every page, before first paint -> dist/arrive.min.js
+  perf/        every page            -> dist/perf.min.js
   site/        every page            -> dist/site.min.js
   home/        Home page             -> dist/home.min.js
   estimate/    Estimate page         -> dist/estimate.min.js   (not used yet: the Estimate tool is its own repo)
   portfolio/   project pages         -> dist/portfolio.min.css (not used yet)
   lab/         colour lab            -> dist/lab.min.js        (only loaded by ?lab on staging)
+  _shared/     used by more than one bundle (the shared core)
+  _vendor/     unchanged copies from other repos: Lenis, cookie banner, the terminal's Home logo resolve
   _retired/    old source kept for reference, not built (folders starting with _ are skipped)
 dist/          the built, minified files (with .map source maps). Committed, because jsDelivr serves them from GitHub.
 snapshots/     copies of the Webflow code boxes before and after each change (rollback)

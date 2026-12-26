@@ -35,7 +35,7 @@ run('git', ['push']);
 
 const hash = read('git', ['rev-parse', '--short=7', 'HEAD']);
 const base = `https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@${hash}/dist`;
-const files = ['site.min.js', 'home.min.js'];
+const files = ['arrive.min.js', 'site.min.css', 'site.min.js', 'home.min.css', 'home.min.js']; // every file Webflow pins
 
 (async () => {
   console.log(`\nPushed as ${hash}. Waiting for jsDelivr to serve it...`);
@@ -55,5 +55,5 @@ const files = ['site.min.js', 'home.min.js'];
   console.log('\nUpdating the Cloudflare mirror...');
   const cf = spawnSync('npx', ['--yes', 'wrangler@4', 'deploy'], { stdio: 'inherit' });
   console.log(cf.status === 0 ? '  mirror updated' : '  mirror NOT updated (run "npx wrangler login" once, then "npx wrangler deploy"); the push and jsDelivr are fine');
-  console.log(`\nCommit id: ${hash}\n\nSite footer tag:\n<script defer src="${base}/site.min.js"></script>\n\nHome footer tag:\n<script defer src="${base}/home.min.js"></script>\n\nTell Claude "${hash}" and it will switch the tags on staging and test.`);
+  console.log(`\nCommit id: ${hash}\n\nSite head: change the id in the site.min.css link, and this tag:\n<script src="${base}/arrive.min.js"></script>\n\nHome head: change the id in the home.min.css link.\n\nSite footer tag:\n<script defer src="${base}/site.min.js"></script>\n\nHome footer tag:\n<script defer src="${base}/home.min.js"></script>\n\nTell Claude "${hash}" and it will switch the tags on staging and test.`);
 })();

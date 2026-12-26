@@ -2,6 +2,13 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 26 December 2026, 21:40 — Claude with Michael — Light version only when the visitor presses Switch
+
+- **Changed:** Michael: "If the user chooses no - that choice should persist past a refresh", then "if someone ignores the question - change nothing". The slow-device check used to store the light version before asking, and "Not now" only closed the box. Now nothing is stored until a button is pressed: Switch gives the light version for 30 days, Not now keeps the full site for 30 days, ignoring it changes nothing.
+- **Outputs:** `src/perf/perf.js`, shipped by Michael as `6597341` (`10a3cde` was the first half and was never put on the site). MWPPerf 0.6.9 registered and applied in the site header. Published to staging, then to www by Claude about 21:37 on Michael's "yes".
+- **Checked how:** staging, Chrome on the Mac, slow readings simulated: ignore, Not now, Switch and "View the full version", each followed by a new page load. Not checked: a genuinely slow device, Safari, a phone.
+- **Rollback:** apply MWPPerf 0.6.8 in the site header and publish.
+
 ## 26 December 2026, 20:15 — Claude with Michael — Head and footer scripts moved into the bundles (R-055)
 
 - **Changed:** Michael: "Can you audit the site custom code [...] and find any code that could be collated into the /src folders deployment", then "yes I have a backup" and "Can't you deploy and publish it?". Scripts only, no styles. Code that must run before first paint is now in `arrive.min.js`: the shared core, opened-scrolled check, Home to Estimate view transition, page wipe part 1, single-pass wipe arrival, terminal settings, menu-arrival cover, logo hide and frame-probe loader. The scrollbar width and terminal cell size scripts are in `site.min.js`, and the Home logo resolve is last in `home.min.js` (one request fewer).

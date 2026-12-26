@@ -6,6 +6,7 @@
 
 - **Changed:** Michael: "Let's just run them vertically - users can scroll". The two-column rule from 24 December is replaced: one column that scrolls, same text size. The first link stays reachable (`safe center`), and the colour layers are fixed so the background doesn't scroll away with the links.
 - **Outputs:** `src/site/index.css`, `dist/site.min.css`. Needs the `site.min.css` pin in the Site head moved.
+- **Caught on staging:** the first version (`ff389f1`) lost to SmashBurger's own overlay rule, so Home was cut off; the selector now matches it.
 - **Checked how:** injected on staging, Chrome on the Mac, 750 x 336: first and last items reachable, background and close button stay put, page behind doesn't move. Not checked: Safari.
 - **Rollback:** put the Site head pin back to `9538be1`.
 

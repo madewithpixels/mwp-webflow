@@ -19,7 +19,8 @@
      the colour layers are fixed so the background doesn't scroll away with the links.
      Here rather than in the Designer because these classes share names with the component library's copies, and the Webflow tools edit the library ones. */
   @media (min-width: 480px) and (max-width: 767px) {
-    .header .mwp-css-nav_panel {
+    /* Long selector on purpose: it has to beat SmashBurger's own overlay rule, which sets plain "center" */
+    .header [data-mwp-navbar][data-mwp-collapsed='true'][data-layout='overlay'] [data-mwp-panel] {
       align-content: safe center;
     }
     .header .mwp-css-nav_panel > [class*='menu-wipe-'] {

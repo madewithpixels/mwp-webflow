@@ -144,8 +144,22 @@
   var timer = 0;
   var chain = 0; // reloads in a row
 
+  // Safari changes the width and moves the scroll itself before it reports the new breakpoint, so the first sign of a turn
+  // (the orientation event, or any other width) stops the note-taking: the last place noted is where the visitor really was.
+  var wide = window.innerWidth;
+  var turned = -1e4;
   function note() {
-    if (!busy && band() === was) place = read();
+    if (busy || window.innerWidth !== wide || band() !== was || performance.now() - turned < 1000) return;
+    place = read();
+  }
+  window.addEventListener('orientationchange', function () {
+    turned = performance.now();
+  });
+  // a new width inside the same band (a desktop window being resized): carry on from there
+  function sameBand() {
+    if (busy || band() !== was || window.innerWidth === wide) return;
+    wide = window.innerWidth;
+    note();
   }
   function reload() {
     if (chain >= 2) return false;
@@ -177,6 +191,7 @@
   };
   function back() {
     was = band();
+    wide = window.innerWidth;
     restore(place, function () {
       busy = false;
       note();
@@ -197,6 +212,7 @@
     ready = true;
     busy = false;
     if (band() !== was) return crossed(); // turned while the page was loading
+    wide = window.innerWidth;
     note();
     setTimeout(function () {
       chain = 0; // it held still: the next turn starts a new count
@@ -228,6 +244,7 @@
     q.addEventListener('change', crossed);
   });
   MWP.onScroll(note);
+  MWP.onResize(sameBand);
   // turned while the visitor was on another page, then came back to a kept copy of this one
   window.addEventListener('pageshow', function (e) {
     if (e.persisted && band() !== was) crossed();

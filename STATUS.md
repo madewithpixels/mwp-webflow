@@ -2,6 +2,15 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 26 December 2026, 20:15 — Claude with Michael — Head and footer scripts moved into the bundles (R-055)
+
+- **Changed:** Michael: "Can you audit the site custom code [...] and find any code that could be collated into the /src folders deployment", then "yes I have a backup" and "Can't you deploy and publish it?". Scripts only, no styles. Code that must run before first paint is now in `arrive.min.js`: the shared core, opened-scrolled check, Home to Estimate view transition, page wipe part 1, single-pass wipe arrival, terminal settings, menu-arrival cover, logo hide and frame-probe loader. The scrollbar width and terminal cell size scripts are in `site.min.js`, and the Home logo resolve is last in `home.min.js` (one request fewer).
+- **Outputs:** `6e5380f`, pushed by Claude. Site head (arrive.min.js), Site footer and Home footer point at it; the inline copies and the Home logo-resolve tag are gone. Site head 20,001 to 6,709 characters, Site footer 2,555 to 1,698, Home head 3,021 to 699, Home footer 473 to 109. Stylesheet pins unchanged. `ship.cjs` now waits for all five pinned files and prints the arrive tag. **Published to staging only.**
+- **Checked how:** old and new boxes compared in headless Chrome on stand-in pages: 11 cases at desktop, phone, phone sideways and reduced motion, no differences. Then published staging, Chrome on the Mac, 1988 px wide: Home intro, Estimate from the menu link, `/#pricing` arrival, project arrow, Work to a project and Back (same position), reload part-way down, open menu, Contact success, 404. No errors except the known "Transition was skipped" message. Not checked: Safari, a real phone or tablet, lite mode, a visible scrollbar.
+- **Still open:** the styles from the audit. Michael on the folio tile shadow and menu overlay position: "leave them for now".
+- **Needs Michael:** try staging in Safari and on a phone, check and back up, then say whether it goes to www.
+- **Rollback:** put the four boxes back from `snapshots/2026-12-26-before-arrive-move/` (all four together) and publish.
+
 ## 26 December 2026, 18:35 — Claude with Michael — Cookie banner moved into the bundles
 
 - **Changed:** Michael: "Surely the cookie banner code would be better served via ./src and the jsdeliver/CF deployment?", then "yes". The banner's styles are now in `site.min.css`, its script and the "optional tags only on the live domain" rule in `site.min.js` (first in the bundle), and the hold until the intro has played in `arrive.min.js`. The settings, the "denied by default" consent signal and the two held-back Google Analytics tags stay in the Webflow boxes.

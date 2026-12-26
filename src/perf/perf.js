@@ -48,7 +48,7 @@
     return null;
   }
 
-  // The visitor's own choice of the full site ("View the full version" pill in lite) is remembered the same way, and beats every automatic decision.
+  // The visitor's own choice of the full site ("View the full version" pill in lite, or "Not now" on the offer) is remembered the same way, and beats every automatic decision.
   var FKEY = 'mwp-full';
   function lfull(value) {
     try {
@@ -362,7 +362,7 @@
 
   // ---- the two pills (Michael, 12 Nov 2026)
   // 1. A device found slow is asked, once per session and only when scrolling has stopped, whether it wants the lighter site now.
-  //    "Switch" reloads into lite; "Not now" closes it (lite still starts from the first paint next visit).
+  //    "Switch" reloads into lite; "Not now" closes it and keeps the full site, remembered for 30 days (26 Dec 2026). Left unanswered, lite starts on the next load.
   // 2. In lite a small "View the full version" pill stays on screen. It records the visitor's choice (30 days), which beats every automatic decision.
   function whenBody(fn) {
     if (document.body) fn();
@@ -385,14 +385,19 @@
       '.mwp-full button{background:#243e46;color:#fff;border-color:rgba(255,255,255,.3);font-size:13px;min-height:36px;padding:7px 14px}';
     (document.head || doc).appendChild(st);
   }
+  // The visitor wants the full site: remember that (30 days) and drop the lite that liteSwitch() had already queued for the next load.
+  function keepFull() {
+    lfull(String(Date.now()));
+    lstore(null);
+    store('mwp-lite-now', null);
+    store('mwp-lite-tries', '1');
+    store(KEY, null);
+  }
   // the page address without ?perf=..., so a reload is not overruled by a forced tier
   function leave(goFull) {
     try {
       if (goFull) {
-        lfull(String(Date.now()));
-        lstore(null);
-        store('mwp-lite-now', null);
-        store('mwp-lite-tries', '1');
+        keepFull();
       } else {
         lfull(null);
         lstore(String(Date.now()));
@@ -434,6 +439,8 @@
     no.textContent = 'Not now';
     no.addEventListener('click', function () {
       api.stats.lite.offer = 'not now';
+      api.stats.lite.queued = '';
+      keepFull();
       if (box.parentNode) box.parentNode.removeChild(box);
     });
     row.appendChild(yes);

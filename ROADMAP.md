@@ -63,7 +63,7 @@
 | 3 | Phone and tablet | R-039–R-045, R-093, R-113, R-114, R-121, R-122, R-125–R-131, R-136–R-141, R-148, R-149, R-154, R-156–R-163, R-167, R-168, R-175–R-178, R-197, R-198, R-200, R-201, R-203–R-205, R-209, R-215–R-217 |
 | 4 | Estimate page | R-046–R-051, R-106–R-111, R-115, R-116, R-124, R-142, R-171–R-174, R-199 |
 | 5 | Launch prep and launch | R-052–R-063, R-102, R-123, R-143, R-144, R-192–R-194, R-196, R-206, R-231 |
-| 6 | After launch (your Phase 2) | R-064–R-073, R-100, R-228 |
+| 6 | After launch (your Phase 2) | R-064–R-073, R-100, R-228, R-232 |
 | 7 | SmashBurger, once it's finished | R-030, R-077, R-078 |
 | — | Already built | R-001–R-028 |
 
@@ -1790,6 +1790,16 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **From:** your task list, added 3 November 2026. Placed in Phase 6 beside the social campaign items.
 **Done when:** a Google Ads campaign for madewithpixels is live, with its budget, ad copy, keywords and landing page agreed by you, and conversions are counting in GA4. (inferred — confirm)
 **Note:** This is mostly work outside the site, so an agent can only help with parts: keyword and ad copy proposals, landing page checks, conversion tracking (see R-061). Spending money and launching are yours. (inferred — confirm) It probably waits until after the site launches and the landing pages exist. (inferred — confirm) Budget, targeting, and whether it points at the home page or new landing pages are open questions.
+
+### R-232 · Fix Webflow values the Style panel can't show, and can wipe to 0
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Task:** Michael is adding one to his boss list (Phase 2).
+**From:** Michael, 26 December 2026: "just add a roadmap item and I'll add a task for phase 2 that [we] investigate and fix this properly - right now the sites working."
+**What happens:** some saved values work on the page, but the Webflow Style panel shows an ID code (`calc(@var_variable-...)`), `NaN` or `0`. Opening one of those fields can save `0` over the real value. It happened to the first heading line at mobile portrait and to the Intro's left padding on 26 December 2026; both were put right.
+**Known so far:** six `cqw` font sizes show 0: `H1 Line 01`, `02` and `03` at Tablet, `H1 Line 02` and `03` and `Hero Wordmark` at mobile portrait. Another 12 `cqw` sizes are not checked. 119 saved values contain a variable reference; the calcs added on 26 December were retyped in the Designer and show properly, some older ones don't (`About-Section` padding top and bottom, `Pricing CTA` padding bottom), and the rest are not checked. Webflow's API returns the same text for a good calc and a bad one, so each has to be looked at in the Designer.
+**Done when:** every value on that list has been looked at in the Designer, the unreadable ones are re-entered so the panel shows them and they can be edited, the published pages look the same before and after, and the bug is reported to Webflow. (inferred — confirm)
+**Until then:** don't click into a size or spacing field that shows 0, NaN or an ID code; if you do, undo straight away.
+**Method and notes:** `claude/webflow-unreadable-values-2026-12-26.md` in the Claude project. Select the element and read the panel, don't open the field. Re-enter calcs with a variable in the Designer (press `=`, type it, click away). A `min()` written through the API does show properly.
 
 ## Phase 7 · SmashBurger, once it's finished
 *Michael, 24 October 2026: complete the site as far as possible, then finish SmashBurger, then bring its release in.*

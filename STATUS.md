@@ -2,6 +2,15 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 26 December 2026, evening — Claude with Michael — Reload in place when a breakpoint is crossed
+
+- **Changed:** Michael: "rotating my phone definitely causes structural issues", then "I think the reload script is a good idea". On the iPhone 16 simulator (iOS 27.3, Safari, staging), turning the phone sent the page to the top and left Pricing as empty colour blocks; a refresh put it right. `src/home/reload-on-breakpoint.js` reloads Home once when the width settles in a different Webflow band and goes back to the same section and position behind the menu-arrival cover. `src/arrive/keep-place-cover.js` puts the cover up before first paint. `pricing-stacked-switch.js` reloads through the same route, so it keeps the place too.
+- **Limits:** no reload for height-only changes, while a form has text or focus, in lite mode, or after two reloads in a row. Turned in the hero, the hero intro plays again.
+- **Outputs:** the files above, `src/home/index.js`, `src/arrive/index.js`. **Not shipped yet.** Then Home footer (home.min.js) and the Site head's arrive.min.js tag need the new commit.
+- **Checked how:** the script injected into frames of staging, Chrome on the Mac. 390 x 760 and 760 x 340: one reload each way, back to the same point in Pricing, Work and Testimonials; toolbar height change, quick turn and back, text in the contact form, turning again mid-reload. 820 x 1106 and 1180 x 800: Work, both ways. The early cover, the slow-connection correction, project pages and a real Safari turn have not been tested.
+- **Needs Michael:** ship; then try it on a phone.
+- **Rollback:** remove the two imports, or put the two tags back to the previous commits.
+
 ## 26 December 2026 — Claude with Michael — Folio wall: the copy decides where the wall stops
 
 - **Changed:** Michael: "Ideally - we'd have an approach that gives precendence to the copy, adjusting the depth of the folio fold height and step parameters to suit", then, from three versions tried in the browser, number 3: the gap between the colour line and the copy equals the gap under the copy, at every size; "the copy decides". One script, `src/home/folio-wall.js`, replaces `folio-wall-lift.js`, `separator-rides-wall.js` and `separator-handover.js` (moved to `src/_retired/home/`). It measures the copy, sets the wall's bottom edge and the step so the rows reach the top of the screen, and picks stacked or one-line copy by the room there is: stacked unless the front row would be cut off by the top of the screen. The fold, its fallback for portrait phones and the riding colour line are now one set of sums in `src/home/index.css`. The Webflow interaction is unchanged.

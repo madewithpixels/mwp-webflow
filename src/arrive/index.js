@@ -2,6 +2,7 @@
 // Webflow's Tablet styles. This gives every sideways phone the same 760px page width, so they all use Mobile landscape in the Designer.
 // It runs from the blocking tag in the Site head, so the page is never drawn at the other width first. Upright phones and tablets are untouched.
 import './phone-landscape.js';
+import './keep-place-cover.js';
 
 // Page passes, arrival half: the arrow zoom into /estimate and the two separators closing on /contact-success.
 // Loaded by a plain (blocking) tag in the Site head, after the view transition script there, because pagereveal fires before

@@ -8,7 +8,7 @@
     q.addEventListener('change', function () {
       clearTimeout(t);
       t = setTimeout(function () {
-        if (q.matches !== was && (innerWidth !== w || matchMedia('(pointer: fine)').matches)) location.reload();
+        if (q.matches !== was && (innerWidth !== w || matchMedia('(pointer: fine)').matches)) (window.mwpReloadInPlace || function () { location.reload(); })(); // keeps the visitor's place (reload-on-breakpoint.js)
       }, 300);
     });
     if (!was) return;

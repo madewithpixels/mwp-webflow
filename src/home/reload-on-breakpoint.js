@@ -89,6 +89,24 @@
     }, 600);
   }
 
+  // The hero is sticky, so its opening animation would show through further down the page. Once back at a place below it, finish
+  // Webflow's page-load timeline (logo, heading, menu buttons) at once; the redraw that follows puts the scrolled state back on top.
+  var heroDone = false;
+  function finishHero() {
+    var g = window.gsap;
+    var mark = document.querySelector('.hero .hero-h1');
+    if (heroDone || !g || !mark) return;
+    g.globalTimeline.getChildren(false, false, true).forEach(function (t) {
+      if (t.scrollTrigger || t.totalDuration() > 60) return;
+      var inIt = t.getChildren(true, true, false).some(function (k) {
+        return k.targets().indexOf(mark) > -1;
+      });
+      if (!inIt) return;
+      heroDone = true;
+      t.progress(1);
+    });
+  }
+
   // go back to the place once the page has stopped changing, redraw the scroll animations there, then lift the cover
   function restore(place, done) {
     var began = performance.now();
@@ -109,6 +127,7 @@
       if (!ready && place.length) correctLater(place, window.scrollY);
       var landed = performance.now();
       (function hold() {
+        if (place.length) finishHero();
         if (ST) ST.update();
         if (window.mwpPlayInOrder) window.mwpPlayInOrder();
         if (performance.now() - landed < 450) return requestAnimationFrame(hold);
@@ -168,6 +187,15 @@
     } catch (e) {
       return false; // no storage: a reload would lose the place
     }
+    // The turn has already sent the page to the top, so that is what gets remembered on leaving, and the hero intro (the heart, in the
+    // faulty-terminal repo) would play again behind the section. It skips itself when the page opens further down: say so. Added now so
+    // it runs after back-button.js, which saves the same key on leaving.
+    if (place.length)
+      window.addEventListener('pagehide', function () {
+        try {
+          sessionStorage.setItem('mwp-home-y', String(4 * Math.max(screen.width, screen.height)));
+        } catch (e) {}
+      });
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search); // or the #section would win
     location.reload();

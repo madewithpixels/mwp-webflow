@@ -347,22 +347,18 @@
     setTimeout(readGpu, 2000);
   });
 
-  // ---- lite decided mid-session: remembered for the NEXT load, never swapped under the visitor
-  // (Michael, 12 Nov 2026: a fade, reload and jump was "awful" on weak devices, a second full load on the slowest ones.)
-  // The page the visitor is on is left alone. localStorage remembers lite for 30 days, so the next load starts in lite from the
-  // first paint; the session flag covers a browser that blocks localStorage. Once per session.
+  // ---- a slow device is only ASKED about lite; nothing is stored here and the page is left alone (Michael, 26 Dec 2026).
+  // Only "Switch" turns lite on: leave() remembers it for 30 days, and the session flag covers a browser that blocks localStorage.
+  // Ignoring the question changes nothing: the full site stays, and a slow device is asked again in a later session.
   function liteSwitch(why) {
     if ((api.stats.lite && api.stats.lite.on) || store('mwp-lite-tries') || fullChosen) return;
-    store('mwp-lite-tries', '1');
-    store('mwp-lite-now', '1');
-    lstore(String(Date.now()));
     api.stats.lite.queued = why;
     offerLite();
   }
 
   // ---- the two pills (Michael, 12 Nov 2026)
   // 1. A device found slow is asked, once per session and only when scrolling has stopped, whether it wants the lighter site now.
-  //    "Switch" reloads into lite; "Not now" closes it and keeps the full site, remembered for 30 days (26 Dec 2026). Left unanswered, lite starts on the next load.
+  //    "Switch" reloads into lite; "Not now" closes it and keeps the full site, remembered for 30 days (26 Dec 2026). Left unanswered, nothing changes.
   // 2. In lite a small "View the full version" pill stays on screen. It records the visitor's choice (30 days), which beats every automatic decision.
   function whenBody(fn) {
     if (document.body) fn();
@@ -385,7 +381,7 @@
       '.mwp-full button{background:#243e46;color:#fff;border-color:rgba(255,255,255,.3);font-size:13px;min-height:36px;padding:7px 14px}';
     (document.head || doc).appendChild(st);
   }
-  // The visitor wants the full site: remember that (30 days) and drop the lite that liteSwitch() had already queued for the next load.
+  // The visitor wants the full site: remember that (30 days) and drop any remembered lite.
   function keepFull() {
     lfull(String(Date.now()));
     lstore(null);
@@ -417,6 +413,7 @@
   function showOffer() {
     if (store('mwp-lite-offer')) return;
     store('mwp-lite-offer', 'shown');
+    store('mwp-lite-tries', '1');
     api.stats.lite.offer = 'shown';
     pillStyle();
     var box = document.createElement('div');
@@ -728,7 +725,7 @@
           'last ' + (st.recent.join('  ') || '-') + '\n' +
           'sections (worst fps, slow/readings): ' + Object.keys(st.bySec).sort(function (a, c) { return st.bySec[a].min - st.bySec[c].min; }).slice(0, 5).map(function (k) { var v = st.bySec[k]; return k + ' ' + v.min + ' ' + v.slow + '/' + v.n; }).join(' | ') + '\n' +
           'innerHeight ' + st.innerHeight.now + ' (min ' + st.innerHeight.min + ', max ' + st.innerHeight.max + ', changes ' + st.innerHeight.changes + ')\n' +
-          (lite.queued ? 'LITE queued for next visit: ' + lite.queued + '  offer: ' + (lite.offer || 'waiting for a pause') + '\n' : '') + (fullChosen ? 'FULL VERSION chosen by the visitor\n' : '') + (lite.on ? 'LITE (' + lite.how + ') ' + lite.state + '  still ' + lite.still + '  triggers ' + lite.triggers + '  tweens killed ' + lite.tweens + '  kept ' + lite.kept + '\n' : '') +
+          (lite.queued ? 'LITE offered: ' + lite.queued + '  offer: ' + (lite.offer || 'waiting for a pause') + '\n' : '') + (fullChosen ? 'FULL VERSION chosen by the visitor\n' : '') + (lite.on ? 'LITE (' + lite.how + ') ' + lite.state + '  still ' + lite.still + '  triggers ' + lite.triggers + '  tweens killed ' + lite.tweens + '  kept ' + lite.kept + '\n' : '') +
           'ScrollTrigger refreshes ' + st.refreshes + '  scrollY ' + Math.round(window.scrollY);
       }
       draw();

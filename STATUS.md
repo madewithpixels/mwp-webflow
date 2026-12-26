@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 26 December 2026, 23:35 — Claude with Michael — No heart over the headline on tablets and phones
+
+- **Changed:** Michael: "the heart logo firing in the hero is a problem because it can fire here - still technically the hero section" (headline panel, iPhone sideways), then "yes" to shipping. The heart script counts everything before Work as the hero, and the headline panel now sits there. New `src/home/heart-at-top-only.js`: past 0.6 of a screen the intro jumps to its end, both when the page opens there (turn, refresh, Back) and when someone scrolls there while it plays. Desktop has no headline panel and is unchanged. The faulty-terminal copies are untouched.
+- **Also fixed:** after a turn, the visitor's next refresh could open at the top, because ScrollTrigger kept the "manual" scroll setting that `reload-on-breakpoint.js` uses for its one reload.
+- **Checked how:** the heart script injected into frames of staging, Chrome on the Mac. Refresh at the headline: 760 x 340 and 390 x 760, no heart. Turn at the headline, 820 x 780 to 760 x 340: same place, no heart. Scrolling to the headline mid-intro (760 x 340): it stops. Opening at the top: plays in full at 760 x 340, 390 x 760, 820 x 780 and 1300 x 780. Not checked: Safari, a real phone.
+- **Needs Michael:** try staging on the phone, then publish to www.
+- **Rollback:** Home footer (home.min.js) back to `6e5380f`.
+
 ## 26 December 2026, 23:10 — Claude with Michael — Landscape phones: open menu runs vertically
 
 - **Changed:** Michael: "Let's just run them vertically - users can scroll". The two-column rule from 24 December is replaced: one column that scrolls, same text size. The first link stays reachable (`safe center`), and the colour layers are fixed so the background doesn't scroll away with the links.

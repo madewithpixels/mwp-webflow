@@ -257,6 +257,9 @@
     chain = saved.n || 1;
     restore(place, function () {
       if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+      // ScrollTrigger notes the setting as it starts and puts it back on every refresh: if it noted 'manual', the visitor's next
+      // refresh would open at the top
+      if (window.ScrollTrigger && ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory('auto');
       start();
     });
   } else {

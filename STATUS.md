@@ -2,6 +2,13 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 26 December 2026, 23:10 — Claude with Michael — Landscape phones: open menu runs vertically
+
+- **Changed:** Michael: "Let's just run them vertically - users can scroll". The two-column rule from 24 December is replaced: one column that scrolls, same text size. The first link stays reachable (`safe center`), and the colour layers are fixed so the background doesn't scroll away with the links.
+- **Outputs:** `src/site/index.css`, `dist/site.min.css`. Needs the `site.min.css` pin in the Site head moved.
+- **Checked how:** injected on staging, Chrome on the Mac, 750 x 336: first and last items reachable, background and close button stay put, page behind doesn't move. Not checked: Safari.
+- **Rollback:** put the Site head pin back to `9538be1`.
+
 ## 26 December 2026, 21:40 — Claude with Michael — Light version only when the visitor presses Switch
 
 - **Changed:** Michael: "If the user chooses no - that choice should persist past a refresh", then "if someone ignores the question - change nothing". The slow-device check used to store the light version before asking, and "Not now" only closed the box. Now nothing is stored until a button is pressed: Switch gives the light version for 30 days, Not now keeps the full site for 30 days, ignoring it changes nothing.

@@ -15,19 +15,21 @@
       transform: none !important;
     }
   }
-  /* Landscape phones (24 Dec 2026): the open menu was taller than the screen, so its first and last links were cut off. Two columns and a smaller estimate button fit it.
+  /* Landscape phones (26 Dec 2026): the open menu is one column and scrolls, as it is taller than the screen. "safe" keeps the first link reachable;
+     the colour layers are fixed so the background doesn't scroll away with the links.
      Here rather than in the Designer because these classes share names with the component library's copies, and the Webflow tools edit the library ones. */
   @media (min-width: 480px) and (max-width: 767px) {
-    .header .mwp-css-nav_primary {
-      padding-top: 0;
+    .header .mwp-css-nav_panel {
+      align-content: safe center;
     }
-    .header .mwp-css-nav_links {
-      width: 80vw;
-      flex-flow: row wrap;
-      justify-content: center;
+    .header .mwp-css-nav_panel > [class*='menu-wipe-'] {
+      position: fixed;
+    }
+    .header .mwp-css-nav_primary {
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
     }
     .header .mwp-css-nav_link {
-      width: 50%;
       font-size: 5.5em;
       padding-top: 0.25rem;
       padding-bottom: 0.25rem;

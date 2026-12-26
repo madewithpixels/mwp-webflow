@@ -2,6 +2,7 @@
 // Order = order they ran in the Site boxes on 7 Dec 2026, then the registered scripts.
 // Stays inline in Webflow: shared core, opened-scrolled, scrollbar width, the Home to Estimate view transition,
 // frame probe, PageWipeHead (before first paint), the single-pass wipe's pagereveal hook (same reason), the CSS blocks, Lenis / Faulty Terminal tags, the heatmap loader.
+import './cookie-consent.js';
 import './lenis.js';
 import './folio-preview.js';
 import './back-button.js';

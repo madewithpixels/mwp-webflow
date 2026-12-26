@@ -1,3 +1,6 @@
+/* Cookie banner styles, first so the site's own rules still come after them (master copy: the banner project) */
+@import '../_vendor/cookie-consent/cookie-consent.css';
+
   html {
     scrollbar-gutter: stable;
   }

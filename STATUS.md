@@ -2,14 +2,23 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 26 December 2026, 18:35 — Claude with Michael — Cookie banner moved into the bundles
+
+- **Changed:** Michael: "Surely the cookie banner code would be better served via ./src and the jsdeliver/CF deployment?", then "yes". The banner's styles are now in `site.min.css`, its script and the "optional tags only on the live domain" rule in `site.min.js` (first in the bundle), and the hold until the intro has played in `arrive.min.js`. The settings, the "denied by default" consent signal and the two held-back Google Analytics tags stay in the Webflow boxes.
+- **Outputs:** `src/_vendor/cookie-consent/` (unchanged copies; the banner project stays the master), `src/site/cookie-consent.js`, `src/arrive/cookie-banner-hold.js`, `src/site/index.js`, `src/site/index.css`, `src/arrive/index.js`, `README.md`. **Not shipped yet.**
+- **Checked how:** the built `site.min.js` against the installed banner in a simulated browser (jsdom): first visit, accept, reject, returning visitor and preferences give the same result; on the staging address Analytics is never released; if the banner fails, the rest of the bundle runs and Analytics stays blocked. Looks, and real browsers, not checked yet.
+- **Next:** ship; then Site head (site.min.css, arrive.min.js, take out the banner blocks) and Site footer (site.min.js, take out the banner script), staging only; check there before www.
+- **Rollback:** put the Site head and Site footer boxes back as they were (copies in `snapshots/2026-12-26-before-cookie-move/`).
+
 ## 26 December 2026, evening — Claude with Michael — Reload in place when a breakpoint is crossed
 
 - **Changed:** Michael: "rotating my phone definitely causes structural issues", then "I think the reload script is a good idea". On the iPhone 16 simulator (iOS 27.3, Safari, staging), turning the phone sent the page to the top and left Pricing as empty colour blocks; a refresh put it right. `src/home/reload-on-breakpoint.js` reloads Home once when the width settles in a different Webflow band and goes back to the same section and position behind the menu-arrival cover. `src/arrive/keep-place-cover.js` puts the cover up before first paint. `pricing-stacked-switch.js` reloads through the same route, so it keeps the place too.
 - **Limits:** no reload for height-only changes, while a form has text or focus, in lite mode, or after two reloads in a row. Turned in the hero, the hero intro plays again.
-- **Safari fix, 18:15:** first shipped as `70c8af6`. In the simulator it reloaded but came back to the Intro instead of Pricing: Safari changes the width and moves the scroll before it reports the breakpoint, and that moved position was noted. Note-taking now stops at the first sign of a turn. The fix is **not shipped yet**.
+- **Safari fix, 18:15:** first shipped as `70c8af6`. In the simulator it reloaded but came back to the Intro instead of Pricing: Safari changes the width and moves the scroll before it reports the breakpoint, and that moved position was noted. Note-taking now stops at the first sign of a turn. Shipped by Michael as `900be59`; Home footer points at it; published to staging only. The Site head's arrive.min.js is still `f9ccc93`, so the early cover is not on yet.
 - **Outputs:** the files above, `src/home/index.js`, `src/arrive/index.js`. Then Home footer (home.min.js) and the Site head's arrive.min.js tag need the new commit.
 - **Checked how:** the script injected into frames of staging, Chrome on the Mac. 390 x 760 and 760 x 340: one reload each way, back to the same point in Pricing, Work and Testimonials; toolbar height change, quick turn and back, text in the contact form, turning again mid-reload. 820 x 1106 and 1180 x 800: Work, both ways. The early cover, the slow-connection correction, project pages and a real Safari turn have not been tested.
-- **Needs Michael:** ship; then try it on a phone.
+- **Checked again, 18:17:** published staging, iPhone 16 simulator, Safari: Pricing and Testimonials both ways, Contact upright to sideways. Each came back to the same section, complete.
+- **Needs Michael:** try it on a phone, then publish to www.
 - **Rollback:** remove the two imports, or put the two tags back to the previous commits.
 
 ## 26 December 2026 — Claude with Michael — Folio wall: the copy decides where the wall stops

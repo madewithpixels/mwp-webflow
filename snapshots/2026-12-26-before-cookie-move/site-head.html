@@ -1,0 +1,437 @@
+<!-- Cookie consent: head. Paste ABOVE the existing head code. -->
+<script>window.CookieConsentConfig={"cookieName":"cc_consent","version":"mwp-1","expiryDays":180,"consentMode":true,"categories":["analytics"],"cookies":{"analytics":[],"marketing":[]},"cookiePaths":[],"privacyPolicyUrl":"/privacy-policy","cookiePolicyUrl":"","copySource":"config","copy":{"bannerTitle":"Mind a few cookies?","bannerDescription":"Just analytics, to see how the site is used.","acceptAll":"Accept all","rejectAll":"Reject all","manage":"Manage preferences","save":"Save preferences","modalTitle":"Cookie preferences","modalDescription":"Choose which categories of cookies we can use. Necessary cookies are always on because the site can’t work without them. You can change your choice here at any time. Turning cookies off reloads the page.","necessaryLabel":"Necessary","necessaryDesc":"Required for core site functionality (navigation, forms, security). Cannot be switched off.","analyticsLabel":"Analytics","analyticsDesc":"Google Analytics, so we can see how the site is used and improve it.","privacyLinkText":"Privacy policy","cookieLinkText":"Cookie Policy"}},window.dataLayer=window.dataLayer||[],window.gtag=window.gtag||function(){window.dataLayer.push(arguments)},!0===window.CookieConsentConfig.consentMode&&window.gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",functionality_storage:"granted",personalization_storage:"denied",security_storage:"granted",wait_for_update:500});</script>
+<style>:root{--cc-bg:#e6e6e6;--cc-text:#223f45;--cc-panel:#ffffff;--cc-accent:#14655a;--cc-btn:#223f45;--cc-btn-text:#ffffff}.cc-root,.cc-root *,.cc-root ::after,.cc-root ::before{box-sizing:border-box}.cc-banner{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;border-top:1px solid transparent;background:var(--cc-bg);color:var(--cc-text);box-shadow:0 -2px 24px rgba(0,0,0,.15);font-family:inherit;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}.cc-banner-inner{max-width:1100px;margin:0 auto;padding:20px 24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:space-between}.cc-banner-copy{flex:1 1 420px;min-width:0;overflow-wrap:anywhere}.cc-banner-title{font-size:18px;font-weight:700;margin:0 0 6px}.cc-banner-desc{font-size:14px;line-height:1.55;margin:0 0 8px}.cc-banner-links{margin:0;font-size:13px}.cc-link{color:var(--cc-accent);text-decoration:underline;padding:4px 0;display:inline-block;margin:-4px 14px -4px 0;cursor:pointer}.cc-banner-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.cc-btn-ghost,.cc-btn-outline,.cc-btn-solid{font:inherit;font-size:14px;font-weight:600;padding:10px 18px;border-radius:8px;cursor:pointer;border:2px solid var(--cc-btn);line-height:1}.cc-btn-solid{background:var(--cc-btn);color:var(--cc-btn-text)}.cc-btn-outline{background:var(--cc-btn);color:var(--cc-btn-text)}.cc-btn-ghost{background:0 0;color:var(--cc-btn);border-color:transparent;text-decoration:underline}.cc-btn-solid:hover{opacity:.9}.cc-btn-outline:hover{opacity:.9}.cc-btn-outline,.cc-btn-solid{min-width:110px}.cc-modal{position:fixed;inset:0;margin:auto;border:0;width:100%;max-width:560px;max-height:100dvh;padding:20px;background:0 0;color:var(--cc-text);font-family:inherit}dialog#cc-modal.cc-modal{inset:0;margin:auto;transform:none;translate:none;width:100%;max-width:560px;max-height:100dvh}.cc-modal:not([open]){display:none}.cc-modal::backdrop{background:rgba(0,0,0,.5)}.cc-modal-panel{background:var(--cc-panel);color:var(--cc-text);max-width:520px;width:100%;max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;border:1px solid transparent;border-radius:14px;padding:48px 24px 24px;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.3)}.cc-modal-close{position:absolute;top:14px;right:16px;background:0 0;border:0;width:32px;height:32px;font-size:26px;line-height:1;color:var(--cc-accent);cursor:pointer}.cc-modal-title{font-size:16px;letter-spacing:.12em;text-transform:uppercase;overflow-wrap:anywhere;color:var(--cc-accent);margin:0 0 12px}.cc-modal-desc{font-size:14px;line-height:1.55;margin:0 0 18px}.cc-category-list{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}.cc-modal-links{margin:0 0 18px;font-size:13px;text-align:right}.cc-modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}@media (max-width:640px){.cc-banner-inner{flex-direction:column;align-items:stretch;padding:16px;gap:16px}.cc-banner-copy{flex-basis:auto}.cc-banner-actions{justify-content:stretch}.cc-banner-actions button{flex:1}.cc-banner-actions .cc-btn-ghost{order:1;flex-basis:100%}.cc-modal-actions,.cc-modal-links{text-align:left;justify-content:flex-start}}.cc-root [hidden],[data-cc-content]{display:none!important}.cc-category{border:1px solid #ddd;border-radius:8px;padding:12px 14px}.cc-category__header{display:flex;align-items:center;justify-content:space-between;gap:12px}.cc-category__label{display:block;margin:0;font-weight:600;font-size:14px}.cc-category__desc{font-size:13px;color:#555;margin:6px 0 0;line-height:1.5}.cc-category input[type=checkbox]{width:20px;height:20px;flex-shrink:0}#cc-modal input:focus-visible,.cc-link:focus-visible,[data-cc-action]:focus-visible{outline:3px solid #1a73e8;outline-offset:3px}
+:root{--cc-label-reject:"Reject all";--cc-label-manage:"Manage preferences";--cc-label-accept:"Accept all"}.cc-root .cc-banner{left: 16px;right: 16px;bottom: 24px;width: fit-content;max-width: calc(100vw - 32px);margin: 0 auto;max-height: none;overflow: visible;border: 2px solid var(--cc-text);border-radius: 999px;box-shadow: 0 12px 40px rgba(0,0,0,.28);}.cc-root .cc-banner-inner{flex-flow: row nowrap;align-items: center;gap: 28px;padding: 10px 10px 10px 32px;max-width: none;}.cc-root .cc-banner-copy{flex: 0 1 auto;}.cc-root .cc-banner-title{font-size: 21px;font-weight: 500;line-height: 1.2;margin: 0;}.cc-root .cc-banner-desc{display: inline;font-size: 13px;line-height: 1.4;margin: 0 6px 0 0;}.cc-root .cc-banner-links{display: inline;font-size: 13px;}.cc-root .cc-banner-links .cc-link{color: inherit;margin: 0 8px 0 0;padding: 5px 0;line-height: 1.2;}.cc-root .cc-banner-actions{flex: none;flex-wrap: nowrap;gap: 8px;}.cc-root .cc-banner-actions button{position: relative;flex: none;width: 60px;min-width: 0;height: 60px;padding: 0;border-radius: 50%;font-size: 0;text-decoration: none;}.cc-root .cc-banner-actions .cc-btn-ghost{order: -1;flex-basis: auto;width: 48px;height: 48px;}.cc-root .cc-banner-actions .cc-btn-ghost:hover{background: rgba(0,0,0,.08);}.cc-root .cc-banner-actions button::before{content: "";position: absolute;inset: 0;margin: auto;width: 24px;height: 24px;background: currentColor;-webkit-mask: var(--cc-icon) center / contain no-repeat;mask: var(--cc-icon) center / contain no-repeat;}#cc-reject-btn{--cc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");}#cc-accept-btn{--cc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");}#cc-manage-btn{--cc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 8h11M19 8h3M2 16h3M11 16h11'/%3E%3Ccircle cx='16' cy='8' r='2.6'/%3E%3Ccircle cx='8' cy='16' r='2.6'/%3E%3C/svg%3E");}.cc-root .cc-banner-actions button::after{position: absolute;bottom: calc(100% + 20px);right: 50%;translate: 50% 0;padding: 7px 11px;border-radius: 8px;background: var(--cc-bg);color: var(--cc-text);box-shadow: 0 4px 16px rgba(0,0,0,.28);font-size: 13px;font-weight: 500;line-height: 1;white-space: nowrap;opacity: 0;pointer-events: none;}#cc-reject-btn::after{content: var(--cc-label-reject) / "";}#cc-manage-btn::after{content: var(--cc-label-manage) / "";}#cc-accept-btn::after{content: var(--cc-label-accept) / "";}.cc-root .cc-banner-actions button:hover::after,.cc-root .cc-banner-actions button:focus-visible::after{opacity: 1;}.cc-root .cc-modal-panel{border: 2px solid var(--cc-text);border-radius: 28px;}.cc-root .cc-modal-title{font-size: 21px;font-weight: 500;letter-spacing: 0;text-transform: none;}.cc-root .cc-modal-actions button{border-radius: 999px;}.cc-root .cc-category{border-radius: 16px;}@media (max-width: 640px){.cc-root .cc-banner{left: 12px;right: 12px;bottom: 12px;width: auto;max-width: none;border-radius: 32px;}.cc-root .cc-banner-inner{gap: 12px;padding: 12px 12px 12px 20px;}.cc-root .cc-banner-copy{flex: 1 1 auto;}.cc-root .cc-banner-title{font-size: 17px;margin-bottom: 2px;}.cc-root .cc-banner-desc,.cc-root .cc-banner-links{font-size: 12px;}.cc-root .cc-banner-actions{gap: 6px;}.cc-root .cc-banner-actions button{width: 46px;height: 46px;}.cc-root .cc-banner-actions .cc-btn-ghost{order: -1;width: 36px;height: 46px;}.cc-root .cc-banner-actions button::before{width: 20px;height: 20px;}}@media (max-width: 350px){.cc-root .cc-banner-inner{flex-wrap: wrap;justify-content: center;padding: 16px 20px;}.cc-root .cc-banner-copy{flex-basis: 100%;text-align: center;}}@media (prefers-reduced-motion: no-preference){.cc-root .cc-banner{animation: cc-rise .55s cubic-bezier(.2,.8,.2,1);}.cc-root .cc-banner-actions button::after{transition: opacity .15s;}@keyframes cc-rise{from{translate: 0 40px;opacity: 0;}}}@media (forced-colors: active){.cc-root .cc-banner-actions button::before{forced-color-adjust: none;background: ButtonText;}.cc-root .cc-banner-actions button{border-color: ButtonText;}}@media (min-width: 641px){.cc-root .cc-banner{bottom: 10px;}.cc-root .cc-banner-inner{gap: 20px;padding: 4px 4px 4px 24px;}.cc-root .cc-banner-title{font-size: 16px;line-height: 1.15;}.cc-root .cc-banner-desc,.cc-root .cc-banner-links{font-size: 12px;line-height: 1.3;}.cc-root .cc-banner-actions{gap: 6px;}.cc-root .cc-banner-actions button{width: 44px;height: 44px;}.cc-root .cc-banner-actions .cc-btn-ghost{width: 40px;height: 44px;}.cc-root .cc-banner-actions button::before{width: 20px;height: 20px;}}
+</style>
+<!-- Hold the cookie banner until the intro has played, or the visitor scrolls or presses a key. The site can end it early with: dispatchEvent(new Event('cc:show')) -->
+<script>
+(function () {
+  var root = document.documentElement, done = false;
+  if (["/"].indexOf(location.pathname.replace(/\/+$/, '') || '/') < 0 || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.setAttribute('data-cc-wait', '');
+  function show() { if (!done) { done = true; root.removeAttribute('data-cc-wait'); } }
+  setTimeout(show, 12000);
+  addEventListener('load', function () { setTimeout(show, 5100); });
+  addEventListener('cc:show', show);
+  addEventListener('scroll', function () { if (scrollY > 40) show(); }, { passive: true });
+  addEventListener('keydown', show);
+}());
+</script>
+<style>[data-cc-wait] .cc-root .cc-banner{visibility:hidden;animation:none}</style>
+<!-- Optional tags only run on the live domain. Must stay in the head, before the banner footer code. -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (["madewithpixels.co.uk","www.madewithpixels.co.uk"].indexOf(location.hostname) > -1) return;
+  document.querySelectorAll('script[type="text/plain"][data-cc-category]:not([data-cc-category="necessary"])').forEach(function (tag) { tag.remove(); });
+});
+</script>
+
+<!-- Start fetching faulty-terminal while the page parses (footer tag then runs from cache). Keep the version in sync with the footer script. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<!-- Source Serif 4 is an uploaded Webflow font; fonts added through the API are served from this host (Apercu is on cdn.prod.website-files.com), so connect early -->
+<link rel="preconnect" href="https://webflow-files-prod.global.ssl.fastly.net" crossorigin />
+<!-- Shared core (window.MWP, docs/shared-core.md): one scroll dispatcher, one debounced resize, frame loops that sleep off screen, ready signals and helpers. Page scripts register here instead of adding their own listeners and polls. -->
+<script>
+  (function () {
+    var scrollFns = [],
+      resizeFns = [],
+      lastY = null,
+      queued = false,
+      rt;
+    function call(list) {
+      for (var i = 0; i < list.length; i++) {
+        try {
+          list[i]();
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+    // at most once per scroll position; inside Lenis's own callback while it scrolls (no frame of lag)
+    function dispatch(force) {
+      var y = window.scrollY;
+      if (!force && y === lastY) return;
+      lastY = y;
+      call(scrollFns);
+    }
+    addEventListener(
+      'scroll',
+      function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          dispatch();
+        });
+      },
+      { passive: true },
+    );
+    addEventListener(
+      'resize',
+      function () {
+        dispatch(true);
+        clearTimeout(rt);
+        rt = setTimeout(
+          function () {
+            call(resizeFns);
+          },
+          M.tune('resize-wait-ms', 150),
+        );
+      },
+      { passive: true },
+    );
+    // fn(value) once test() returns something (checked every 100ms for up to 10s)
+    function when(test, fn) {
+      var n = 0;
+      (function check() {
+        var v = test();
+        if (v) fn(v);
+        else if (++n < 100) setTimeout(check, 100);
+      })();
+    }
+    var M = (window.MWP = {
+      desktop: matchMedia('(min-width: 992px)'),
+      reduce: matchMedia('(prefers-reduced-motion: reduce)'),
+      onScroll: function (fn) {
+        scrollFns.push(fn);
+      },
+      onResize: function (fn) {
+        resizeFns.push(fn);
+      },
+      lenis: function (fn) {
+        when(function () {
+          return window.lenis && window.lenis.on ? window.lenis : null;
+        }, fn);
+      },
+      scrollTrigger: function (fn) {
+        when(function () {
+          return window.ScrollTrigger && window.ScrollTrigger.getAll ? window.ScrollTrigger : null;
+        }, fn);
+      },
+      // fn(now) every frame, only while el (or one of several) is within a screen of the viewport
+      loop: function (el, fn) {
+        var els = !el ? [] : el.nodeType ? [el] : Array.prototype.slice.call(el),
+          near = new Set();
+        var on = !els.length || !('IntersectionObserver' in window),
+          running = false;
+        function tick(now) {
+          if (!on) return (running = false);
+          fn(now);
+          requestAnimationFrame(tick);
+        }
+        function start() {
+          if (on && !running) {
+            running = true;
+            requestAnimationFrame(tick);
+          }
+        }
+        if (on) start();
+        else {
+          var io = new IntersectionObserver(
+            function (list) {
+              list.forEach(function (e) {
+                if (e.isIntersecting) near.add(e.target);
+                else near.delete(e.target);
+              });
+              on = near.size > 0;
+              start();
+            },
+            { rootMargin: '100% 0px' },
+          );
+          els.forEach(function (x) {
+            io.observe(x);
+          });
+        }
+      },
+      // a number from the Webflow Variables collection "Tuning" (CSS name --_tuning---<name>), else the fallback
+      tune: function (name, fallback) {
+        var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--_tuning---' + name));
+        return v === v ? v : fallback;
+      },
+      clamp: function (x) {
+        return x < 0 ? 0 : x > 1 ? 1 : x;
+      },
+      lerp: function (a, b, t) {
+        return a + (b - a) * t;
+      },
+      ease: function (x) {
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      },
+    });
+    M.lenis(function (l) {
+      l.on('scroll', function () {
+        dispatch();
+      });
+    });
+  })();
+  // Opened scrolled (reload, back/forward, #link): the hero menu buttons show at once and the nav sits in its left position,
+  // so neither waits for the Hero timeline nor plays the Hero Nav Slide. Sets html[data-mwp-scrolled] / [data-mwp-nav-left] (CSS in site.css).
+  // Remembers the scroll position itself (mwp-home-y) so a reload is known before the browser restores scroll.
+  (function () {
+    var root = document.documentElement;
+    var KEY = 'mwp-home-y';
+    var THRESH = MWP.tune('opened-scrolled-threshold', 0.12); // fraction of a screen scrolled that counts as "opened scrolled"
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var back = nav && (nav.type === 'reload' || nav.type === 'back_forward');
+    var saved = 0;
+    try {
+      saved = parseFloat(sessionStorage.getItem(KEY)) || 0;
+    } catch (e) {}
+    var btnClosed = false,
+      navClosed = false,
+      loaded = false,
+      saving = false;
+
+    function on() {
+      if (!btnClosed) root.setAttribute('data-mwp-scrolled', '');
+      if (!navClosed) root.setAttribute('data-mwp-nav-left', '');
+    }
+    function check() {
+      if (window.scrollY > window.innerHeight * THRESH || location.hash) on();
+    }
+    if (back && saved > window.innerHeight * THRESH) on(); // as early as possible
+    if (location.hash) on(); // parse time: no scrollY read here (it forces a layout); DOMContentLoaded, load and pageshow run the full check
+    ['DOMContentLoaded', 'load', 'pageshow'].forEach(function (t) {
+      addEventListener(t, check);
+    });
+    MWP.onScroll(function () {
+      if (!btnClosed) check();
+      if (saving) {
+        try {
+          sessionStorage.setItem(KEY, String(window.scrollY));
+        } catch (e) {}
+      }
+    });
+
+    // buttons: the Hero timeline has finished by 6s
+    setTimeout(function () {
+      btnClosed = true;
+      root.removeAttribute('data-mwp-scrolled');
+    }, 6000);
+    // nav: held until 2s after load (IX3 is up and the 0.6s slide has finished); 8s backstop
+    function closeNav() {
+      navClosed = true;
+      root.removeAttribute('data-mwp-nav-left');
+    }
+    addEventListener('load', function () {
+      loaded = true;
+      setTimeout(closeNav, 2000);
+      setTimeout(function () {
+        saving = true; // start remembering only once the restore jump has happened
+      }, 1000);
+    });
+    setTimeout(function () {
+      if (!loaded) closeNav();
+    }, 8000);
+  })();
+</script>
+<!-- Site styles (all the site-wide CSS): built from src/site/index.css, served by jsDelivr. Pinned to a commit, same as the script tags in the footer. If jsDelivr fails, onerror loads the same file from the Cloudflare mirror (mwp-webflow.madewithpixels.workers.dev; upload dist/ there again when the CSS changes). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@f9ccc93/dist/site.min.css" onerror="this.onerror=null;this.href='https://mwp-webflow.madewithpixels.workers.dev/site.min.css'">
+<!-- Scrollbar width for the menu rule in the site styles (not measured while Lenis has the page locked) -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    function measure() {
+      if (root.classList.contains('lenis-stopped')) return;
+      var w = window.innerWidth - root.clientWidth;
+      if (w >= 3) {
+        root.style.setProperty('--mwp-sbw', w + 'px');
+        root.classList.add('mwp-sbw');
+      } else {
+        root.style.removeProperty('--mwp-sbw');
+        root.classList.remove('mwp-sbw');
+      }
+    }
+    document.addEventListener('DOMContentLoaded', measure);
+    window.addEventListener('load', measure);
+    window.addEventListener('resize', measure);
+    window.addEventListener('pageshow', measure);
+  })();
+</script>
+
+<script>
+  (function () {
+    'use strict';
+    if (!('onpageswap' in window)) return; // no cross-document view transitions: these routes just navigate normally
+
+    const NAV_KEY = 'mwp-vt-nav';
+    const clean = (p) => p.replace(/\/+$/, '') || '/';
+    const pathOf = (url) => clean(new URL(url, location.href).pathname);
+    const here = () => clean(location.pathname);
+    const isHome = (p) => p === '/';
+    const isEstimate = (p) => p === '/estimate';
+    const navRoute = (a, b) => isHome(a) && isEstimate(b);
+
+    const named = [];
+    const name = (el, n) => {
+      if (!el) return;
+      el.style.viewTransitionName = n;
+      named.push(el);
+    };
+    const clearNames = () => named.splice(0).forEach((el) => (el.style.viewTransitionName = ''));
+    const navMenu = () => document.querySelector('.header .mwp-css-nav_menu');
+    const navBtns = () => document.querySelector('.header .nav-block-wrapper');
+    const nameNav = () => {
+      name(navMenu(), 'mwp-nav-menu');
+      name(navBtns(), 'mwp-nav-btns');
+    };
+    // Home's nav still has to travel only if it is not already at the left (page near the top); the open menu is not animated
+    const navNeedsMove = () => {
+      const m = navMenu();
+      const inner = document.querySelector('.header .mwp-css-nav_inner');
+      if (!m || !inner || m.hasAttribute('open')) return false;
+      return m.getBoundingClientRect().left - inner.getBoundingClientRect().left > 40;
+    };
+
+    // Leaving a page: Home -> Estimate moves the navbar; everything else navigates normally
+    window.addEventListener('pageswap', (e) => {
+      if (!e.viewTransition) return;
+      if (sessionStorage.getItem('mwp-single') || sessionStorage.getItem('mwp-pass')) return; // project arrows (the single-pass wipe below) and page passes (arrive.min.js)
+      const to = e.activation && e.activation.entry && e.activation.entry.url;
+      if (to && navRoute(here(), pathOf(to)) && navNeedsMove()) {
+        try {
+          sessionStorage.setItem(NAV_KEY, '1');
+        } catch (err) {}
+        nameNav();
+        return;
+      }
+      e.viewTransition.skipTransition();
+    });
+
+    // Arriving on a page
+    window.addEventListener('pagereveal', (e) => {
+      if (!e.viewTransition) return;
+      if (sessionStorage.getItem('mwp-single') || sessionStorage.getItem('mwp-pass')) return; // project arrows (the single-pass wipe below) and page passes (arrive.min.js)
+      let navMove = false;
+      try {
+        navMove = sessionStorage.getItem(NAV_KEY) === '1';
+        sessionStorage.removeItem(NAV_KEY);
+      } catch (err) {}
+      if (isHome(here())) clearNames(); // leftovers from a back/forward-cache return
+      if (navMove && isEstimate(here())) {
+        nameNav();
+        e.viewTransition.finished.finally(clearNames);
+        return;
+      }
+      e.viewTransition.skipTransition();
+    });
+
+    // Back/forward-cache return to Home: take the names off again
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) clearNames();
+    });
+  })();
+</script>
+<!-- Page wipe, part 1 of 3 (the rest is in the site bundle): marks the page being wiped in before first paint, so it must stay inline here. -->
+<script>!function(){var e=document,t=sessionStorage,a="/"===location.pathname,i=performance.getEntriesByType("navigation")[0];function n(e){try{return t.getItem(e)}catch(e){return null}}var r=n("mwp-wipe");!r&&a&&i&&"back_forward"===i.type&&n("mwp-wipe-project")&&(r="back");try{t.removeItem("mwp-wipe"),a&&t.removeItem("mwp-wipe-project")}catch(e){}var o=e.createElement("style"),p="html[data-wipe-in";if(o.textContent=p+"] .page-wipe{visibility:visible;animation:mwpwf 0s 4s forwards}"+p+'="next"] [data-wipe-col],'+p+'="prev"] [data-wipe-col],'+p+'="down"] [data-wipe-layer],'+p+'="back"] [data-wipe-layer]{display:none}'+p+"] .content-main:has([data-mwp-wipe]){z-index:99999}@keyframes mwpwf{to{visibility:hidden}}",e.head.appendChild(o),r&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=e.documentElement;d.setAttribute("data-wipe-in",r),"next"!==r&&"prev"!==r||(o.textContent+='html[data-wipe-hold]::after{content:"";position:fixed;inset:0;z-index:2147483647;background:var(--darkgrey,#2c2c2c);animation:mwpwf 0s 4s forwards}',d.setAttribute("data-wipe-hold",""),new MutationObserver(function(e,t){d.removeAttribute("data-wipe-hold"),t.disconnect()}).observe(d,{attributeFilter:["data-wipe-in"]}))}addEventListener("pageswap",function(e){var t=e.activation&&e.activation.entry&&e.activation.entry.url;if(e.viewTransition&&t){var a=location.pathname,i=new URL(t).pathname,n="/portfolio/";("/"===a&&!i.indexOf(n)||"/"===i&&!a.indexOf(n))&&e.viewTransition.skipTransition()}})}();</script>
+<!-- Single-pass wipe (project arrows and swipe), arrival half: must stay inline because pagereveal fires before the deferred bundle runs. The click half is page-wipe-click.js and the look is in site.css. -->
+<script>
+  addEventListener('pagereveal', function (e) {
+    var v = sessionStorage.getItem('mwp-single');
+    if (!v) return;
+    sessionStorage.removeItem('mwp-single');
+    var vt = e.viewTransition;
+    if (!vt) return;
+    var part = v.split(' ');
+    if (Date.now() - part[1] > 10000) return vt.skipTransition();
+    var root = document.documentElement;
+    var bars = [1, 2, 3].map(function (n) {
+      var bar = document.createElement('div');
+      bar.className = 'mwp-bar mwp-bar-' + n;
+      bar.setAttribute('aria-hidden', 'true');
+      return root.appendChild(bar);
+    });
+    root.setAttribute('data-mwp-single', part[0]);
+    vt.finished.finally(function () {
+      bars.forEach(function (bar) {
+        bar.remove();
+      });
+      root.removeAttribute('data-mwp-single');
+    });
+  });
+</script>
+<!-- Page passes (arrow zoom into /estimate, separators on /contact-success), arrival half: a plain tag, not deferred, because pagereveal fires early. After the two scripts above. -->
+<script src="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@f9ccc93/dist/arrive.min.js"></script>
+<!-- frame-probe (github.com/madewithpixels/frame-probe): add ?probe to any page address to list slow frames for 7s. Nothing loads without it. -->
+<script>
+  if (/[?&]probe\b/.test(location.search)) document.write('<script src="https://cdn.jsdelivr.net/gh/madewithpixels/frame-probe@1.0.0/dist/frame-probe.min.js"><\/script>');
+</script>
+
+<!-- Madewithpixels staging. Install in the site Head code. -->
+<script>
+(() => {
+  if (location.origin !== 'https://madewithpixels-dev.webflow.io' ||
+      !['/', '/estimate'].includes(location.pathname) || window.__mwpStartupQueue) return;
+
+  const api = 'https://mwp-interaction-maps.madewithpixels.workers.dev';
+  const params = new URLSearchParams(location.search);
+  const optedIn = params.has('mwp-maps-test') && !params.has('mwp-maps');
+  let enabled = optedIn;
+  const allowedEvents = new Set(['navigation-jump', 'scroll-motion', 'preview']);
+  let adapterReady = false;
+  const queue = window.__mwpStartupQueue = {
+    handlesLegacyMotion: true,
+    records: [],
+    setEnabled(value) {
+      enabled = optedIn && value === true;
+      if (!enabled) this.clear();
+    },
+    clear() { this.records.length = 0; },
+    drain() {
+      const now = Date.now();
+      const records = this.records.filter(item => now - item.time <= 10000).map(item => item.record);
+      this.clear();
+      return records;
+    },
+    emit(type, value) {
+      if (!enabled || !allowedEvents.has(type) || !value || typeof value !== 'object') return false;
+      if (type === 'navigation-jump' && (!Number.isFinite(value.from) || !Number.isFinite(value.position))) return false;
+      if (type === 'scroll-motion' && (!['catch', 'jump', 'navigation'].includes(value.kind) ||
+          !Number.isFinite(value.from) || !Number.isFinite(value.position) || !Number.isFinite(value.durationMs))) return false;
+      if (type === 'preview' && (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(value.label) ||
+          !Number.isFinite(value.x) || !Number.isFinite(value.y))) return false;
+      const record = Object.create(null);
+      for (const key of ['kind', 'label', 'position', 'from', 'durationMs', 'incomingPxPerSecond', 'x', 'y']) {
+        const v = value[key];
+        if (typeof v === 'string' && v.length <= 80 || Number.isFinite(v)) record[key] = v;
+      }
+      if (adapterReady) window.dispatchEvent(new CustomEvent('mwp:startup-event', { detail: { ...record, type } }));
+      else {
+        if (this.records.length >= 50) this.records.shift();
+        this.records.push({ time: Date.now(), record: { ...record, type } });
+      }
+      return true;
+    },
+    ready() {
+      adapterReady = true;
+      for (const record of this.drain()) {
+        window.dispatchEvent(new CustomEvent('mwp:startup-event', { detail: { ...record, buffered: true } }));
+      }
+    }
+  };
+  if (optedIn && location.pathname === '/') {
+    window.addEventListener('mwp:navigation-jump', event => queue.emit('navigation-jump', event.detail));
+    window.addEventListener('mwp:scroll-motion', event => queue.emit('scroll-motion', event.detail));
+  }
+
+  const loader = document.createElement('script');
+  loader.src = api + '/maps.js';
+  loader.referrerPolicy = 'no-referrer';
+  loader.dataset.site = 'mwp-staging';
+  loader.dataset.endpoint = api;
+  loader.dataset.estimateSteps = 'project_type,website_size,brand_state,content_state,visual_assets,features,result';
+  loader.addEventListener('load', () => {
+    if (optedIn) {
+      window.MWPMaps?.setCollectionEnabled(true);
+    }
+    const adapter = document.createElement('script');
+    adapter.src = api + '/webflow/staging.js';
+    adapter.referrerPolicy = 'no-referrer';
+    adapter.addEventListener('load', () => queue.ready(), { once: true });
+    const attachAdapter = () => document.head.append(adapter);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachAdapter, { once: true });
+    else attachAdapter();
+  }, { once: true });
+  document.head.append(loader);
+})();
+</script>

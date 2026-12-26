@@ -16,7 +16,8 @@ The Webflow page boxes hold almost no code now. The custom JavaScript is built f
 
 Each tag is pinned to a commit id, for example `.../mwp-webflow@4d73d91/dist/home.min.js`. Never use `@latest` or a branch name. A new commit id means a new
 address, so jsDelivr and browsers never serve a stale file. The pre-paint scripts (arrival cover, page wipe head, logo hide) stay inline in
-the Webflow boxes on purpose, because they must run before first paint. The two stylesheets are pinned the same way (to the commit that last changed the
+the Webflow boxes on purpose, because they must run before first paint. The cookie banner's settings, its "denied by default" signal and the held-back
+Google Analytics tags stay there too; the rest of the banner is in the bundles (`src/_vendor/cookie-consent/README.txt`). The two stylesheets are pinned the same way (to the commit that last changed the
 CSS, which can be older than the script pins).
 
 The heatmap/clickmap tool is built separately with Codex. Its loader stays in the Site footer. The hook lines inside `folio-preview.js`, `scroll-magnet.js` and

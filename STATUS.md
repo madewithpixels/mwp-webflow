@@ -2,6 +2,13 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 20:05 — Claude with Michael — Reduced motion, lite and no-JavaScript fixes live on www (R-055)
+
+- **Live:** published to www by Michael ("published", 20:03). This covers every R-055 entry from today that says "staging only".
+- **On www:** site.min.css `a51710f`, home.min.css `82a4014`, home.min.js `2cc5e09`. The Cloudflare mirror has the same three files.
+- **Checked how:** www, Chrome on the Mac. Reduced motion (simulated), no JavaScript and lite at 1400 and 390 wide: hero and "Work" show, nothing pinned, Testimonials start after Work, no sideways scroll. Normal version at 1400: hero plays and Pricing still pins. **Not checked by Claude:** Safari, a real phone, the real Reduce Motion setting.
+- **Rollback:** pins and interaction settings are in the entries below and in `snapshots/2026-12-27-before-plain-versions/` and `snapshots/2026-12-27-before-reduced-motion-2/`.
+
 ## 27 December 2026, 20:00 — Claude with Michael — Brand logos as a still grid with reduced motion (R-055)
 
 - **Changed:** with reduced motion the logo marquee stands still, so visitors only saw two of the six logos on desktop. Michael watched the mock-up in Chrome: "yep thats ok". All six now show: two columns on desktop and phones held sideways, three on tablet and upright phones. The phone panel is about 27px taller.

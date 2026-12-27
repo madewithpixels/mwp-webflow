@@ -2,6 +2,16 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 23:50 — Claude with Michael — Terminal's black flash fixed in faulty-terminal itself, workaround removed, live on www (R-055)
+
+- **Changed:** the fix now lives in the library: faulty-terminal 1.18.1 draws its last frame again whenever a resize wipes the canvas. Michael shipped the removal of `src/home/terminal-start-size.js` as `8176332`.
+- **Pins:** Site footer: faulty-terminal `955006a` (branch `fix/resize-no-black`, was `c3a06a5`), with its new integrity hash. Home footer: home.min.js `8176332` (was `938bcfe`).
+- **Published:** staging by Claude; **live on www since 23:50**, both pins together. Michael, 23:50: "let's merge everything and get that live".
+- **Merged:** `fix/resize-no-black` into `game/roadmap-v2` (with Michael's OST files, `7a9ce68`), and that into `main` ("the game branch can come into main too"). Both are at `50b7138`. The built files are the same as the live pin's, so the pin stays at `955006a`.
+- **Checked how:** Chrome on the Mac, 1988 x 1069, every frame read. Arriving on Home from a project page and from Estimate: no black frames (www with the workaround switched off: one). Page width changed step by step, 43 sizes: none (www: 82 black in 93 size changes). The "Thanks" text on /contact-success shows and the game opens to its title screen. www after publishing, from a project page: no black frames. **Not checked:** Safari, Firefox, phones, a real window-edge drag, playing the game.
+- **Needs Michael:** look at www Home in Safari.
+- **Rollback:** Home footer to `938bcfe`; Site footer to `c3a06a5b6b64dffade1d662ac8cbfb26457606fb` with `sha384-dfYF1jzRAaPiRQoOwFO2QsoWpZKQJEO6lw6rZ/VECzD20T7ofYCNitKTdQbmisLH`.
+
 ## 27 December 2026, 23:18 — Claude with Michael — Evening's work live on www, nojs address working, and the terminal's black flash fixed (R-055, R-235)
 
 - **Changed:** Michael, 23:07: "everything can go live - including updating the CF hosted version of noJS". Then: "coming from a privacy or estimate page back to home there's a black flash in Faulty Terminal just as it initialises before it draws anything"; "it happens when coming from project pages too"; "Doesn't happen at all in safari though!" At 23:23: "Everything can go live".

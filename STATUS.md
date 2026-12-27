@@ -2,6 +2,18 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 23:04 — Claude with Michael — Quieter form outlines that light up on focus, "Hello." unclipped, square dots, on staging (R-055)
+
+- **Changed:** Michael: "i like these field 'outlines' but lets have a desaturated version that gets the bright highlight on focus - ideally with a nice spin animation for the colours"; "I've set these chars to mask in GSAP - find the custom code in /src that fixes the clipping and add this header"; "the dots should be square".
+- **Form outlines (Home contact and Estimate):** at rest, muted colours in the Designer: class `MWP Field Wrap`, gradient `#94606d, #a98778, #4f7a73` (was `#e03a5c, #f77a58, #1c8675`). On focus the bright outline fades in, its colours run once round in 1.8s and stop exactly where the old outline was. `src/site/index.css`, because it is a second layer over the Designer's, which a class can't add. Reduced motion: fade only.
+- **"Hello.":** `.contact-header` added to the split-letter clipping list in `src/site/index.css`. No letter moved.
+- **Hero strapline:** the two dots are now drawn as squares (`src/home/index.css`). The text is still a middle dot: Apercu has no square, and iPhones can show the usual ones as emoji.
+- **Pins:** site.min.css `50f0fb9`, home.min.css `7a6f572`.
+- **Published:** staging only, by Claude. Not on www.
+- **Checked how:** staging in Chrome on the Mac: fields and "Hello." at desktop, 820 x 1060 and 393 x 743; the outline mid-spin, at the end and after leaving a field; the hero at desktop and 393 x 743. The site head was compared character by character: only the version changed. **Not checked:** the Estimate fields by eye (they are on its last step), Safari, Firefox, a real phone.
+- **Not changed:** the CSS-only page (`css-only/`) still has the bright outlines and round dots.
+- **Rollback:** pins to `b030261` and `3116061`; the gradient back to the old colours above.
+
 ## 27 December 2026, 22:55 — Claude with Michael — Line on every project page, circular menu built in, C.V. from 2008, on staging (R-055)
 
 - **Changed:** Michael, 22:37, answering four questions: "1. yes 2. yes 3. change CV to 2008 4. yes" (the line on every project page; build the circular menu in; the C.V. date; remove and re-add the nojs address in the morning if it still shows the error).

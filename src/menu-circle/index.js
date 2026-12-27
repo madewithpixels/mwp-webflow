@@ -15,7 +15,8 @@
   css.textContent = '[data-mwp-panel] > [class*="menu-wipe-"]{transform:none!important;clip-path:circle(0 at 50% 50%)}';
   document.head.appendChild(css);
   var running = false,
-    quiet = 0;
+    quiet = 0,
+    opened = 0; // when the menu was last opened
   function part(layer) {
     var y = window.gsap ? parseFloat(window.gsap.getProperty(layer, 'yPercent')) : 0; // -101 = away, 0 = covering
     return Math.max(0, Math.min(1, 1 + (y || 0) / 101));
@@ -28,8 +29,9 @@
         x = b.left + b.width / 2 - r.left,
         y = b.top + b.height / 2 - r.top,
         far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 2, // to the furthest corner
-        p = part(layer),
-        shape = p === 1 ? 'none' : 'circle(' + (far * p).toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
+        p = part(layer);
+      if (p === 1 && performance.now() - opened < 60) p = 0; // the interaction hasn't drawn its first frame yet
+      var        shape = p === 1 ? 'none' : 'circle(' + (far * p).toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
       if (layer.style.clipPath !== shape) {
         layer.style.clipPath = shape;
         moved = true;
@@ -49,8 +51,10 @@
       requestAnimationFrame(tick);
     }
   }
-  document.addEventListener('mwp-nav:open', run);
+  document.addEventListener('mwp-nav:open', function () {
+    opened = performance.now();
+    run();
+  });
   document.addEventListener('mwp-nav:close', run);
   addEventListener('resize', run);
-  draw();
 })();

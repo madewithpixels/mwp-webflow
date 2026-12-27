@@ -2,12 +2,20 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 20:00 — Claude with Michael — Brand logos as a still grid with reduced motion (R-055)
+
+- **Changed:** with reduced motion the logo marquee stands still, so visitors only saw two of the six logos on desktop. Michael watched the mock-up in Chrome: "yep thats ok". All six now show: two columns on desktop and phones held sideways, three on tablet and upright phones. The phone panel is about 27px taller.
+- **Outputs:** `src/home/index.css`; Home head (home.min.css) at `82a4014`. Published to staging only by Claude.
+- **Checked how:** staging, Chrome on the Mac, reduced motion simulated, seven widths, plus lite with reduced motion: six logos, all inside the panel. The normal marquee is unchanged. Not checked: Safari, the real setting, no JavaScript with reduced motion.
+- **If logos are added:** change the row counts in "Brand logos, reduced motion".
+- **Rollback:** Home head (home.min.css) back to `91b5942`.
+
 ## 27 December 2026, 19:55 — Claude with Michael — One-screen Intro with reduced motion (R-055)
 
 - **Changed:** Claude pointed out that the desktop Intro held still for two and a half screens of scrolling with nothing moving; Michael: "yes" to one screen. Tablet had an extra half screen of the same, also gone. Phones and the other versions are unchanged.
 - **Outputs:** `src/home/index.css`; Home head (home.min.css) at `91b5942`. Published to staging only by Claude.
 - **Checked how:** staging, Chrome on the Mac, reduced motion simulated, six sizes. Not checked: Safari, the real setting.
-- **Open:** with the logos standing still, only two show on desktop, and the rest are never seen. Raised with Michael.
+- **Then:** only two logos ever showed on desktop with the marquee still; see the entry above.
 - **Rollback:** Home head (home.min.css) back to `bd916d8`.
 
 ## 27 December 2026, 19:46 — Claude with Michael — Quote marks, no JavaScript and reduced motion (R-055)

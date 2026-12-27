@@ -2,6 +2,23 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 16:54 — Claude with Michael — Reduced motion, lite and no-JavaScript versions repaired (R-055)
+
+- **Changed:** Michael, after the check of the three versions: "Your assessment and recommendations are good. Tree is clean. Backed up. Yes go ahead."
+- **In Webflow:** four Home interactions now have reduced motion set to "don't animate" instead of "skip to end": "Hero Fade Out Desktop", "Hero Fade Out Tablet", "Folio Wall" and "Hero Nav Slide Desktop". The last two are beyond the two hero fades Michael was asked about: Folio Wall ended tilted, zoomed and with its text hidden, and the nav ended on top of the heart. Nothing else in them changed.
+- **Reduced motion:** hero shows and scrolls away; folio wall is one still screen, folded, with its heading (Michael's choice); About blocks run in order; Testimonials no longer cover Work, with room under the heading.
+- **Lite:** Testimonials and About no longer overlap their neighbours; "Work" and the phone About headings show; phone pricing cards run down the page (`pricing-stack-phone.js` is off in lite); "View the full version" sits above the estimate's Next button at 991px and below; 404 number back to its dim colour; desktop estimate panel no longer hangs 100px off the right (found while fixing).
+- **No JavaScript:** About in the right order on desktop and tablet; Testimonials no longer cover Work; menu links 21px at every size (16px on phones held sideways, so the card fits).
+- **Phones, reduced motion and no JavaScript:** no sideways scroll; "HOW?" stays in its own section, with room above "Our promise".
+- **Also removed:** a lite rule for the old hero that left it blank on phones and tablets with reduced motion on.
+- **Outputs:** `src/home/index.css`, `src/site/index.css`, `src/home/pricing-stack-phone.js`. Commits `65c493b` and `a51710f`. Site head (site.min.css) and Home head (home.min.css) at `a51710f`; Home footer (home.min.js) at `65c493b`. Published to **staging only** by Claude.
+- **Checked how:** published staging, Chrome on the Mac, 1400 x 800, 820 x 1180, 760 x 350 and 390 x 800, plus lite and reduced motion together. Normal version: every element on Home (four sizes), Estimate (two) and the 404 compared with the old stylesheets, no differences; hero and folio wall scrolled and looked at. Reduced motion was simulated in a test frame, not the real system setting. **Not checked:** Safari, a real phone or tablet, Firefox.
+- **Left alone:** desktop Pricing still pins and fills in as you scroll with reduced motion on; "About Header Text" and "Contact Wrapper" have no reduced motion setting. No JavaScript on desktop keeps an empty stretch between the hero and the folio wall, and a change of slate between Testimonials and Contact.
+- **Still open:** the Cloudflare mirror has the older files.
+- **Needs Michael:** `git pull`, update the mirror, try staging in Safari and on a phone, then say when it can go to www. Check and back up.
+- **Next useful action:** publish to www on Michael's word.
+- **Rollback:** pins back to `8488b26` (both stylesheets) and `9fe8658` (home.min.js); reduced motion on the four interactions back to "skip to end". Copies in `snapshots/2026-12-27-before-plain-versions/`.
+
 ## 27 December 2026, 16:15 — Claude with Michael — Styles moved out of Webflow embeds and page heads (R-055)
 
 - **Changed:** Michael: "My feeling is that there is still a lot of CSS in custom code boxes or page embeds that would be better in the /src deployment. Find it and report back", then "yes - backed up. Be thorough". Five pieces moved: the no-JavaScript menu, project arrow and estimate rules (SB Header embed), the no-JavaScript folio wall rules (SB Header embed), the testimonial wall row moves (Home embed), the "Thanks" terminal styles (Contact Success, Estimate Success and Privacy heads) and the 404 heading styles (404 head). The hidden logo-grid embed on Home and its commented-out copy are deleted.

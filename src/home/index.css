@@ -331,13 +331,8 @@
       position: relative;
       height: auto;
     }
-    [data-mwp-sequence-ready] .ticker {
-      position: relative;
-      height: 100svh;
-    }
-    [data-mwp-sequence-ready] .ticker__sticky {
-      background-color: var(--marquee-sweep, var(--slate, #2b464e));
-    }
+    /* no marquee, and no sweep into it (Michael, 27 Dec 2026) */
+    .ticker,
     [data-mwp-sequence-ready] [data-mwp-slate-wipe] {
       display: none;
     }
@@ -498,6 +493,12 @@
       position: static;
     }
   }
+  /* reduced motion: About isn't pinned, so there is no reading time to add */
+  @media (prefers-reduced-motion: reduce) and (min-width: 992px) and (max-height: 749px), (prefers-reduced-motion: reduce) and (min-width: 992px) and (max-width: 1100px) and (orientation: portrait) {
+    .pricing {
+      margin-top: 0;
+    }
+  }
 
 /* Formerly Code Embeds on the page */
 
@@ -652,7 +653,21 @@
   html[data-lite] .work-letter,
   html[data-lite] .about-section .gsap_split_line {
     opacity: 1 !important;
-    transform: none !important;
+    transform: translate(0, 0) !important; /* not none: in Safari none falls back to the letters' own transform attribute, which is their lowered start, and the SVG cuts them off */
+  }
+  /* tablets and phones: Safari shows the page under its toolbar, below the pinned bubble bands, and the quotes showed there. A slate strip hangs
+     from the bottom of the pinned screen to cover them; the clip trims it where the section ends. */
+  @supports (overflow: clip) {
+    @media (max-width: 991px) {
+      html[data-lite] .testi-wall {
+        overflow: clip;
+      }
+      html[data-lite] .testi-wall_sticky {
+        box-sizing: content-box;
+        margin-bottom: -12rem;
+        border-bottom: 12rem solid var(--slate, #2b464e);
+      }
+    }
   }
   /* desktop: the estimate panel is a full screen wide in a 1200px column, so without its pin it hung off the right. Start it at the screen's edge
      (with left, not translate: GSAP folds translate into its own transform and moves it twice). The clip loses the scrollbar's width of overhang. */
@@ -718,6 +733,26 @@
     .about-section.bottom {
       position: relative;
       top: auto;
+      margin-top: 0;
+    }
+  }
+  /* Pricing, desktop: the pin is off, so the finished cards stand still, one screen tall (pricing.js draws them once), with the estimate panel
+     in its own screen underneath. In lite, src/perf-low lays these out. Same query as pricing.js. */
+  @media (prefers-reduced-motion: reduce) and (min-width: 1101px) and (min-height: 750px), (prefers-reduced-motion: reduce) and (min-width: 992px) and (min-height: 750px) and (orientation: landscape) {
+    html:not([data-lite]) .pricing {
+      height: auto;
+    }
+    html:not([data-lite]) .pricing .section-clipping-mask {
+      position: relative;
+      height: auto;
+      padding-bottom: 100lvh;
+    }
+    html:not([data-lite]) .pricing-cta {
+      top: auto;
+      bottom: 0;
+      height: 100lvh;
+    }
+    html:not([data-lite]) .portfolio {
       margin-top: 0;
     }
   }

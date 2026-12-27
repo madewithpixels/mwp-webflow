@@ -78,7 +78,8 @@
   }
   function render() {
     catcher();
-    if (!desktop.matches) {
+    // reduced motion: the cards scroll away with the page, so there is no exit
+    if (!desktop.matches || reduce.matches) {
       text(0);
       line.style.visibility = 'hidden';
       return;
@@ -88,12 +89,10 @@
       h = line.offsetHeight;
     var t = clamp((p - TEXT_FROM) / (TEXT_TO - TEXT_FROM));
     var show = clamp((p - (MASK_TO - 0.025)) / 0.025);
-    if (reduce.matches) t = show = p > MASK_FROM ? 1 : 0;
     text(t);
     blocks.forEach(function (b, i) {
       // last card in is the first out
       var q = clamp((p - MASK_FROM - (blocks.length - 1 - i) * STAGGER) / (MASK_TO - MASK_FROM - (blocks.length - 1) * STAGGER));
-      if (reduce.matches) q = show;
       var f = q > 0 && shape(b.style.clipPath);
       if (!f) return;
       var widen = 1 - ease(clamp(q / 0.4)), // card back to a full third

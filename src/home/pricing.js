@@ -137,9 +137,8 @@
         var q = p - START - i * CARD_STAGGER;
         var a = ease(clamp(q / DROP_END));
         var b = ease(clamp((q - DROP_END) / (FORM_END - DROP_END)));
-        if (reduce.matches) {
-          a = b = p > 0 ? 1 : 0;
-        }
+        // reduced motion: no pin and no build, the finished cards just stand there (layout in index.css)
+        if (reduce.matches) a = b = 1;
         bl.style.visibility = a > 0 ? '' : 'hidden';
         var top = b * insetV,
           left = b * sides[i].l,

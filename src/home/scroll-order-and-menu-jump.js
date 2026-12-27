@@ -138,6 +138,8 @@
         var lock = spacer.offsetHeight - (pinned ? pinned.offsetHeight : 0);
         return y + progress * Math.max(0, lock);
       }
+      // reduced motion and lite have no pinned sections: an offset of a screen or more would skip real content, so land at the top
+      if (offset >= 1 && (MWP.reduce.matches || document.documentElement.hasAttribute('data-lite'))) return y;
       if (!isNaN(offset)) return y + offset * window.innerHeight;
       return y;
     }

@@ -1,0 +1,612 @@
+[
+ {
+  "label": "a1",
+  "action": "get_interaction",
+  "result": [
+   {
+    "id": "i-0e3a0f02",
+    "name": "Pricing Section Desktop",
+    "pageId": "683cced100c63d0f60a847af",
+    "scope": {
+     "type": "pages",
+     "value": [
+      "683cced100c63d0f60a847af"
+     ]
+    },
+    "triggers": [
+     {
+      "extensionKey": "wf:scroll",
+      "config": {
+       "controlType": "scroll",
+       "scrollTriggerConfig": {
+        "showMarkers": true,
+        "clamp": true,
+        "start": "top top",
+        "end": "bottom -608%",
+        "scrub": 1,
+        "enter": "play",
+        "leave": "none",
+        "enterBack": "none",
+        "leaveBack": "none",
+        "pin": true
+       }
+      },
+      "target": {
+       "extensionKey": "wf:class",
+       "value": [
+        "6ace103a-c98a-60fb-4be4-4658740d5b12"
+       ],
+       "filterContext": {
+        "relationship": "none",
+        "filterBy": [
+         "wf:class",
+         []
+        ],
+        "firstMatchOnly": false
+       }
+      }
+     }
+    ],
+    "timelines": [
+     {
+      "id": "t-80982656",
+      "pageId": "683cced100c63d0f60a847af",
+      "actions": [
+       {
+        "id": "sep-exit",
+        "name": "Separator leaves upward as the cards fall",
+        "targets": [
+         {
+          "extensionKey": "wf:inst",
+          "value": [
+           "683cced100c63d0f60a847af",
+           "554025b7-eea8-35b7-1989-ba9244c1718d"
+          ],
+          "filterContext": {
+           "relationship": "none",
+           "filterBy": [
+            "wf:class",
+            []
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 0.2,
+         "position": 0.657237,
+         "ease": 3
+        },
+        "tt": 2,
+        "properties": {
+         "wf:transform": {
+          "yPercent": [
+           0,
+           -130
+          ]
+         }
+        }
+       },
+       {
+        "id": "text-1",
+        "name": "Card text line 1 (cards stagger left to right)",
+        "targets": [
+         {
+          "extensionKey": "wf:selector",
+          "value": ".price-card-content > *:nth-child(1)",
+          "filterContext": {
+           "relationship": "none",
+           "filterBy": [
+            "wf:class",
+            []
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 0.29,
+         "position": 2.007237,
+         "stagger": {
+          "each": 0.12049234878667182,
+          "from": "start"
+         },
+         "ease": 5
+        },
+        "tt": 2,
+        "properties": {
+         "wf:transform": {
+          "opacity": [
+           "0%",
+           "100%"
+          ],
+          "y": [
+           "12px",
+           "0px"
+          ]
+         }
+        }
+       },
+       {
+        "id": "text-2",
+        "name": "Card text line 2",
+        "targets": [
+         {
+          "extensionKey": "wf:selector",
+          "value": ".price-card-content > *:nth-child(2)",
+          "filterContext": {
+           "relationship": "none",
+           "filterBy": [
+            "wf:class",
+            []
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 0.28918163708801237,
+         "position": 2.103145,
+         "stagger": {
+          "each": 0.12049234878667182,
+          "from": "start"
+         },
+         "ease": 5
+        },
+        "tt": 2,
+        "properties": {
+         "wf:transform": {
+          "opacity": [
+           "0%",
+           "100%"
+          ],
+          "y": [
+           "12px",
+           "0px"
+          ]
+         }
+        }
+       },
+       {
+        "id": "text-3",
+        "name": "Card text line 3",
+        "targets": [
+         {
+          "extensionKey": "wf:selector",
+          "value": ".price-card-content > *:nth-child(3)",
+          "filterContext": {
+           "relationship": "none",
+           "filterBy": [
+            "wf:class",
+            []
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 0.28918163708801237,
+         "position": 2.199539,
+         "stagger": {
+          "each": 0.12049234878667182,
+          "from": "start"
+         },
+         "ease": 5
+        },
+        "tt": 2,
+        "properties": {
+         "wf:transform": {
+          "opacity": [
+           "0%",
+           "100%"
+          ],
+          "y": [
+           "12px",
+           "0px"
+          ]
+         }
+        }
+       },
+       {
+        "id": "text-4",
+        "name": "Card text line 4+",
+        "targets": [
+         {
+          "extensionKey": "wf:selector",
+          "value": ".price-card-content > *:nth-child(n+4)",
+          "filterContext": {
+           "relationship": "none",
+           "filterBy": [
+            "wf:class",
+            []
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 0.28918163708801237,
+         "position": 2.295933,
+         "stagger": {
+          "each": 0.12049234878667182,
+          "from": "start"
+         },
+         "ease": 5
+        },
+        "tt": 2,
+        "properties": {
+         "wf:transform": {
+          "opacity": [
+           "0%",
+           "100%"
+          ],
+          "y": [
+           "12px",
+           "0px"
+          ]
+         }
+        }
+       },
+       {
+        "id": "ta-557f99d6",
+        "name": "CTA Slide in",
+        "presetId": "preset-custom-animation",
+        "color": "orange",
+        "targets": [
+         {
+          "extensionKey": "wf:class",
+          "value": [
+           "3815c6c7-1d46-77c6-26d6-b2d4c50051ec"
+          ],
+          "filterContext": {
+           "relationship": "none",
+           "filterBy": [
+            "wf:trigger-only",
+            ""
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 1.012,
+         "position": 5.61423,
+         "ease": 3
+        },
+        "tt": 2,
+        "properties": {
+         "wf:transform": {
+          "opacity": [
+           "0%",
+           "100%"
+          ],
+          "x": [
+           "100%",
+           "0px"
+          ]
+         }
+        }
+       },
+       {
+        "id": "ta-89ddc075",
+        "name": "CTA Header",
+        "presetId": "preset-custom-animation",
+        "color": "purple",
+        "targets": [
+         {
+          "extensionKey": "wf:class",
+          "value": [
+           "8bc2556b-55a6-0a2d-849f-67c25ad7f946",
+           "f34c1c25-57f6-e5d3-4d35-c5c21c106f1e"
+          ],
+          "filterContext": {
+           "relationship": "within",
+           "filterBy": [
+            "wf:trigger-only",
+            ""
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 0.147,
+         "position": 5.95723,
+         "stagger": {
+          "each": 0.00735
+         },
+         "ease": 3
+        },
+        "tt": 2,
+        "properties": {
+         "wf:transform": {
+          "opacity": [
+           "0%",
+           "100%"
+          ]
+         }
+        },
+        "splitText": {
+         "type": "chars",
+         "mask": "chars"
+        }
+       },
+       {
+        "id": "rest",
+        "name": "Rest on CTA (keeps the timeline 1 long)",
+        "targets": [
+         {
+          "extensionKey": "wf:class",
+          "value": [
+           "3815c6c7-1d46-77c6-26d6-b2d4c50051ec"
+          ],
+          "filterContext": {
+           "relationship": "none",
+           "filterBy": [
+            "wf:trigger-only",
+            ""
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 0.892,
+         "position": 6.62623,
+         "ease": 0
+        },
+        "tt": 0,
+        "properties": {
+         "wf:transform": {
+          "opacity": [
+           null,
+           "100%"
+          ]
+         }
+        }
+       }
+      ],
+      "canvasDuration": 3.39,
+      "version": 123
+     }
+    ],
+    "conditionalPlayback": [
+     {
+      "type": "breakpoint",
+      "behavior": "dont-animate",
+      "breakpoints": [
+       "medium",
+       "small",
+       "tiny"
+      ]
+     }
+    ],
+    "version": 34
+   }
+  ]
+ },
+ {
+  "label": "a2",
+  "action": "get_interaction",
+  "result": [
+   {
+    "id": "i-502e16a2",
+    "name": "Contact Wrapper",
+    "pageId": "683cced100c63d0f60a847af",
+    "scope": {
+     "type": "pages",
+     "value": [
+      "683cced100c63d0f60a847af"
+     ]
+    },
+    "triggers": [
+     {
+      "extensionKey": "wf:scroll",
+      "config": {
+       "controlType": "scroll",
+       "scrollTriggerConfig": {
+        "showMarkers": false,
+        "clamp": true,
+        "start": "top bottom",
+        "end": "bottom 35%",
+        "scrub": 1,
+        "enter": "play",
+        "leave": "none",
+        "enterBack": "none",
+        "leaveBack": "none"
+       }
+      },
+      "target": {
+       "extensionKey": "wf:class",
+       "value": [
+        "6d35823b-e0fc-8583-6793-a5e07bed8822"
+       ],
+       "filterContext": {
+        "relationship": "none",
+        "filterBy": [
+         "wf:class",
+         []
+        ],
+        "firstMatchOnly": false
+       }
+      }
+     }
+    ],
+    "timelines": [
+     {
+      "id": "t-5d1c1108",
+      "pageId": "683cced100c63d0f60a847af",
+      "actions": [
+       {
+        "id": "ta-b787dd4c",
+        "name": "Staggered Fade Drop In",
+        "presetId": "preset-staggered-fade-drop-in",
+        "color": "blue",
+        "targets": [
+         {
+          "extensionKey": "wf:class",
+          "value": [
+           "6d35823b-e0fc-8583-6793-a5e07bed8824"
+          ],
+          "filterContext": {
+           "relationship": "none",
+           "filterBy": [
+            "wf:trigger-only",
+            ""
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 232.94,
+         "position": 0,
+         "stagger": {
+          "each": 34.941
+         },
+         "ease": {
+          "type": "back",
+          "curve": "inOut",
+          "power": 1.7
+         }
+        },
+        "tt": 1,
+        "properties": {
+         "wf:transform": {
+          "opacity": null,
+          "yPercent": [
+           "25%",
+           null
+          ]
+         }
+        },
+        "splitText": {
+         "type": "chars"
+        }
+       }
+      ],
+      "actionPresetIds": [],
+      "canvasDuration": 12,
+      "version": 55
+     }
+    ],
+    "conditionalPlayback": [],
+    "version": 4
+   }
+  ]
+ },
+ {
+  "label": "a3",
+  "action": "get_interaction",
+  "result": [
+   {
+    "id": "i-7ca99757",
+    "name": "About Header Text",
+    "pageId": "683cced100c63d0f60a847af",
+    "scope": {
+     "type": "pages",
+     "value": [
+      "683cced100c63d0f60a847af"
+     ]
+    },
+    "triggers": [
+     {
+      "extensionKey": "wf:scroll",
+      "config": {
+       "controlType": "scroll",
+       "scrollTriggerConfig": {
+        "showMarkers": true,
+        "clamp": true,
+        "start": "top bottom",
+        "end": "bottom top",
+        "scrub": 0.8,
+        "enter": "play",
+        "leave": "none",
+        "enterBack": "none",
+        "leaveBack": "none",
+        "pin": false
+       }
+      },
+      "target": {
+       "extensionKey": "wf:class",
+       "value": [
+        "4b45e50c-467b-d421-1c50-a0c34a2ed353"
+       ],
+       "filterContext": {
+        "relationship": "none",
+        "filterBy": [
+         "wf:class",
+         []
+        ],
+        "firstMatchOnly": false
+       }
+      }
+     }
+    ],
+    "timelines": [
+     {
+      "id": "t-b610983d",
+      "pageId": "683cced100c63d0f60a847af",
+      "actions": [
+       {
+        "id": "ta-bce10def",
+        "name": "BG Header Text Stagger",
+        "presetId": "preset-custom-animation",
+        "color": "pink",
+        "targets": [
+         {
+          "extensionKey": "wf:class",
+          "value": [
+           "28edf1ff-7903-6a77-7388-d6bcc83e1913",
+           "6803f9e4-ebc5-4730-afac-9f7d6eea475b"
+          ],
+          "filterContext": {
+           "relationship": "none",
+           "filterBy": [
+            "wf:trigger-only",
+            ""
+           ],
+           "firstMatchOnly": false
+          }
+         }
+        ],
+        "timing": {
+         "duration": 0.17,
+         "position": 0,
+         "stagger": {
+          "each": 0.033999999999999996
+         },
+         "ease": 6
+        },
+        "tt": 2,
+        "properties": {
+         "wf:transform": {
+          "x": null,
+          "y": [
+           "-100%",
+           "0px"
+          ],
+          "scale": null,
+          "opacity": [
+           "0%",
+           "100%"
+          ]
+         }
+        },
+        "splitText": {
+         "type": "chars",
+         "mask": "chars"
+        }
+       }
+      ],
+      "actionPresetIds": [],
+      "canvasDuration": 1.02,
+      "version": 24
+     }
+    ],
+    "conditionalPlayback": [],
+    "version": 23
+   }
+  ]
+ }
+]

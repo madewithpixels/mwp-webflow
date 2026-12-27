@@ -227,7 +227,7 @@
     // On a slow load the sections above can still change height after landing. Keep to the target until the page has loaded and stayed the same
     // for 15 checks (counted, not timed: a frozen page would use up a time limit), or the visitor touches, scrolls or types.
     function follow(target) {
-      var ST = window.ScrollTrigger;
+      var ST = null; // may load after the landing
       var inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
       var measured = 0;
       var calm = 0;
@@ -247,9 +247,12 @@
       inputs.forEach(function (n) {
         window.addEventListener(n, stop, { capture: true, passive: true });
       });
-      if (ST) ST.addEventListener('refresh', count);
       (function check() {
         if (checks === Infinity) return;
+        if (!ST && window.ScrollTrigger && window.ScrollTrigger.getAll) {
+          ST = window.ScrollTrigger;
+          ST.addEventListener('refresh', count);
+        }
         var now = measured + '/' + (ST ? ST.getAll().length : 0) + '/' + root.scrollHeight;
         var same = now === was;
         was = now;

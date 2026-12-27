@@ -9,7 +9,7 @@
 
   /* tuning */
   --dot: 4px; /* size of one dot; a character is 6 dots */
-  --loop: 6s; /* time for all 40 frames */
+  --loop: 9s; /* time for all 40 frames */
   --strength: 0.14; /* 0 = invisible, 1 = full. Matched to the live terminal's contrast, measured from a screenshot */
   --strength-later: 0.08; /* the same, behind the sections after the folio wall, where there is text to read */
   --corners: 0.14; /* how dark the edges get, which is also what HOW? and TECH show up against */

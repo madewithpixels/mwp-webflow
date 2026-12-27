@@ -14,7 +14,8 @@ from scipy.ndimage import map_coordinates
 
 COLS, ROWS, FRAMES = 64, 40, 40  # cells across, cells down, frames
 CELL = 6                         # dots per cell: a 5 x 5 character and a 1 dot gap
-LETTERS = 0.028                  # share of cells that carry an M, W or P
+LETTERS = 0.19                   # share of cells that carry an M, W or P at some point (mwpDensity in the live terminal's panel)
+LETTER_STRENGTH = 0.46           # how much of their colour the letters keep (mwpColorStrength)
 SEED = 2008
 
 rng = np.random.default_rng(SEED)
@@ -31,7 +32,7 @@ def noise(t, y, x):
 grid = np.meshgrid(np.arange(FRAMES), np.arange(ROWS), np.arange(COLS), indexing='ij')
 bent = [grid[0], grid[1] + noise(1, 1.6, 1.6) * 5, grid[2] + noise(1, 1.6, 1.6) * 8]
 field = map_coordinates(noise(1.6, 2.4, 3.2), bent, order=1, mode='grid-wrap') + 0.35 * noise(2.5, 6, 9)
-level = np.clip((field + 0.35) / 2.1, 0, 1)  # 0 = dark, 1 = full character
+level = np.clip((field + 0.95) / 2.7, 0, 1)  # 0 = dark, 1 = full character
 
 # a dot lights when the cell is bright enough to reach it from the middle
 yy, xx = np.mgrid[-2:3, -2:3]
@@ -54,7 +55,7 @@ for r in range(ROWS):
         for f in range(FRAMES):
             y, x = (f * ROWS + r) * CELL, c * CELL
             v = level[f, r, c]
-            dots = (v > reach) * (2 if v > 0.62 else 1)
+            dots = (v > reach) * (2 if v > 0.72 else 1)
             if shape is not None:
                 age = (f - start) % FRAMES
                 if age < length:
@@ -68,6 +69,6 @@ img = Image.fromarray(out, 'P')
 # 0 clear, 1 dim, 2 lit, then raspberry, coral and teal
 img.putpalette([0, 0, 0, 0x36, 0x67, 0x77, 0x4A, 0x8A, 0x9B, 0xE0, 0x3A, 0x5C, 0xF7, 0x7A, 0x58, 0x1C, 0x86, 0x75])
 path = pathlib.Path(__file__).parent.parent / 'public' / 'terminal-field.webp'
-img.info['transparency'] = bytes([0, 120, 200, 235, 235, 255])
+img.info['transparency'] = bytes([0, 120, 200] + [round(200 * LETTER_STRENGTH)] * 3)
 img.convert('RGBA').save(path, lossless=True, quality=100, method=6)
 print(path.name, img.size, f'{path.stat().st_size / 1024:.0f} KB')

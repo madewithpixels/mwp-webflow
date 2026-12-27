@@ -1,0 +1,6 @@
+<!-- Hold first paint until #portfolio is parsed (the back-navigation view transition needs the list title) -->
+<link rel="expect" href="#portfolio" blocking="render" />
+<!-- Home styles (all the Home-only CSS): built from src/home/index.css, served by jsDelivr. Pinned to a commit, same as the script tag in the footer. If jsDelivr fails, onerror loads the same file from the Cloudflare mirror (mwp-webflow.madewithpixels.workers.dev; upload dist/ there again when the CSS changes). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@c55a2b3/dist/home.min.css" onerror="this.onerror=null;this.href='https://mwp-webflow.madewithpixels.workers.dev/home.min.css'">
+<!-- No JavaScript: the scroll animation in CSS alone, built from src/home-nojs/index.css. Only browsers with JavaScript off load it (the media condition stops the others fetching it early). -->
+<noscript><link rel="stylesheet" media="(scripting: none)" href="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@19d21ac/dist/home-nojs.min.css"></noscript>

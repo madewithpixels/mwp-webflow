@@ -1,0 +1,58 @@
+/* The terminal: one small looping image, a pixel per dot, scaled up and stepped through frame by frame.
+   The image repeats in every direction and from its last frame to its first (tools/make-terminal-field.py draws it). */
+.terminal {
+  /* these four describe the image: change them only if the image changes */
+  --cols: 64;
+  --rows: 40;
+  --frames: 40;
+  --cell: 6;
+
+  /* tuning */
+  --dot: 4px; /* size of one dot; a character is 6 dots */
+  --loop: 6s; /* time for all 40 frames */
+  --strength: 0.55; /* 0 = invisible, 1 = full */
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.terminal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/terminal-field.webp');
+  background-size: calc(var(--cols) * var(--cell) * var(--dot)) calc(var(--rows) * var(--cell) * var(--frames) * var(--dot));
+  image-rendering: pixelated;
+  opacity: var(--strength);
+}
+
+/* scanlines across the dots, and darker corners */
+.terminal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at center, transparent 45%, var(--slate) 115%),
+    repeating-linear-gradient(to bottom, rgb(from var(--slate) r g b / 0.75) 0 1px, transparent 1px var(--dot));
+}
+
+@media (max-width: 767px) {
+  .terminal {
+    --dot: 3px;
+  }
+}
+
+@keyframes terminal-frames {
+  to {
+    background-position-y: calc(var(--rows) * var(--cell) * var(--frames) * var(--dot) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal::before {
+    animation: terminal-frames var(--loop) steps(var(--frames)) infinite;
+  }
+}

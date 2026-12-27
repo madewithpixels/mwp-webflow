@@ -1,0 +1,220 @@
+/* Folio wall: the movement. Every number is copied from the "Folio Wall" interaction in Webflow, so the two should match.
+
+   HOW TO READ IT
+   The wall is a tall section with one screen held still inside it. Scrolling through it runs a timeline of 25.2 beats
+   (the same units as the Webflow timeline). Each animation has a start (--at) and a length (--for) in beats, and
+
+       animation-range: contain calc(start / beats) contain calc(end / beats)
+
+   turns them into a stretch of the scroll. "contain" runs from the wall's top reaching the top of the screen to its
+   bottom reaching the bottom. */
+
+.folio-wall {
+  --beats: 25.2;
+  --wall-length: 1370svh; /* longer = slower */
+
+  /* camera */
+  --zoom-in-for: 5;
+  --zoom-in-from: 0.55;
+  --zoom-in-tilt: -12deg;
+  --zoom-out-at: 15.08;
+  --zoom-out-for: 10.12;
+  --zoom-out-to: 1.6;
+  --zoom-out-tilt: 12deg;
+
+  /* tiles arriving */
+  --tile-for: 0.6;
+  --tile-stagger: 0.06;
+
+  /* folding */
+  --fold-for: 1.7;
+  --unfold-for: 2;
+
+  /* copy */
+  --words-at: 6.02;
+  --words-for: 1.99;
+  --words-stagger: 0.25;
+  --strapline-at: 7.2;
+  --strapline-for: 1.5;
+  --copy-out-at: 14.98;
+  --copy-out-for: 0.6;
+  --copy-out-stagger: 0.25;
+
+  /* eases: GSAP's power1, power2 and power3 in-out, traced */
+  --power1-in-out: linear(0, .005, .02, .045, .08, .125, .18, .245, .32, .405, .5, .595, .68, .755, .82, .875, .92, .955, .98, .995, 1);
+  --power2-in-out: linear(0, .0005, .004, .0135, .032, .0625, .108, .1715, .256, .3645, .5, .6355, .744, .8285, .892, .9375, .968, .9865, .996, .9995, 1);
+  --power3-in-out: linear(0, .0001, .0008, .004, .0128, .0312, .0648, .12, .2048, .3281, .5, .672, .7952, .88, .9352, .9688, .9872, .996, .9992, 1, 1);
+  --power2-in: cubic-bezier(0.3333, 0, 0.6667, 0);
+  --power2-out: cubic-bezier(0.3333, 1, 0.6667, 1);
+}
+
+/* one row each: how far it drifts, when its tiles arrive, when it folds and unfolds */
+.folio-row:nth-child(1) { --drift: 26.8%; }
+.folio-row:nth-child(2) { --drift: 21.9%; }
+.folio-row:nth-child(3) { --drift: -31.7%; --tiles-at: 2.58; --fold-at: 5.2; --unfold-at: 15.32; }
+.folio-row:nth-child(4) { --drift: 17%; --tiles-at: 2.15; --fold-at: 5.28; --unfold-at: 15.2; }
+.folio-row:nth-child(5) { --drift: -29.2%; --tiles-at: 1.72; --fold-at: 5.36; --unfold-at: 15.08; }
+.folio-row:nth-child(6) { --drift: 24.3%; --tiles-at: 1.29; --fold-at: 5.44; --unfold-at: 15.2; }
+.folio-row:nth-child(7) { --drift: -31.7%; --tiles-at: 0.86; --fold-at: 5.52; --unfold-at: 15.32; }
+.folio-row:nth-child(8) { --drift: 19.5%; --tiles-at: 0.43; --left-out: 1; }
+.folio-row:nth-child(9) { --drift: -26.8%; --tiles-at: 0; }
+
+@keyframes blanker-in { from { opacity: 0; } }
+@keyframes camera-in { from { scale: var(--zoom-in-from); rotate: var(--zoom-in-tilt); } }
+@keyframes camera-out { to { scale: var(--zoom-out-to); rotate: var(--zoom-out-tilt); } }
+@keyframes row-drift { to { transform: translateX(var(--drift)); } }
+@keyframes row-fold { from { translate: 0 0; } }
+@keyframes row-unfold { to { translate: 0 0; } }
+@keyframes tile-in { from { opacity: 0; transform: translateY(5%); } }
+@keyframes image-dim { from { opacity: 1; } }
+@keyframes image-undim { to { opacity: 1; } }
+@keyframes line-ride { from { --ride: 0; } }
+@keyframes line-drop { to { --ride: 0; } }
+@keyframes copy-in { from { opacity: 0; } }
+@keyframes copy-out { to { opacity: 0; } }
+@keyframes terminal-off { to { visibility: hidden; } }
+
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    body {
+      timeline-scope: --folio-wall; /* lets the terminal, outside the wall, follow it too */
+    }
+
+    .folio-wall {
+      height: var(--wall-length);
+      margin-top: 60svh;
+      view-timeline: --folio-wall block;
+    }
+    @media (max-width: 991px) {
+      .folio-wall {
+        margin-top: 0;
+      }
+    }
+
+    .folio-wall_blanker,
+    .folio-wall_stage,
+    .folio-row,
+    .folio-tile,
+    .folio-tile_img,
+    .colour-line,
+    .folio-word,
+    .folio-heading_line,
+    .folio-strapline {
+      animation-timeline: --folio-wall;
+      /* the arriving animation holds before and after; the leaving one only takes over once it starts */
+      animation-fill-mode: both, forwards;
+      animation-duration: 1ms; /* ignored by scroll timelines; Firefox needs one */
+      animation-range-start: contain calc(var(--at) / var(--beats) * 100%), contain calc(var(--out-at, 0) / var(--beats) * 100%);
+      animation-range-end: contain calc((var(--at) + var(--for)) / var(--beats) * 100%),
+        contain calc((var(--out-at, 0) + var(--out-for, 0)) / var(--beats) * 100%);
+    }
+
+    .folio-wall_blanker {
+      --at: 1;
+      --for: 1.48;
+      animation-name: blanker-in;
+      animation-timing-function: var(--power1-in-out);
+    }
+
+    .folio-wall_stage {
+      --at: 0;
+      --for: var(--zoom-in-for);
+      --out-at: var(--zoom-out-at);
+      --out-for: var(--zoom-out-for);
+      animation-name: camera-in, camera-out;
+      animation-timing-function: var(--power2-in-out);
+    }
+
+    .folio-row {
+      --at: var(--fold-at, 0);
+      --for: var(--fold-for);
+      --out-at: var(--unfold-at, 0);
+      --out-for: var(--unfold-for);
+      animation-name: row-drift;
+      animation-timing-function: linear;
+      animation-range: contain 0% contain 100%;
+    }
+    .folio-row:nth-child(n + 3):nth-child(-n + 7) {
+      animation-name: row-fold, row-unfold, row-drift;
+      animation-timing-function: var(--power2-in-out), var(--power2-in-out), linear;
+      animation-fill-mode: both, forwards, both;
+      animation-range-start: contain calc(var(--at) / var(--beats) * 100%), contain calc(var(--out-at, 0) / var(--beats) * 100%), contain 0%;
+      animation-range-end: contain calc((var(--at) + var(--for)) / var(--beats) * 100%),
+        contain calc((var(--out-at, 0) + var(--out-for, 0)) / var(--beats) * 100%), contain 100%;
+    }
+
+    /* tiles arrive one after another, from the right-hand end of the row */
+    .folio-tile {
+      --at: calc(var(--tiles-at) + (var(--from-end, 0) + var(--left-out, 0)) * var(--tile-stagger));
+      --for: var(--tile-for);
+      animation-name: tile-in;
+      animation-timing-function: var(--power3-in-out);
+    }
+    @supports (z-index: sibling-index()) {
+      .folio-tile {
+        --from-end: calc(sibling-count() - sibling-index());
+      }
+    }
+
+    /* Rows behind the front one dim over the last quarter of their fold. With this ease that quarter is the last 39.7%
+       of the time, and the shape of it is exactly power2 out (power2 in on the way back). */
+    .folio-row:nth-child(n + 3):nth-child(-n + 6) .folio-tile_img {
+      --at: calc(var(--fold-at) + 0.603 * var(--fold-for));
+      --for: calc(0.397 * var(--fold-for));
+      --out-at: var(--unfold-at);
+      --out-for: calc(0.397 * var(--unfold-for));
+      animation-name: image-dim, image-undim;
+      animation-timing-function: var(--power2-out), var(--power2-in);
+    }
+
+    /* the line keeps time with the front row */
+    .colour-line {
+      --at: 5.52;
+      --for: var(--fold-for);
+      --out-at: 15.32;
+      --out-for: var(--unfold-for);
+      animation-name: line-ride, line-drop;
+      animation-timing-function: var(--power2-in-out);
+    }
+
+    /* copy: in word by word, out line by line */
+    .folio-word {
+      --at: calc(var(--words-at) + var(--word, 0) * var(--words-stagger));
+      --for: var(--words-for);
+      animation-name: copy-in;
+      animation-timing-function: var(--power3-in-out);
+    }
+    .folio-heading_line:nth-child(2) .folio-word:nth-child(1) { --word: 1; }
+    .folio-heading_line:nth-child(2) .folio-word:nth-child(2) { --word: 2; }
+    .folio-heading_line:nth-child(3) .folio-word { --word: 3; }
+
+    .folio-heading_line {
+      --at: calc(var(--copy-out-at) + var(--row, 0) * var(--copy-out-stagger));
+      --for: var(--copy-out-for);
+      animation-name: copy-out;
+      animation-fill-mode: forwards;
+      animation-timing-function: var(--power2-in-out);
+    }
+    .folio-heading_line:nth-child(2) { --row: 1; }
+    .folio-heading_line:nth-child(3) { --row: 2; }
+
+    .folio-strapline {
+      --at: var(--strapline-at);
+      --for: var(--strapline-for);
+      --out-at: calc(var(--copy-out-at) + 3 * var(--copy-out-stagger));
+      --out-for: var(--copy-out-for);
+      animation-name: copy-in, copy-out;
+      animation-timing-function: var(--power3-in-out), var(--power2-in-out);
+    }
+
+    /* once the slate has covered it, the terminal stops drawing */
+    .terminal {
+      animation-name: terminal-off;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      animation-timeline: --folio-wall;
+      animation-range: contain 9.9% contain 10%;
+    }
+  }
+}

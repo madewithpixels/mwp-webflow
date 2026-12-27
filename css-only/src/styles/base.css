@@ -1,0 +1,17 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--slate);
+  color: var(--offwhite);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* one screen of terminal before the wall */
+.opening {
+  height: var(--screen);
+}

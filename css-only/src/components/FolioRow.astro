@@ -1,0 +1,19 @@
+---
+interface Props {
+  /** Screenshot file names, left to right (from the site's Webflow assets) */
+  tiles?: string[];
+}
+
+const { tiles = [] } = Astro.props;
+const assets = 'https://cdn.prod.website-files.com/683cced100c63d0f60a847a3/';
+---
+
+<div class="folio-row">
+  {
+    tiles.map((tile) => (
+      <div class="folio-tile">
+        <img class="folio-tile_img" src={assets + tile} alt="" loading="lazy" decoding="async" />
+      </div>
+    ))
+  }
+</div>

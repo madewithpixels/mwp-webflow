@@ -1,0 +1,211 @@
+/* Folio wall: how it looks at rest, which is folded, with the copy showing.
+   Browsers without scroll-driven animation, and visitors who ask for reduced motion, get exactly this, on one screen.
+   folio-wall-timeline.css adds the movement. */
+
+.folio-wall {
+  --tile: max(24svh, 14vw);
+  --tile-gap: 0.5rem;
+  --line: 8px; /* the colour line, including its 1px edges */
+  --copy-gap: calc(var(--section-padding) + 0.9rem); /* the same above the heading and below the strapline */
+
+  position: relative;
+}
+
+/* the slate that comes up behind the wall and hides the terminal */
+.folio-wall_blanker {
+  position: absolute;
+  inset: 0;
+  background-color: var(--slate);
+}
+
+.folio-wall_sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: var(--screen);
+  overflow: hidden;
+}
+
+/* The space the copy leaves. It is a size container, so everything inside can use its height (100cqh):
+   that is how the wall knows where to stop. On the live site a script measures this. */
+.folio-wall_space {
+  --edge: calc(100cqh - var(--line)); /* the folded wall's bottom edge, from the top of the screen */
+  --peek: max(0px, (var(--edge) - var(--tile)) / 4); /* how much of each row shows above the one in front */
+
+  position: relative;
+  z-index: 0;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+}
+
+/* the camera: nine rows, centred on the screen */
+.folio-wall_stage {
+  position: absolute;
+  top: calc(var(--screen) / 2);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: var(--tile-gap);
+  translate: -50% -50%;
+}
+
+.folio-row {
+  /* where this row goes when the wall folds: --from-centre is its place in the wall (0 = middle), --behind is how many rows are in front of it */
+  --folded: calc(
+    var(--edge) - var(--screen) / 2 - 50% - var(--behind, 0) * var(--peek) - var(--from-centre, 0) * (100% + var(--tile-gap))
+  );
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  column-gap: var(--tile-gap);
+  /* tiles that would never be seen are left out; this keeps each row the width it would have been */
+  padding-left: calc(var(--missing-left, 0) * (var(--tile) + var(--tile-gap)));
+  padding-right: calc(var(--missing-right, 0) * (var(--tile) + var(--tile-gap)));
+}
+
+.folio-row:nth-child(-n + 2) {
+  width: calc(17 * (var(--tile) + var(--tile-gap)) - var(--tile-gap));
+  height: var(--tile);
+}
+.folio-row:nth-child(3) { --from-centre: -2; --behind: 4; --depth: 0.02; --missing-left: 2; --missing-right: 1; z-index: 2; }
+.folio-row:nth-child(4) { --from-centre: -1; --behind: 3; --depth: 0.07; --missing-left: 2; --missing-right: 1; z-index: 3; }
+.folio-row:nth-child(5) { --from-centre: 0; --behind: 2; --depth: 0.14; --missing-left: 1; --missing-right: 1; z-index: 4; }
+.folio-row:nth-child(6) { --from-centre: 1; --behind: 1; --depth: 0.24; --missing-left: 1; --missing-right: 2; z-index: 5; }
+.folio-row:nth-child(7) { --from-centre: 2; --behind: 0; --depth: 1; --missing-left: 1; --missing-right: 0; z-index: 6; }
+.folio-row:nth-child(8) { --missing-left: 5; --missing-right: 3; }
+.folio-row:nth-child(9) { --missing-left: 10; --missing-right: 2; }
+
+.folio-row:nth-child(n + 3):nth-child(-n + 7) {
+  translate: 0 var(--folded);
+}
+
+.folio-tile {
+  flex-shrink: 0;
+  width: var(--tile);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: var(--slate);
+}
+
+.folio-tile_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  opacity: var(--depth, 1); /* how bright the row is once it is folded away */
+}
+
+/* the colour line under the front row */
+.colour-line {
+  /* before the fold the front row's bottom edge is here, below the screen on most sizes */
+  --unfolded: calc(var(--screen) / 2 + 2.5 * var(--tile) + 2 * var(--tile-gap));
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 7;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 1px;
+  width: 100%;
+  height: var(--line);
+  padding-block: 1px;
+  background-color: var(--slate);
+  /* it rides the wall, but never leaves the bottom of the screen */
+  translate: 0 min(var(--screen) - var(--line), var(--unfolded) + var(--ride) * (var(--edge) - var(--unfolded)));
+}
+.colour-line_block.is-raspberry { background-color: var(--raspberry); }
+.colour-line_block.is-coral { background-color: var(--coral); }
+.colour-line_block.is-teal { background-color: var(--teal); }
+
+/* 0 = wall flat, 1 = wall folded. Registered as a number so it can be animated. */
+@property --ride {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.folio-copy {
+  --heading: clamp(3rem, 6.3vw, 5.6rem);
+
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: var(--copy-gap) var(--section-padding);
+}
+
+.folio-heading {
+  margin: 0;
+  font-family: var(--brand);
+  font-size: var(--heading);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-box: trim-both cap alphabetic; /* gaps are measured from the letters, not the line's box */
+}
+.folio-heading_line {
+  display: block;
+}
+
+.folio-strapline {
+  max-width: 20ch;
+  margin: calc(1rem + 0.235 * var(--heading)) 0 0;
+  padding-left: 0.45vw;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  color: var(--raspberry);
+  text-box: trim-both cap alphabetic;
+}
+
+@media (min-width: 1920px) {
+  .folio-wall {
+    --copy-gap: calc(var(--section-padding) / 1.5 + 0.9rem);
+  }
+  .folio-row:nth-child(6) {
+    --depth: 0.32;
+  }
+  .folio-strapline {
+    font-size: 2rem;
+  }
+}
+@media (max-width: 991px) {
+  .folio-copy {
+    padding-bottom: calc(var(--copy-gap) + 100lvh - 100svh); /* clear of the browser's toolbar */
+  }
+  .folio-strapline {
+    font-size: 1.25rem;
+  }
+}
+@media (max-width: 479px) {
+  .folio-copy {
+    --heading: 14.6vw;
+  }
+  .folio-strapline {
+    font-size: 1.125rem;
+  }
+}
+
+/* short, wide screens: the heading runs on one line, to leave the wall enough room */
+@media (orientation: landscape) and (max-height: 560px), (min-aspect-ratio: 2.1) and (max-height: 680px) {
+  .folio-copy {
+    --heading: clamp(2.25rem, 6.3vw, 5.6rem);
+  }
+  .folio-heading_line {
+    display: inline;
+  }
+  .folio-strapline {
+    max-width: none;
+    font-size: 1.125rem;
+  }
+}

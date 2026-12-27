@@ -63,7 +63,7 @@
 | 3 | Phone and tablet | R-039–R-045, R-093, R-113, R-114, R-121, R-122, R-125–R-131, R-136–R-141, R-148, R-149, R-154, R-156–R-163, R-167, R-168, R-175–R-178, R-197, R-198, R-200, R-201, R-203–R-205, R-209, R-215–R-217 |
 | 4 | Estimate page | R-046–R-051, R-106–R-111, R-115, R-116, R-124, R-142, R-171–R-174, R-199 |
 | 5 | Launch prep and launch | R-052–R-063, R-102, R-123, R-143, R-144, R-192–R-194, R-196, R-206, R-231 |
-| 6 | After launch (your Phase 2) | R-064–R-073, R-100, R-228, R-232–R-234 |
+| 6 | After launch (your Phase 2) | R-064–R-073, R-100, R-228, R-232–R-235 |
 | 7 | SmashBurger, once it's finished | R-030, R-077, R-078 |
 | — | Already built | R-001–R-028 |
 
@@ -1815,6 +1815,14 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **What was wrong:** Home > project > next project > scroll > Back opened Home near the top instead of at the Work list. The code for where Back goes already existed (`page-wipe-click.js`, `page-wipe-core.js`, `back-button.js`) and is unchanged. `opened-scrolled.js` was saving every page's scroll position under Home's name.
 **Done when:** on published staging, that journey at phone width returns to the Work list, and Pricing, About, the folio wall lines and the Work hover preview look and behave as before.
 **Left alone:** `scroll-magnet.js`; remembering its catch points would change where it settles (see `docs/shared-core.md`).
+
+### R-235 · CSS-only version of Home, as an Astro project that opens in Stacki
+**State:** in progress (folio wall and terminal built; the rest of Home not started) · **Evidence:** verified (local): headless Chrome 159 with JavaScript off at 1440 x 900, 2044 x 1000, 820 x 1180, 760 x 350 and 390 x 800, plus reduced motion; timing compared with GSAP 3 at 169 scroll positions, 27 December 2026 · **Acceptance:** pending
+**From:** Michael, 27 December 2026: "Lets have it in the repo. I'd be interested in having it setup in Stacki too because I also want to start developing a webflow/GSAP animation Ui tool for purely CSS driven animations (maybe even a webflow app eventually)."
+**Where:** `css-only/` (its `README.md` says how to run it). Not loaded by Webflow and not part of `npm run ship`.
+**Done when:** (first test) Michael has tried the folio wall in Safari, Chrome and Firefox and says whether to carry on; (later) the other Home sections are built the same way.
+**Not checked:** Safari, Firefox, a real phone, the real screenshots and fonts (the test browser can't reach them), smoothness.
+**Later, separate:** the animation tool. Stacki's Style panel skips `@keyframes`, and its Apps can read and write project files, so a Stacki App that edits the timings in `folio-wall-timeline.css` is a natural first version. Not started.
 
 ## Phase 7 · SmashBurger, once it's finished
 *Michael, 24 October 2026: complete the site as far as possible, then finish SmashBurger, then bring its release in.*

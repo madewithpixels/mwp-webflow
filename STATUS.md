@@ -2,6 +2,17 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 17:15 — Claude with Michael — CSS-only test page started (R-235)
+
+- **Changed:** Michael: "Lets have it in the repo. I'd be interested in having it setup in Stacki too". New folder `css-only/`: an Astro project with the folio wall and a terminal behind it, and no JavaScript. Timings copied from the "Folio Wall" interaction. Webflow was only read; nothing on the site, in `src/` or in `dist/` changed.
+- **Outputs:** `css-only/` (start with its `README.md`), R-235 in the ROADMAP.
+- **Checked how:** headless Chrome 159, JavaScript off: desktop, wide desktop, tablet, phone both ways up, and reduced motion. Against GSAP running the same timeline at 169 scroll positions, every value is within 1% (of its full range). Stacki's own parser opens all eight files visually and saves them back unchanged. The built page has no script tags.
+- **Not checked:** Safari, Firefox, a real phone, Stacki's app itself, smoothness, and the page with its real screenshots and fonts (stand-ins were used; one screenshot address was opened and works).
+- **Licence:** the terminal's pattern is new, not a port of the Faulty Terminal shader, and Apercu loads from the site instead of being copied, because this repo is public.
+- **Needs Michael:** run it, scroll it in Safari, Chrome and Firefox, open the `css-only` folder in Stacki, and say whether to carry on with the rest of Home.
+- **Next useful action:** Michael's verdict on the terminal, then either the next section or a first version of the animation tool.
+- **Rollback:** delete `css-only/`.
+
 ## 27 December 2026, 16:54 — Claude with Michael — Reduced motion, lite and no-JavaScript versions repaired (R-055)
 
 - **Changed:** Michael, after the check of the three versions: "Your assessment and recommendations are good. Tree is clean. Backed up. Yes go ahead."

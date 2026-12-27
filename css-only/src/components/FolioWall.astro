@@ -1,0 +1,19 @@
+---
+import rows from '../data/folio-wall.json';
+import ColourLine from './ColourLine.astro';
+import FolioCopy from './FolioCopy.astro';
+import FolioRow from './FolioRow.astro';
+---
+
+<section class="folio-wall" aria-label="Portfolio showcase">
+  <div class="folio-wall_blanker"></div>
+  <div class="folio-wall_sticky">
+    <div class="folio-wall_space">
+      <div class="folio-wall_stage" aria-hidden="true">
+        {rows.map((tiles) => <FolioRow tiles={tiles} />)}
+      </div>
+      <ColourLine />
+    </div>
+    <FolioCopy />
+  </div>
+</section>

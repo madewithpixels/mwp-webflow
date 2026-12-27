@@ -1,0 +1,44 @@
+/* Values copied from the live site's Webflow variables on 27 December 2026. */
+:root {
+  /* colours */
+  --raspberry: #e03a5c;
+  --coral: #f77a58;
+  --teal: #1c8675;
+  --slate: #223f45;
+  --offwhite: #e6e6e6;
+
+  /* type */
+  --brand: 'Apercu', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Source Serif 4', Georgia, serif;
+
+  /* spacing */
+  --section-padding: 7.5vw;
+  --screen: 100svh;
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --section-padding: 5vw;
+  }
+}
+
+/* tablets and phones: the full height, so nothing shows below the wall when the browser's toolbar slides away */
+@media (max-width: 991px) {
+  :root {
+    --screen: 100lvh;
+  }
+}
+
+/* Fonts load from the live site's own files. They are not copied here: Apercu is a paid font and this repo is public. */
+@font-face {
+  font-family: 'Apercu';
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://cdn.prod.website-files.com/683cced100c63d0f60a847a3/683cd03853773d9881c1cc2f_Apercu-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('https://cdn.prod.website-files.com/683cced100c63d0f60a847a3/fonts/6b17e7f3d80ac892cbc4d620-SourceSerif4-Variable.woff2') format('woff2');
+}

@@ -71,8 +71,19 @@
 .hero-strapline span {
   display: inline-block;
 }
+/* The dots are square: drawn over the text's middle dot, because the font has no square character. They take up no room, so the words stay put. */
 .hero-strapline b {
-  color: var(--offwhite);
+  color: transparent;
+}
+.hero-strapline b::before {
+  content: '';
+  display: inline-block;
+  width: round(0.2em, 1px);
+  aspect-ratio: 1;
+  margin-left: 0.065em;
+  margin-right: calc(-0.065em - round(0.2em, 1px));
+  vertical-align: 0.265em;
+  background: var(--offwhite);
 }
 .hero-strapline .is-coral { color: var(--coral); }
 .hero-strapline .is-teal { color: var(--teal); }

@@ -2,6 +2,18 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 23:18 — Claude with Michael — Evening's work live on www, nojs address working, and the terminal's black flash fixed on staging (R-055, R-235)
+
+- **Changed:** Michael, 23:07: "everything can go live - including updating the CF hosted version of noJS". Then: "coming from a privacy or estimate page back to home there's a black flash in Faulty Terminal just as it initialises before it draws anything"; "it happens when coming from project pages too"; "Doesn't happen at all in safari though!"
+- **Live on www, 23:08:** everything in the entries below, from 22:40 on. Pins: site.min.css `50f0fb9`, home.min.css `7a6f572`, site.min.js `b030261`, home.min.js `5739426`, arrive `3116061`, home-nojs `6ffd306`.
+- **C.V.:** stays a draft while Michael thinks about the copy (staging only). Claude took the draft setting for a leftover and published the page to www for about two minutes (23:11 to 23:13). It is a 404 there again and out of the sitemap.
+- **CSS-only page:** `css-only/` now has the quieter form outlines and the square dots. Uploaded through the Cloudflare dashboard (Pages, `madewithpixels-nojs`, production). **`nojs.madewithpixels.co.uk` works:** Active, with its certificate, and still kept out of search engines.
+- **Black flash, cause:** on windows above about 1.1 million pixels the terminal draws its first still frame below full size, then goes to full size when the heart animation starts. Resizing a canvas wipes it, and the next draw is a frame later.
+- **Black flash, fix:** `src/home/terminal-start-size.js` has the first frame drawn at full size, then puts the limit back once the animation has started. home.min.js `938bcfe`, **staging only**. The proper place is the faulty-terminal library (draw straight after a resize), for its next release; this file can go then.
+- **Checked how:** Chrome on the Mac, every frame recorded arriving on Home from a project page, Privacy and Estimate. www: one black frame. Staging: none at 2044, 1440, 820 and 393 wide. www: 44 sitemap pages answer and have the new styles, 40 of 40 project pages have the line. **Not checked:** the flash by eye on Michael's screen, Safari and Firefox after the fix, a real phone.
+- **Needs Michael:** look at the flash on staging, then say if it can go to www. The Cloudflare mirror of the site's own files (only used if jsDelivr is down) is behind: `git pull`, then `npx --yes wrangler@4 deploy`, in the repo folder.
+- **Rollback:** Home footer to `5739426`. For www, the pins in the 22:40 entry's rollback line.
+
 ## 27 December 2026, 23:04 — Claude with Michael — Quieter form outlines that light up on focus, "Hello." unclipped, square dots, on staging (R-055)
 
 - **Changed:** Michael: "i like these field 'outlines' but lets have a desaturated version that gets the bright highlight on focus - ideally with a nice spin animation for the colours"; "I've set these chars to mask in GSAP - find the custom code in /src that fixes the clipping and add this header"; "the dots should be square".

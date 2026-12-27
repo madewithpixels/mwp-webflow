@@ -1829,6 +1829,7 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **27 December 2026, 21:00:** on his iPhone he found six faults, plus HOW? and TECH missing. All worked on; not yet seen again on a real iPhone. He asked for it on Cloudflare, kept out of search engines: set up as `mwp-css-only`, waiting for him to run `npm run deploy` in `css-only`.
 **27 December 2026, 21:20:** he deployed it (workers.dev), then asked for a proper address: moved to Cloudflare Pages for `nojs.madewithpixels.co.uk`, setup not finished. Most of the motion is also in the live Home's no-JavaScript version now (`src/home-nojs/`), on staging only.
 **27 December 2026, 22:40:** Michael: "The glyphs should be less prominent as should the terminal itself". Terminal redrawn from his live panel's values; needs `npm run deploy`. The `nojs` address is waiting for LCN's nameservers to agree, then the certificate.
+**27 December 2026, 23:18:** `nojs.madewithpixels.co.uk` works, with its certificate. The page has the site's new form outlines and square strapline dots. The live Home's no-JavaScript motion is on www.
 
 ### R-236 · CSS Timeline: a Stacki app that shows scroll animation timings as draggable bars
 **State:** in progress (first version built) · **Evidence:** verified (local): driven in the real Stacki 1.4.35 desktop app on Linux, 27 December 2026 · **Acceptance:** pending

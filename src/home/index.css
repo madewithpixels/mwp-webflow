@@ -667,6 +667,10 @@
         margin-bottom: -12rem;
         border-bottom: 12rem solid var(--slate, #2b464e);
       }
+      /* the list's pull-up from src/perf-low plus the strip: the two negative margins merge, so the larger has to cover both */
+      html[data-lite] .lite-testi-list {
+        margin-top: calc(-100lvh - 12rem) !important;
+      }
     }
   }
   /* desktop: the estimate panel is a full screen wide in a 1200px column, so without its pin it hung off the right. Start it at the screen's edge

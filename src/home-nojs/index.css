@@ -248,6 +248,13 @@
       animation-range: contain calc(7.2 / 25.2 * 100%) contain calc(8.7 / 25.2 * 100%), contain calc(15.6 / 25.2 * 100%) contain calc(16.3 / 25.2 * 100%);
     }
 
+    /* the page's own line at the bottom of the screen: the wall has one while it is held */
+    .content-main > .seperator.is-position-sticky-bottom {
+      animation: nj-hidden 1ms;
+      animation-timeline: --nj-wall;
+      animation-range: contain 0% contain 100%;
+    }
+
     /* ---------- introduction: comes up over the wall, which is still held */
     .intro {
       min-height: 350svh;
@@ -312,13 +319,13 @@
 
   /* ---------- We Work With: desktops, and phones on their side */
   @media (scripting: none) and (prefers-reduced-motion: no-preference) and (min-width: 992px), (scripting: none) and (prefers-reduced-motion: no-preference) and (min-width: 480px) and (max-width: 767px) {
-    .about > div:has(> .about-section.top) {
+    .about > [data-mwp-sequence] {
       --nj-beats: 11.58;
 
       height: 1058svh;
       view-timeline: --nj-promise block;
     }
-    .about-section.top {
+    .about > [data-mwp-sequence] > .about-section.top {
       position: sticky;
       top: 0;
       height: 100svh;
@@ -332,7 +339,7 @@
       animation-range: cover calc(2.45 / 11.58 * 100%) cover calc(2.98 / 11.58 * 100%);
     }
     /* a sheet of colour sweeps in from the right, and brings the letters with it */
-    .ticker {
+    .about [data-mwp-sequence] .ticker {
       position: absolute;
       inset: 0;
       z-index: 2;
@@ -465,7 +472,7 @@
         grid-template-columns: repeat(3, min((100vw - 4 * min(2.4vw, 48px)) / 3, 600px));
         gap: min(2.4vw, 48px);
       }
-      .pricing-block {
+      .pricing .pricing-wrapper .pricing-block {
         padding: 3vw 2.4vw;
         background: none;
         filter: none;

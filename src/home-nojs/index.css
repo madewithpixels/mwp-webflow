@@ -103,8 +103,14 @@
       animation-range: normal, contain 20% contain 99%, contain 20% contain 21%;
     }
     .site-wrapper::after {
-      background-image: radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.14)),
+      background-image: radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.2)),
         repeating-linear-gradient(to bottom, rgb(43 70 78 / 0.75) 0 1px, transparent 1px 4px);
+    }
+
+    /* HOW? and TECH: a shade lighter than the terminal's slate, or they disappear into it */
+    .big-bg-header.ethos,
+    .big-bg-header.tech {
+      color: hsl(195 27% 28%);
     }
 
     /* ---------- hero: builds itself on the clock, clears as you scroll */

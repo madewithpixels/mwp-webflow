@@ -4,9 +4,9 @@
 
 ## 27 December 2026, 19:46 — Claude with Michael — No-JavaScript quote marks (R-055)
 
-- **Changed:** Michael: "No JS version - let's align the the left edge of the quote marks with the left edge of the T in testimonials". Done at every size, no-JavaScript version only; the text hasn't moved.
-- **Outputs:** `src/home/index.css`; Home head (home.min.css) at `19ddf74`. Published to staging only by Claude.
-- **Checked how:** published staging, Chrome on the Mac, 1400, 820, 760 and 390 wide: the mark is within 1px of the T. The normal version's marks haven't moved. Not checked: Safari.
+- **Changed:** Michael: "No JS version - let's align the the left edge of the quote marks with the left edge of the T in testimonials". First done by moving the marks only (`19ddf74`); then, on "shift the blockquotes across till the left edge of the quote mark aligns with the left edge of the T", the marks hang beside the text as before and the whole quote moves in. Every size, no-JavaScript version only.
+- **Outputs:** `src/home/index.css`; Home head (home.min.css) at `ef1ed5d`. Published to staging only by Claude.
+- **Checked how:** published staging, Chrome on the Mac, 1988, 1400, 820, 760 and 390 wide: all ten marks within 1px of the T, no sideways scroll. Not checked: Safari.
 - **Rollback:** Home head (home.min.css) back to `8b26c21`.
 
 ## 27 December 2026, 19:43 — Claude with Michael — Second round on the reduced motion, lite and no-JavaScript versions (R-055)

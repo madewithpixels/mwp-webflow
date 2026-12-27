@@ -2,6 +2,24 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 22:40 — Claude with Michael — Contact in place under Testimonials, C.V. page, tablet fixes, and two experiments, on staging (R-055, R-235)
+
+- **Changed:** Michael sent six jobs at 22:03 and two more at 22:16, quoted in the project note `claude/six-jobs-2026-12-27.md`.
+- **Testimonials to Contact (tablets and phones):** `src/home/contact-under.js`. Contact waits in place, the wall scrolls off it, and "Hello" ripples in as the wall's edge passes. Page length unchanged; menu links land right. Off with reduced motion and in lite. Desktop unchanged.
+- **Empty "We're focussed on" box (tablets):** two animations both set its opacity, so it jumped to visible whenever the page re-measured above it. In "About Section Bottom Tablet" the fade-out is now on its parent.
+- **Found on the way:** on tablets, any re-measure after loading made everything after About fire 3,975px early. `scroll-order-and-menu-jump.js` now has the animations measured in page order. Nothing moves on desktop (19 of 19 the same).
+- **Hero, phones and tablets:** "Scroll" leaves with the logo ("Hero Fade Out Tablet"). Sideways phones: the headline is 44px from the left and from the bottom (`hero-panel_sticky`, Mobile landscape, bottom padding).
+- **Farmer Norton, experiment:** the three-colour line at the foot of the page (`data-mwp-page-line`, existing classes). The wipe between projects leaves it where it is. The next page has no line yet, so it fades at the end of the wipe.
+- **Menu as a circle, experiment:** not built in. `https://madewithpixels-dev.webflow.io/?circle` switches it on for the visit, `?circle=0` off. `src/menu-circle/`, staging only. It follows the existing "Menu Wipe" interaction, so its timings still count.
+- **Quieter terminal without JavaScript:** redrawn from the live panel's values (density 0.19, colour strength 0.46, slower). Contrast was about seven times the live one's. Also in `css-only/`, which needs `npm run deploy`.
+- **C.V. page:** `/cv`, a copy of the Privacy policy page with the text from the old site. Not in the menu. Spelling fixed; "for this site" is now "for my previous site".
+- **Pins:** site.min.css, arrive, home.min.css and home.min.js at `3116061`; site.min.js at `1477ec7`; home-nojs at `6ffd306`.
+- **Published:** staging only, by Claude. Not on www.
+- **Checked how:** staging in Chrome on the Mac at 820 x 1060, 393 x 743, 734 x 393 and 1400 x 800. The page wipe was frozen at six moments and measured. **Not checked:** a real phone or tablet, Safari, Firefox.
+- **nojs.madewithpixels.co.uk:** not live. Cloudflare accepts the DNS record, but the certificate check was told the address doesn't exist, because one of LCN's nameservers still had the 26 December copy. Removed and added again at 22:26 with Michael's yes; same result. It needs time. `madewithpixels-nojs.pages.dev` works.
+- **Needs Michael:** try it on his phone and a tablet, say yes or no to the line and the circle, read the C.V., then publish to www.
+- **Rollback:** pins back to `a51710f`, `d03d92e`, `c55a2b3` (both), `9fe8658` and `19d21ac` (copies in `snapshots/2026-12-27-before-six-jobs/`); for the interactions and pages, his 21:05 Webflow backup.
+
 ## 27 December 2026, 21:20 — Claude with Michael — Home without JavaScript now has the scroll animation, on staging (R-055, R-235)
 
 - **Changed:** Michael: "Cloudflare deployment - on a suitable URL for my social campaign post. Then let's bring what we can from this into the noJS version on the live site". He backed Webflow up first.

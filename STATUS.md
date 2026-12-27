@@ -9,7 +9,8 @@
 - **Published:** staging by Claude; **live on www since 23:50**, both pins together. Michael, 23:50: "let's merge everything and get that live".
 - **Merged:** `fix/resize-no-black` into `game/roadmap-v2` (with Michael's OST files, `7a9ce68`), and that into `main` ("the game branch can come into main too"). Both are at `50b7138`. The built files are the same as the live pin's, so the pin stays at `955006a`.
 - **Checked how:** Chrome on the Mac, 1988 x 1069, every frame read. Arriving on Home from a project page and from Estimate: no black frames (www with the workaround switched off: one). Page width changed step by step, 43 sizes: none (www: 82 black in 93 size changes). The "Thanks" text on /contact-success shows and the game opens to its title screen. www after publishing, from a project page: no black frames. **Not checked:** Safari, Firefox, phones, a real window-edge drag, playing the game.
-- **Needs Michael:** look at www Home in Safari.
+- **Michael's checks:** "checks done" (Michael, 23:53), after being asked to look at Safari and phones. He reported no problems.
+- **Needs Michael:** nothing for this fix.
 - **Rollback:** Home footer to `938bcfe`; Site footer to `c3a06a5b6b64dffade1d662ac8cbfb26457606fb` with `sha384-dfYF1jzRAaPiRQoOwFO2QsoWpZKQJEO6lw6rZ/VECzD20T7ofYCNitKTdQbmisLH`.
 
 ## 27 December 2026, 23:18 — Claude with Michael — Evening's work live on www, nojs address working, and the terminal's black flash fixed (R-055, R-235)

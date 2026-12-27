@@ -2,11 +2,11 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
-## 27 December 2026, 19:46 — Claude with Michael — No-JavaScript quote marks (R-055)
+## 27 December 2026, 19:46 — Claude with Michael — Quote marks, no JavaScript and reduced motion (R-055)
 
-- **Changed:** Michael: "No JS version - let's align the the left edge of the quote marks with the left edge of the T in testimonials". First done by moving the marks only (`19ddf74`); then, on "shift the blockquotes across till the left edge of the quote mark aligns with the left edge of the T", the marks hang beside the text as before and the whole quote moves in. Every size, no-JavaScript version only.
-- **Outputs:** `src/home/index.css`; Home head (home.min.css) at `ef1ed5d`. Published to staging only by Claude.
-- **Checked how:** published staging, Chrome on the Mac, 1988, 1400, 820, 760 and 390 wide: all ten marks within 1px of the T, no sideways scroll. Not checked: Safari.
+- **Changed:** Michael: "No JS version - let's align the the left edge of the quote marks with the left edge of the T in testimonials". First done by moving the marks only (`19ddf74`); then, on "shift the blockquotes across till the left edge of the quote mark aligns with the left edge of the T", the marks hang beside the text as before and the whole quote moves in. Every size. Then, on his "yes", the same in the reduced motion version; one shared rule. Lite and the normal version are unchanged.
+- **Outputs:** `src/home/index.css`; Home head (home.min.css) at `bd916d8`. Published to staging only by Claude.
+- **Checked how:** published staging, Chrome on the Mac, 1988, 1400, 820, 760 and 390 wide: all ten marks within 1px of the T, no sideways scroll, in both versions (reduced motion simulated). Not checked: Safari.
 - **Rollback:** Home head (home.min.css) back to `8b26c21`.
 
 ## 27 December 2026, 19:43 — Claude with Michael — Second round on the reduced motion, lite and no-JavaScript versions (R-055)

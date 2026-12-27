@@ -8,7 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && npx --yes wrangler@4 deploy",
+    "deploy": "astro build && CLOUDFLARE_ACCOUNT_ID=869e7e408b10dce7ee9620c38abbc315 npx --yes wrangler@4 pages deploy --branch main --commit-dirty=true",
     "test": "node --test tools/timeline-css.test.mjs"
   },
   "dependencies": {

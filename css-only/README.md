@@ -16,13 +16,17 @@ While you work, Astro adds a small script that reloads the page when a file chan
 
 ## Put it online
 
-It has an address of its own on Cloudflare, separate from the live site and from the mirror of its code: `https://mwp-css-only.madewithpixels.workers.dev`. Nothing publishes it automatically.
+It lives at `https://nojs.madewithpixels.co.uk`, on Cloudflare Pages, in a project called `madewithpixels-nojs`. That is separate from the live site and from the mirror of its code. Nothing publishes it automatically.
 
 1. In Terminal, go to this folder inside the repo: `cd css-only`
 2. `npm run deploy`. It builds the page and uploads it.
 3. If it asks you to log in: `npx wrangler login`, then step 2 again.
 
+The domain's DNS is at LCN: a CNAME record sends `nojs` to `madewithpixels-nojs.pages.dev`. It is Pages and not a Worker because a Worker can only use a domain whose DNS is at Cloudflare.
+
 `public/_headers` tells search engines not to index it. Don't also block it with a robots.txt: a search engine that can't open the page never sees that instruction. The address is still public, so anyone who has it can open it.
+
+`public/share.jpg` and the tags in `src/layouts/Layout.astro` are what a shared link shows.
 
 ## Open it in Stacki
 

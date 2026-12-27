@@ -630,18 +630,9 @@
 
 /* Lite hero (24 Dec 2026; was in src/perf-low, and dead since the hero redesign renamed .hero-container). Lite has no scroll animation, so MWPPerf
    fades .hero-content-wrapper out as the Folio wall comes up, sets --lite-p (0 to 1) on it over the scroll before that, and data-lite-past on <html> once the wall has covered the hero. */
-  /* tablets and phones: the logo hands over to the H1 lines (Hero Fade Out Tablet) */
+  /* tablets and phones: the logo fades out as the H1 panel arrives (Hero Fade Out Tablet). The H1 lines are in .hero-panel now, always visible, so they need no rule here. */
   @media (max-width: 991px) {
     html[data-lite] .hero-content-wrapper .logo-wrapper { opacity: clamp(0, calc(1 - var(--lite-p, 0) / 0.25), 1) !important; }
-    html[data-lite] .hero-content-wrapper .h1-line-01 { opacity: clamp(0, calc((var(--lite-p, 0) - 0.2) / 0.2), 1) !important; }
-    html[data-lite] .hero-content-wrapper .h1-line-02 { opacity: clamp(0, calc((var(--lite-p, 0) - 0.3) / 0.2), 1) !important; }
-    html[data-lite] .hero-content-wrapper .h1-line-03 { opacity: clamp(0, calc((var(--lite-p, 0) - 0.4) / 0.2), 1) !important; }
-  }
-  @media (max-width: 991px) and (prefers-reduced-motion: reduce) {
-    html[data-lite] .hero-content-wrapper .logo-wrapper { opacity: 0 !important; }
-    html[data-lite] .hero-content-wrapper .h1-line-01,
-    html[data-lite] .hero-content-wrapper .h1-line-02,
-    html[data-lite] .hero-content-wrapper .h1-line-03 { opacity: 1 !important; }
   }
   /* desktop and landscape phones: the nav goes to its left position */
   @media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
@@ -663,11 +654,14 @@
     opacity: 1 !important;
     transform: none !important;
   }
-  /* desktop: the estimate panel is wider than the column it sits in once it isn't pinned, so centre it (it hung 100px off the right) */
+  /* desktop: the estimate panel is a full screen wide in a 1200px column, so without its pin it hung off the right. Start it at the screen's edge
+     (with left, not translate: GSAP folds translate into its own transform and moves it twice). The clip loses the scrollbar's width of overhang. */
   @media (min-width: 992px) {
+    html[data-lite] .pricing {
+      overflow-x: clip;
+    }
     html[data-lite] .pricing-cta {
-      left: 50% !important;
-      translate: -50% 0 !important;
+      left: calc(50% - 50vw) !important;
     }
   }
   /* portrait phones: the cards run down the page. Webflow's sticky stack brought the green card back after the estimate panel (pricing-stack-phone.js is off in lite) */

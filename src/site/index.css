@@ -910,12 +910,14 @@ html[data-wf-page='6b1ffc35eac86d0e22ce88fc'] [data-faulty-terminal] {
     font-size: 1rem;
   }
   .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_primary {
-    padding-block: 0.75rem !important;
-    gap: 0.5rem;
+    padding-block: 0.5rem !important;
+    gap: 0.25rem;
   }
 }
 
-/* Lite: the "View the full version" button sits above the Instant Estimate's bottom bar (73px), not over its Next button */
-html[data-wf-page='6a36e521f139279efd8a6a96'] .mwp-full {
-  bottom: calc(73px + 12px + env(safe-area-inset-bottom, 0px));
+/* Lite: the "View the full version" button sits above the Instant Estimate's bottom bar (73px, tablets and phones), not over its Next button */
+@media (max-width: 991px) {
+  html[data-wf-page='6a36e521f139279efd8a6a96'] .mwp-full {
+    bottom: calc(73px + 12px + env(safe-area-inset-bottom, 0px));
+  }
 }

@@ -890,7 +890,8 @@
       position: relative;
     }
     .folio-wall {
-      height: 100svh;
+      height: auto; /* one screen, taller only if the copy needs it */
+      min-height: 100svh;
       overflow: hidden;
       background-color: var(--slate, #2b464e);
     }
@@ -905,7 +906,8 @@
     }
     .folio-wall_sticky {
       position: relative;
-      height: 100%;
+      height: auto;
+      min-height: 100svh;
       overflow: hidden;
       display: block;
     }
@@ -939,13 +941,17 @@
       flex: none;
       box-shadow: 0 0.4svh 1svh rgba(0, 0, 0, 0.25);
     }
+    /* the copy starts below the pictures (their bottom edge is at 42.5svh: -13.5 + two overlaps of 14 + a row of 28), so wide windows can't run the heading into them */
     .folio-wall_text {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      inset: auto;
+      box-sizing: border-box;
+      height: auto;
+      min-height: 100svh;
       display: grid;
       align-items: end;
       justify-items: start;
-      padding: 0 6vw 8svh;
+      padding: calc(42.5svh + 2rem) 6vw 8svh;
     }
     .folio-wall-strapline {
       margin-top: 0.75rem;

@@ -2,6 +2,17 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 18:03 — Claude with Michael — CSS Timeline, a first version of the animation tool (R-236)
+
+- **Changed:** Michael: "terminal is close enough for now - happy to move forward with your recommendation." New Stacki app, CSS Timeline, inside `css-only/`: the folio wall's timings as bars to drag, with scrub, play, eases and undo. It edits the CSS file directly.
+- **Also changed:** the timings in `folio-wall-timeline.css` were renamed to a pattern the app can read, and the eases moved to `eases.css`. Webflow, the site, `src/` and `dist/` not touched.
+- **Outputs:** `css-only/.stacki/apps/css-timeline/`, `css-only/src/styles/eases.css`, `css-only/tools/timeline-css.test.mjs`, README section, R-236 in the ROADMAP.
+- **Checked how:** the real Stacki 1.4.35 desktop app on Linux, driven by a script: scrub, play, drag, resize, one row and all rows, eases, typed and refused values, arrow keys, zoom, undo, edits made outside the app, desktop and phone sizes, and the view with every size. After each change the CSS file was read back, and the page's position where it applied. After the renaming the wall still matches GSAP at 169 scroll positions, within 0.3%. `npm test`: 7 of 7.
+- **Not checked:** Stacki on a Mac, Safari, Firefox, a real phone.
+- **Needs Michael:** `git pull`, open `css-only` in Stacki, try the app, and say what's missing.
+- **Next useful action:** adding a new movement from the panel, or the next Home section.
+- **Rollback:** delete `css-only/.stacki/apps/css-timeline/` to remove only the app. To undo the renaming as well, revert the R-236 commit.
+
 ## 27 December 2026, 17:15 — Claude with Michael — CSS-only test page started (R-235)
 
 - **Changed:** Michael: "Lets have it in the repo. I'd be interested in having it setup in Stacki too". New folder `css-only/`: an Astro project with the folio wall and a terminal behind it, and no JavaScript. Timings copied from the "Folio Wall" interaction. Webflow was only read; nothing on the site, in `src/` or in `dist/` changed.

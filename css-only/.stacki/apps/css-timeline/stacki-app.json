@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 1,
+  "id": "css-timeline",
+  "name": "CSS Timeline",
+  "version": "0.1.0",
+  "description": "Drag scroll animations along a timeline. Reads and writes the timings in your stylesheet; no JavaScript in the page.",
+  "icon": "icon.svg",
+  "entry": "index.html",
+  "window": { "mode": "popup", "width": 1080, "height": 470 },
+  "author": { "github": "madewithpixels" }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>CSS Timeline</title>
+    <link rel="stylesheet" href="__stacki/ui.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script src="stacki-sdk.js"></script>
+    <script src="__stacki/ui.js"></script>
+  </head>
+  <body>
+    <div class="bar">
+      <stacki-button id="play" variant="primary">Play</stacki-button>
+      <stacki-dropdown id="speed" value="16" label="Play time">
+        <option value="8">8 seconds</option>
+        <option value="16">16 seconds</option>
+        <option value="30">30 seconds</option>
+        <option value="60">60 seconds</option>
+      </stacki-dropdown>
+      <output id="time" class="time">0.00</output>
+      <span id="total" class="faint"></span>
+      <stacki-dropdown id="which" label="Timeline" hidden></stacki-dropdown>
+      <span class="grow"></span>
+      <label class="field" id="scroll-field" hidden>Scroll length <stacki-input id="scroll-length" label="Scroll length"></stacki-input></label>
+      <stacki-tabs id="zoom" value="1" label="Zoom">
+        <button value="1">Fit</button>
+        <button value="2">2×</button>
+        <button value="4">4×</button>
+      </stacki-tabs>
+    </div>
+    <div id="note" class="note" role="status" hidden></div>
+    <div class="stage" id="stage">
+      <div class="names" id="names"></div>
+      <div class="scroller" id="scroller">
+        <div class="lanes" id="lanes">
+          <div class="ruler" id="ruler"></div>
+          <div class="playhead" id="playhead" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="inspector" id="inspector"></div>
+    <script src="timeline-css.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -63,7 +63,7 @@
 | 3 | Phone and tablet | R-039–R-045, R-093, R-113, R-114, R-121, R-122, R-125–R-131, R-136–R-141, R-148, R-149, R-154, R-156–R-163, R-167, R-168, R-175–R-178, R-197, R-198, R-200, R-201, R-203–R-205, R-209, R-215–R-217 |
 | 4 | Estimate page | R-046–R-051, R-106–R-111, R-115, R-116, R-124, R-142, R-171–R-174, R-199 |
 | 5 | Launch prep and launch | R-052–R-063, R-102, R-123, R-143, R-144, R-192–R-194, R-196, R-206, R-231 |
-| 6 | After launch (your Phase 2) | R-064–R-073, R-100, R-228, R-232–R-235 |
+| 6 | After launch (your Phase 2) | R-064–R-073, R-100, R-228, R-232–R-236 |
 | 7 | SmashBurger, once it's finished | R-030, R-077, R-078 |
 | — | Already built | R-001–R-028 |
 
@@ -1822,7 +1822,18 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Where:** `css-only/` (its `README.md` says how to run it). Not loaded by Webflow and not part of `npm run ship`.
 **Done when:** (first test) Michael has tried the folio wall in Safari, Chrome and Firefox and says whether to carry on; (later) the other Home sections are built the same way.
 **Not checked:** Safari, Firefox, a real phone, the real screenshots and fonts (the test browser can't reach them), smoothness.
-**Later, separate:** the animation tool. Stacki's Style panel skips `@keyframes`, and its Apps can read and write project files, so a Stacki App that edits the timings in `folio-wall-timeline.css` is a natural first version. Not started.
+**Later, separate:** the animation tool. Stacki's Style panel skips `@keyframes`, and its Apps can read and write project files, so a Stacki App that edits the timings in `folio-wall-timeline.css` is a natural first version. Now R-236.
+**27 December 2026:** Michael on the terminal: "terminal is close enough for now - happy to move forward with your recommendation" (the timeline app, before more Home sections).
+
+### R-236 · CSS Timeline: a Stacki app that shows scroll animation timings as draggable bars
+**State:** in progress (first version built) · **Evidence:** verified (local): driven in the real Stacki 1.4.35 desktop app on Linux, 27 December 2026 · **Acceptance:** pending
+**From:** Michael, 27 December 2026: "I also want to start developing a webflow/GSAP animation Ui tool for purely CSS driven animations (maybe even a webflow app eventually)."
+**Where:** `css-only/.stacki/apps/css-timeline/`. How to use it, and the naming pattern it reads, are in `css-only/README.md`.
+**Does:** scrub, play, move, resize, move rows alone or together, eases, staggers, typed values, scroll length, undo. Edits the CSS file itself.
+**Doesn't yet:** add or delete a movement, or edit what a movement does (its keyframes) beyond the values named in the CSS.
+**Done when:** (first version) Michael has opened it on his Mac, changed the wall's timing with it, and says what's missing.
+**Not checked:** Stacki on a Mac.
+**Later:** adding movements from the panel; a Webflow version. The part that reads and writes CSS (`timeline-css.js`) has no Stacki code in it, so it can be reused.
 
 ## Phase 7 · SmashBurger, once it's finished
 *Michael, 24 October 2026: complete the site as far as possible, then finish SmashBurger, then bring its release in.*

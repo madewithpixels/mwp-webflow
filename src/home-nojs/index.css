@@ -1,0 +1,724 @@
+/* Home without JavaScript: the scroll animation, in CSS alone. Ported from css-only/ on 27 December 2026.
+   Home's head loads this inside <noscript>, so visitors with JavaScript never download it. It comes after home.min.css, whose own
+   "scripting: none" rules are the still version of the page: browsers that can't tie an animation to the scroll, and visitors who ask for
+   reduced motion, keep that.
+
+   Timings are in beats, as in css-only/ (its README explains the names). On the folio wall and the testimonials a beat is one unit of the
+   Webflow timeline; elsewhere it is one screen of scrolling. Each line like this turns beats into a stretch of the scroll:
+
+       animation-range: contain calc(start / beats) contain calc(end / beats)
+
+   Without a script nothing can be split into letters or words, so headings arrive whole. */
+@import './eases.css';
+
+/* how far something has got, 0 to 1. Registered as numbers so they can be animated */
+@property --nj-fold { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --nj-ride { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --nj-parted { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --nj-drop { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --nj-form { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --nj-sink { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+@keyframes nj-in { from { opacity: 0; } }
+@keyframes nj-out { to { opacity: 0; } }
+@keyframes nj-gone { to { visibility: hidden; } }
+@keyframes nj-hidden { from, to { visibility: hidden; } }
+@keyframes nj-rise { from { opacity: 0; translate: 0 20%; } }
+@keyframes nj-fall { from { opacity: 0; translate: 0 -100%; } }
+@keyframes nj-from-right { from { opacity: 0; translate: 50%; } }
+@keyframes nj-up-out { to { opacity: 0; translate: 0 -100%; } }
+@keyframes nj-pop { from { scale: 0; } }
+@keyframes nj-terminal { to { background-position-y: -38400px; } }
+@keyframes nj-terminal-quiet { to { opacity: 0.18; } }
+@keyframes nj-camera-in { from { scale: 0.55; rotate: -12deg; } }
+@keyframes nj-camera-out { to { scale: 1.6; rotate: 12deg; } }
+@keyframes nj-fold { to { --nj-fold: 1; } }
+@keyframes nj-unfold { to { --nj-fold: 0; } }
+@keyframes nj-ride { to { --nj-ride: 1; } }
+@keyframes nj-drop-line { to { --nj-ride: 0; } }
+@keyframes nj-drift { to { transform: translateX(var(--nj-drift)); } }
+@keyframes nj-tile { from { opacity: 0; transform: translateY(5%); } }
+/* text that fills in from the top: a soft edge travels down it */
+@keyframes nj-reveal { from { mask-position: 0 100%; } to { mask-position: 0 0; } }
+@keyframes nj-sweep-in { from { mask-position: 0 0; } to { mask-position: 100% 0; } }
+@keyframes nj-pass { from { translate: calc(50% + 50vw); } to { translate: calc(-50% - 50vw); } }
+@keyframes nj-pass-sheet { from { translate: -50vw; } to { translate: calc(-100% + 50vw); } }
+@keyframes nj-light { from { color: #22444d; } to { color: var(--raspberry, #e03a5c); } }
+@keyframes nj-row { from { translate: calc(var(--nj-drift) * -1); } to { translate: var(--nj-drift); } }
+@keyframes nj-block-drop { to { --nj-drop: 1; } }
+@keyframes nj-block-form { to { --nj-form: 1; } }
+@keyframes nj-block-widen { from { --nj-form: 1; } to { --nj-form: 0; } }
+@keyframes nj-block-sink { to { --nj-sink: 1; } }
+@keyframes nj-line-in { from { opacity: 0; translate: 0 12px; } }
+@keyframes nj-line-out { to { opacity: 0; translate: 0 12px; } }
+@keyframes nj-shown { from { visibility: hidden; } }
+@keyframes nj-part { to { --nj-parted: 1; } }
+@keyframes nj-close { to { --nj-parted: 0; } }
+@keyframes nj-straighten { from { rotate: -20deg; scale: 1.45; } }
+@keyframes nj-lean { to { rotate: 20deg; scale: 1.45; } }
+@keyframes nj-slide { from { transform: translateX(var(--nj-1)); } to { transform: translateX(var(--nj-2)); } }
+@keyframes nj-slide-on { to { transform: translateX(var(--nj-3)); } }
+@keyframes nj-quote-in { from { opacity: 0; translate: 110%; } to { translate: 2.5%; } }
+@keyframes nj-quote-drift { to { translate: -2.5%; } }
+@keyframes nj-quote-out { to { opacity: 0; translate: -115%; } }
+
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (scripting: none) and (prefers-reduced-motion: no-preference) {
+    .site-wrapper {
+      --sp: var(--_structure---section-padding, 5vw);
+      --nj-screen: 100svh;
+      --nj-line: 8.4px; /* the three-colour line, with its 1px edges */
+
+      isolation: isolate;
+      timeline-scope: --nj-wall;
+    }
+    .content-main {
+      timeline-scope: --nj-contact;
+    }
+    .about {
+      timeline-scope: --nj-pricing;
+    }
+    @media (max-width: 991px) {
+      .site-wrapper {
+        --nj-screen: 100lvh;
+      }
+    }
+
+    /* ---------- the terminal, behind everything: one small looping image, drawn by css-only/tools/make-terminal-field.py */
+    .site-wrapper::before,
+    .site-wrapper::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .site-wrapper::before {
+      background: url('https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@72b2a71/css-only/public/terminal-field.webp') 0 0 / 1536px 38400px;
+      image-rendering: pixelated;
+      opacity: 0.55;
+      animation: nj-terminal 6s steps(40) infinite, nj-hidden 1ms, nj-terminal-quiet 1ms forwards;
+      animation-timeline: auto, --nj-wall, --nj-wall; /* not drawn while the wall covers it, then fainter behind the text that follows */
+      animation-range: normal, contain 20% contain 99%, contain 20% contain 21%;
+    }
+    .site-wrapper::after {
+      background-image: radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.22)),
+        repeating-linear-gradient(to bottom, rgb(43 70 78 / 0.75) 0 1px, transparent 1px 4px);
+    }
+
+    /* ---------- hero: builds itself on the clock, clears as you scroll */
+    .hero {
+      background: none;
+    }
+    .mwp-logo .pixel-3d {
+      --nj-wait: 0.1s;
+      animation: nj-pop 0.45s var(--ease-back-out) var(--nj-wait) both;
+    }
+    .mwp-logo .pixel-3d:nth-child(3n) { --nj-wait: 0.3s; }
+    .mwp-logo .pixel-3d:nth-child(5n + 2) { --nj-wait: 0.5s; }
+    .mwp-logo .pixel-3d:nth-child(7n + 1) { --nj-wait: 0.2s; }
+    .mwp-logo .pixel-3d:nth-child(4n + 3) { --nj-wait: 0.4s; }
+    .hero-wordmark {
+      animation: nj-in 0.6s 0.7s both;
+    }
+    .hero-strapline {
+      animation: nj-rise 0.4s 1.1s both;
+    }
+    .hero-content-wrapper {
+      animation: nj-out 1ms var(--ease-power1-in-out) forwards;
+      animation-timeline: view();
+      animation-range: exit 15% exit 75%;
+    }
+
+    /* ---------- folio wall: 25.2 beats, one screen held still */
+    .folio-wall {
+      --nj-beats: 25.2;
+      --nj-tile: max(24svh, 14vw);
+      --nj-gap: calc(var(--sp) + 0.9rem); /* above the heading and below the strapline */
+      --nj-heading: clamp(3rem, 6.3vw, 5.6rem);
+      --nj-copy: calc(3 * 0.95 * var(--nj-heading) + 1rem + 3 * 1.35 * 1.5rem + 0.25rem); /* how tall the copy is: 3 lines, then 3 */
+      --nj-bar: 0px;
+      --nj-edge: calc(var(--nj-screen) - var(--nj-bar) - 2 * var(--nj-gap) - var(--nj-copy) - var(--nj-line)); /* the folded wall's bottom edge */
+      --nj-peek: max(0px, (var(--nj-edge) - var(--nj-tile)) / 4); /* how much of each row shows above the one in front */
+      --fw-step: calc(var(--nj-tile) + 0.5rem);
+
+      height: 1370svh;
+      background: none;
+      overflow: visible;
+      view-timeline: --nj-wall block;
+    }
+    .folio-wall-blanker {
+      display: block;
+      animation: nj-in 1ms var(--ease-power1-in-out) both;
+      animation-timeline: --nj-wall;
+      animation-range: contain calc(1 / 25.2 * 100%) contain calc(2.48 / 25.2 * 100%);
+    }
+    .folio-wall_sticky {
+      position: sticky;
+      top: 0;
+      display: flex;
+      height: var(--nj-screen);
+      min-height: 0;
+    }
+    .folio-wall_stage {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: auto;
+      row-gap: 0.5rem;
+      animation: nj-camera-in 1ms var(--ease-power2-in-out) both, nj-camera-out 1ms var(--ease-power2-in-out) forwards;
+      animation-timeline: --nj-wall;
+      animation-range: contain 0% contain calc(5 / 25.2 * 100%), contain calc(15.08 / 25.2 * 100%) contain 100%;
+    }
+    .folio-wall_row,
+    .folio-wall_row:nth-child(n + 4) {
+      display: flex;
+      height: auto;
+      column-gap: 0.5rem;
+      animation: nj-drift 1ms linear both;
+      animation-timeline: --nj-wall;
+      animation-range: contain 0% contain 100%;
+    }
+    .folio-wall_row + .folio-wall_row {
+      margin-top: 0;
+    }
+    .folio-wall_row:nth-child(1) { --nj-drift: 26.8%; }
+    .folio-wall_row:nth-child(2) { --nj-drift: 21.9%; }
+    .folio-wall_row:nth-child(3) { --nj-drift: -31.7%; --nj-place: -2; --nj-behind: 4; --nj-depth: 0.02; --nj-tiles: 2.58; --nj-at: 5.2; --nj-back: 15.32; z-index: 2; }
+    .folio-wall_row:nth-child(4) { --nj-drift: 17%; --nj-place: -1; --nj-behind: 3; --nj-depth: 0.07; --nj-tiles: 2.15; --nj-at: 5.28; --nj-back: 15.2; z-index: 3; }
+    .folio-wall_row:nth-child(5) { --nj-drift: -29.2%; --nj-place: 0; --nj-behind: 2; --nj-depth: 0.14; --nj-tiles: 1.72; --nj-at: 5.36; --nj-back: 15.08; z-index: 4; }
+    .folio-wall_row:nth-child(6) { --nj-drift: 24.3%; --nj-place: 1; --nj-behind: 1; --nj-depth: 0.24; --nj-tiles: 1.29; --nj-at: 5.44; --nj-back: 15.2; z-index: 5; }
+    .folio-wall_row:nth-child(7) { --nj-drift: -31.7%; --nj-place: 2; --nj-behind: 0; --nj-depth: 1; --nj-tiles: 0.86; --nj-at: 5.52; --nj-back: 15.32; z-index: 6; }
+    .folio-wall_row:nth-child(8) { --nj-drift: 19.5%; --nj-tiles: 0.43; }
+    .folio-wall_row:nth-child(9) { --nj-drift: -26.8%; --nj-tiles: 0; }
+    .folio-wall_row:nth-child(n + 3):nth-child(-n + 7) {
+      translate: 0 calc(var(--nj-fold) * (var(--nj-edge) - var(--nj-screen) / 2 - 50% - var(--nj-behind) * var(--nj-peek) - var(--nj-place) * (100% + 0.5rem))) !important;
+      animation: nj-fold 1ms var(--ease-power2-in-out) both, nj-unfold 1ms var(--ease-power2-in-out) forwards, nj-drift 1ms linear both;
+      animation-timeline: --nj-wall;
+      animation-range: contain calc(var(--nj-at) / 25.2 * 100%) contain calc((var(--nj-at) + 1.7) / 25.2 * 100%),
+        contain calc(var(--nj-back) / 25.2 * 100%) contain calc((var(--nj-back) + 2) / 25.2 * 100%), contain 0% contain 100%;
+    }
+    .folio-wall_row:nth-child(n + 3):nth-child(-n + 7) .folio-wall_img {
+      opacity: calc(1 - clamp(0, (var(--nj-fold) - 0.75) * 4, 1) * (1 - var(--nj-depth))) !important;
+    }
+    .folio-wall_tile {
+      width: var(--nj-tile);
+      height: auto;
+      box-shadow: none;
+      animation: nj-tile 1ms var(--ease-power3-in-out) both;
+      animation-timeline: --nj-wall;
+      animation-range: contain calc((var(--nj-tiles, 0) + var(--nj-turn, 0) * 0.06) / 25.2 * 100%) contain calc((var(--nj-tiles, 0) + var(--nj-turn, 0) * 0.06 + 0.6) / 25.2 * 100%);
+    }
+    @supports (z-index: sibling-index()) {
+      .folio-wall_tile {
+        --nj-turn: calc(sibling-count() - sibling-index());
+      }
+    }
+    /* the colour line rides the front row, but never leaves the bottom of the screen */
+    .folio-wall_sticky > .seperator {
+      --nj-flat: calc(var(--nj-screen) / 2 + 2.5 * var(--nj-tile) + 1rem);
+
+      top: 0;
+      visibility: visible;
+      translate: 0 min(var(--nj-screen) - var(--nj-line), var(--nj-flat) + var(--nj-ride) * (var(--nj-edge) - var(--nj-flat)));
+      animation: nj-ride 1ms var(--ease-power2-in-out) both, nj-drop-line 1ms var(--ease-power2-in-out) forwards;
+      animation-timeline: --nj-wall;
+      animation-range: contain calc(5.52 / 25.2 * 100%) contain calc(7.22 / 25.2 * 100%), contain calc(15.32 / 25.2 * 100%) contain calc(17.32 / 25.2 * 100%);
+    }
+    .folio-wall_text {
+      position: absolute;
+      inset: 0;
+      height: var(--nj-screen);
+      min-height: 0;
+      padding: 0 var(--sp) calc(var(--nj-gap) + var(--nj-bar));
+    }
+    .folio-wall_header-wrapper {
+      margin-bottom: 0;
+    }
+    .folio-wall-strapline {
+      margin-top: 0;
+    }
+    .folio-wall-heading,
+    .folio-wall-strapline {
+      animation: nj-in 1ms var(--ease-power3-in-out) both, nj-out 1ms var(--ease-power2-in-out) forwards;
+      animation-timeline: --nj-wall;
+      animation-range: contain calc(6.02 / 25.2 * 100%) contain calc(8.6 / 25.2 * 100%), contain calc(14.98 / 25.2 * 100%) contain calc(15.8 / 25.2 * 100%);
+    }
+    .folio-wall-strapline {
+      animation-range: contain calc(7.2 / 25.2 * 100%) contain calc(8.7 / 25.2 * 100%), contain calc(15.6 / 25.2 * 100%) contain calc(16.3 / 25.2 * 100%);
+    }
+
+    @media (min-width: 1920px) {
+      .folio-wall {
+        --nj-gap: calc(var(--sp) / 1.5 + 0.9rem);
+        --nj-copy: calc(3 * 0.95 * var(--nj-heading) + 1rem + 3 * 1.35 * 2rem + 0.25rem);
+      }
+    }
+    @media (max-width: 991px) {
+      .folio-wall {
+        --nj-copy: calc(3 * 0.95 * var(--nj-heading) + 1rem + 3 * 1.35 * 1.25rem + 0.25rem);
+        --nj-bar: calc(100lvh - 100svh); /* the browser's toolbar */
+
+        margin-top: 0;
+      }
+    }
+    @media (min-width: 480px) and (max-width: 767px) {
+      .folio-wall {
+        --nj-copy: calc(6.5vw + 1.8rem); /* one line each */
+      }
+      .folio-wall_text {
+        padding-inline: calc(var(--sp) / 2 + 1rem);
+      }
+    }
+    @media (max-width: 479px) {
+      .folio-wall {
+        --nj-heading: 14.6vw;
+        --nj-copy: calc(3 * 0.95 * var(--nj-heading) + 1rem + 3 * 1.35 * 1.125rem + 0.25rem);
+      }
+    }
+    /* tablets and phones: the big heading comes and goes over the terminal, in the space under the hero */
+    .hero-panel {
+      view-timeline: --nj-panel block;
+    }
+    .hero-panel_bg {
+      display: none;
+    }
+    .hero-panel_h1 {
+      animation: nj-in 1ms linear both, nj-out 1ms linear forwards;
+      animation-timeline: --nj-panel;
+      animation-range: cover calc(0.6 / 3.8 * 100%) cover calc(0.95 / 3.8 * 100%), cover calc(1.3 / 3.8 * 100%) cover calc(1.55 / 3.8 * 100%);
+    }
+
+    /* the page's own line at the bottom of the screen: the wall has one while it is held */
+    .content-main > .seperator.is-position-sticky-bottom {
+      animation: nj-hidden 1ms;
+      animation-timeline: --nj-wall;
+      animation-range: contain 0% contain 100%;
+    }
+
+    /* ---------- introduction: comes up over the wall, which is still held */
+    .intro {
+      min-height: 350svh;
+      margin-top: -100svh;
+      scroll-margin-top: -120svh; /* the menu's About link lands once the text has filled in */
+      z-index: 1;
+    }
+    .intro_sticky {
+      position: sticky;
+      height: 100svh;
+      padding-block: 0 calc(var(--sp) * 1.25);
+    }
+    .intro .big-bg-header {
+      animation: nj-fall 1ms var(--ease-power2-in-out) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 40%;
+    }
+    .intro h3 {
+      mask: linear-gradient(#000 40%, transparent 60%) 0 0 / 100% 250% no-repeat;
+      animation: nj-reveal 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 90%;
+    }
+    @media (min-width: 1280px) {
+      .intro_sticky {
+        padding-bottom: calc(var(--sp) * 1.5);
+      }
+    }
+    @media (max-width: 991px) {
+      .intro {
+        min-height: 100svh;
+        scroll-margin-top: 0px;
+      }
+      .intro_sticky {
+        position: static;
+        height: auto;
+        padding-block: 6rem;
+      }
+      .intro h3 {
+        animation-range: entry 0% cover 45%;
+      }
+    }
+
+    /* ---------- about: the terminal shows behind it */
+    .about-section.top,
+    .about-section.bottom {
+      background: none;
+    }
+    .about .big-bg-header {
+      animation: nj-fall 1ms var(--ease-power1-in-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .about-h4 {
+      mask: linear-gradient(#000 40%, transparent 60%) 0 0 / 100% 250% no-repeat;
+      animation: nj-reveal 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    .about .content-wrapper p,
+    .focus-wrapper {
+      animation: nj-line-in 1ms var(--ease-power2-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+
+  /* ---------- We Work With: desktops, and phones on their side */
+  @media (scripting: none) and (prefers-reduced-motion: no-preference) and (min-width: 992px), (scripting: none) and (prefers-reduced-motion: no-preference) and (min-width: 480px) and (max-width: 767px) {
+    .about > [data-mwp-sequence] {
+      --nj-beats: 11.58;
+
+      height: 1058svh;
+      view-timeline: --nj-promise block;
+    }
+    .about > [data-mwp-sequence] > .about-section.top {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 0;
+      overflow: clip;
+    }
+    .about-section.top > .bg-text-header-wrapper,
+    .about-top-track {
+      animation: nj-out 1ms var(--ease-power1-in-out) forwards;
+      animation-timeline: --nj-promise;
+      animation-range: cover calc(2.45 / 11.58 * 100%) cover calc(2.98 / 11.58 * 100%);
+    }
+    .about-section.top .about-h4 {
+      animation-timeline: --nj-promise;
+      animation-range: cover calc(0.7 / 11.58 * 100%) cover calc(1.1 / 11.58 * 100%);
+    }
+    /* a sheet of colour sweeps in from the right, and brings the letters with it */
+    .about [data-mwp-sequence] .ticker {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      mask: linear-gradient(284deg, #000 45%, transparent 55%) 100% 0 / 300% 100% no-repeat;
+      animation: nj-sweep-in 1ms linear both, nj-out 1ms linear forwards;
+      animation-timeline: --nj-promise;
+      animation-range: cover calc(1.86 / 11.58 * 100%) cover calc(2.98 / 11.58 * 100%), cover calc(10.08 / 11.58 * 100%) cover calc(10.58 / 11.58 * 100%);
+    }
+    .ticker__sticky {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      isolation: isolate;
+      background: #1b3942;
+      backdrop-filter: none;
+    }
+    .ticker__item {
+      color: inherit;
+      font-size: calc(100svh / 7);
+    }
+    .ticker .dash {
+      color: transparent; /* the line is its background; the typed dash inside it is not meant to show */
+    }
+    .ticker__row {
+      --nj-drift: 2.5%;
+
+      color: var(--raspberry, #e03a5c);
+      animation: nj-light 1ms linear both, nj-row 1ms linear both;
+      animation-timeline: --nj-promise;
+      animation-range: cover calc((3.85 + var(--nj-turn, 0) * 0.55) / 11.58 * 100%) cover calc((4.4 + var(--nj-turn, 0) * 0.55) / 11.58 * 100%), cover 0% cover 100%;
+    }
+    .ticker__row:nth-of-type(odd) { --nj-drift: -2.5%; }
+    .ticker__row:nth-last-of-type(2) { --nj-turn: 4; }
+    .ticker__row:nth-last-of-type(3) { --nj-turn: 2; }
+    .ticker__row:nth-last-of-type(4) { --nj-turn: 0; }
+    .ticker__row:nth-last-of-type(5) { --nj-turn: 0; }
+    .ticker__row:nth-last-of-type(6) { --nj-turn: 1; }
+    .ticker__row:nth-last-of-type(7) { --nj-turn: 3; }
+    .ticker__row:nth-last-of-type(8) { --nj-turn: 5; }
+    /* The sectors show only through the letters. Two sheets lie over them: the first, white letters on black, turns everything outside the
+       letters black ("multiply"); the second, black letters on the sheet's colour, adds that colour back outside them ("plus-lighter"). */
+    .ticker__mask {
+      z-index: 1;
+      display: grid;
+      grid-template: 100% / 100%;
+      place-items: center;
+      container-type: normal;
+      background: #000;
+      mix-blend-mode: multiply;
+      overflow: hidden;
+    }
+    .type__mask {
+      grid-area: 1 / 1;
+      margin: 9.5svh 0 0;
+      color: #fff;
+      -webkit-text-stroke-color: #fff;
+      animation: nj-pass 1ms linear both;
+      animation-timeline: --nj-promise;
+      animation-range: cover calc(3.18 / 11.58 * 100%) cover calc(10.58 / 11.58 * 100%);
+    }
+    .ticker__sticky::after {
+      content: 'We Work With';
+      position: absolute;
+      inset-block: 0;
+      left: 50%;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      width: max-content;
+      padding: 9.5svh 100vw 0; /* wide enough to fill the screen wherever the letters are */
+      background: var(--marquee-sweep, #27434a);
+      color: #000;
+      font-family: Apercu, sans-serif;
+      font-size: 160svh;
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: var(--nj-kern, -0.03em);
+      white-space: nowrap;
+      -webkit-text-stroke: 20px #000;
+      mix-blend-mode: plus-lighter;
+      animation: nj-pass-sheet 1ms linear both;
+      animation-timeline: --nj-promise;
+      animation-range: cover calc(3.18 / 11.58 * 100%) cover calc(10.58 / 11.58 * 100%);
+    }
+  }
+  /* ---------- pricing: three blocks of colour drop, become cards, then sink. Held still only on desktop screens at least 750px tall, and only
+     where a block can find its card (anchor positioning). 9 beats, from the moment Pricing appears; Our expertise waits behind it. No estimate panel: the
+     estimate tool needs JavaScript, so home.min.css and site.min.css already hide the ways into it. */
+  @supports (top: anchor(top)) {
+    @media (scripting: none) and (prefers-reduced-motion: no-preference) and (min-width: 1101px) and (min-height: 750px), (scripting: none) and (prefers-reduced-motion: no-preference) and (min-width: 992px) and (min-height: 750px) and (orientation: landscape) {
+      .about-section.bottom {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        margin-top: -55svh; /* starts while the sectors clear */
+      }
+      .about-section.bottom .about-h4 {
+        animation-timeline: --nj-pricing;
+        animation-range: cover calc(-0.2 / 9 * 100%) cover calc(0.45 / 9 * 100%);
+      }
+      .about-section.bottom > .bg-text-header-wrapper,
+      .about-section.bottom .is-twocol {
+        animation: nj-up-out 1ms var(--ease-power1-in-out) forwards;
+        animation-timeline: --nj-pricing;
+        animation-range: cover calc(1.09 / 9 * 100%) cover calc(1.62 / 9 * 100%);
+      }
+      .about-section.bottom .is-twocol {
+        animation-range: cover calc(1.39 / 9 * 100%) cover calc(1.99 / 9 * 100%);
+      }
+      .pricing {
+        --nj-beats: 9;
+
+        display: block;
+        height: 800svh;
+        scroll-margin-top: -385svh; /* the menu's Pricing link lands on the finished cards */
+        view-timeline: --nj-pricing block;
+      }
+      .section-clipping-mask {
+        position: sticky;
+        top: 0;
+        display: grid;
+        grid-template-rows: minmax(8.75rem, 1fr) auto minmax(0, 1fr);
+        height: 100svh;
+        pointer-events: auto;
+      }
+      .pricing-wrapper {
+        position: static;
+        grid-row: 2;
+        height: auto;
+        min-height: 0;
+        padding: 0;
+        margin-inline: auto;
+        grid-template-columns: repeat(3, min((100vw - 4 * min(2.4vw, 48px)) / 3, 600px));
+        gap: min(2.4vw, 48px);
+      }
+      .pricing .pricing-wrapper .pricing-block {
+        padding: 3vw 2.4vw;
+        background: none;
+        filter: none;
+        animation: none;
+        border-radius: 0;
+      }
+      .pricing-block:nth-child(1) { --nj-card: 0; --nj-colour: #d4395b; anchor-name: --nj-card-1; --nj-its: --nj-card-1; }
+      .pricing-block:nth-child(2) { --nj-card: 1; --nj-colour: #e36b4d; anchor-name: --nj-card-2; --nj-its: --nj-card-2; }
+      .pricing-block:nth-child(3) { --nj-card: 2; --nj-colour: #1c8675; anchor-name: --nj-card-3; --nj-its: --nj-card-3; }
+      /* each block of colour: a full-height third of the screen, or its card's own box, or somewhere between */
+      .pricing-block::before {
+        --nj-third: calc((100% - 2px) / 3);
+        --nj-last: calc(2 - var(--nj-card));
+
+        content: '';
+        position: absolute;
+        top: calc(var(--nj-form) * anchor(var(--nj-its) top) + var(--nj-sink) * (100% - var(--nj-line) + 1px));
+        bottom: calc((1 - var(--nj-drop)) * 100% + var(--nj-form) * anchor(var(--nj-its) bottom) + var(--nj-sink) * 1px);
+        left: calc((1 - var(--nj-form)) * var(--nj-card) * (var(--nj-third) + 1px) + var(--nj-form) * anchor(var(--nj-its) left));
+        right: calc((1 - var(--nj-form)) * (2 - var(--nj-card)) * (var(--nj-third) + 1px) + var(--nj-form) * anchor(var(--nj-its) right));
+        border-radius: 0 calc(var(--nj-form) * 48px) calc(var(--nj-form) * 48px) calc(var(--nj-form) * 48px);
+        background: var(--nj-colour);
+        animation: nj-block-drop 1ms var(--ease-power2-in-out) both, nj-block-form 1ms var(--ease-power2-in-out) both, nj-block-widen 1ms var(--ease-power2-in-out) forwards,
+          nj-block-sink 1ms var(--ease-power2-in-out) forwards, nj-gone 1ms step-end forwards;
+        animation-timeline: --nj-pricing;
+        animation-range: cover calc((1.75 + var(--nj-card) * 0.137) / 9 * 100%) cover calc((2.58 + var(--nj-card) * 0.137) / 9 * 100%),
+          cover calc((2.58 + var(--nj-card) * 0.137) / 9 * 100%) cover calc((3.52 + var(--nj-card) * 0.137) / 9 * 100%),
+          cover calc((5.95 + var(--nj-last) * 0.126) / 9 * 100%) cover calc((6.54 + var(--nj-last) * 0.126) / 9 * 100%),
+          cover calc((6.55 + var(--nj-last) * 0.126) / 9 * 100%) cover calc((7.44 + var(--nj-last) * 0.126) / 9 * 100%),
+          cover calc(7.7 / 9 * 100%) cover calc(7.71 / 9 * 100%);
+      }
+      .price-card-content {
+        position: relative; /* in front of its colour */
+        height: 100%;
+      }
+      .price-card-content > * {
+        animation: nj-line-in 1ms var(--ease-power2-out) both, nj-line-out 1ms var(--ease-power2-in-out) forwards;
+        animation-timeline: --nj-pricing;
+        animation-range: cover calc((3.29 + var(--nj-piece, 0) * 0.11 + var(--nj-card) * 0.137) / 9 * 100%) cover calc((3.62 + var(--nj-piece, 0) * 0.11 + var(--nj-card) * 0.137) / 9 * 100%),
+          cover calc((5.64 + var(--nj-piece, 0) * 0.068 + var(--nj-card) * 0.085) / 9 * 100%) cover calc((5.84 + var(--nj-piece, 0) * 0.068 + var(--nj-card) * 0.085) / 9 * 100%);
+      }
+      .price-card-content > :nth-child(2) { --nj-piece: 1; }
+      .price-card-content > :nth-child(3) { --nj-piece: 2; }
+      .price-card-content > :nth-child(4) { --nj-piece: 3; }
+      /* the line the blocks sink into, which waits at the bottom of the screen for the next section */
+      .pricing::after {
+        content: '';
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        display: block;
+        height: var(--nj-line);
+        margin-top: calc(-1 * var(--nj-line));
+        border-block: 1px solid var(--slate, #223f45);
+        background: linear-gradient(90deg, var(--raspberry, #e03a5c) 33.33%, var(--coral, #f77a58) 33.33% 66.66%, var(--teal, #1c8675) 66.66%);
+        animation: nj-shown 1ms step-end both;
+        animation-timeline: --nj-pricing;
+        animation-range: cover calc(7.7 / 9 * 100%) cover calc(7.71 / 9 * 100%);
+      }
+    }
+  }
+
+  @media (scripting: none) and (prefers-reduced-motion: no-preference) {
+    /* ---------- testimonials: 217 beats, one screen held still. The wall of bubbles straightens, parts for the quotes, closes and leans away */
+    .portfolio {
+      z-index: 2; /* Work lifts off the wall */
+      box-shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 20px 36px rgb(0 0 0 / 0.45), 0 72px 160px rgb(0 0 0 / 0.55);
+      clip-path: inset(0 0 -320px);
+    }
+    .testi-wall {
+      /* the site's own rules part the rows, and blur and darken the ones behind, from these three */
+      --_animation---testi-part: var(--nj-parted);
+      --_animation---testi-inner-blur: calc(var(--nj-parted) * 5px);
+      --_animation---testi-inner-mix: calc(100% - var(--nj-parted) * 50%);
+
+      height: 2094svh;
+      margin-top: calc(-100svh - 10px);
+      scroll-margin-top: -300svh; /* the menu's Testimonials link lands on the title */
+      background: none;
+      view-timeline: --nj-testi block;
+      animation: nj-part 1ms var(--ease-sine-in-out) both, nj-close 1ms var(--ease-sine-in-out) forwards;
+      animation-timeline: --nj-testi;
+      animation-range: contain calc(20 / 217 * 100%) contain calc(25 / 217 * 100%), contain calc(196 / 217 * 100%) contain calc(201 / 217 * 100%);
+    }
+    .testi-wall_bg-overlay {
+      display: none;
+    }
+    .testi-wall_sticky {
+      position: sticky;
+      top: 0;
+      display: grid;
+      grid-template: 100% / 100%;
+      place-items: center;
+      height: var(--nj-screen);
+      overflow: hidden;
+    }
+    .testi-wall_stage,
+    .testi-wall_quotes {
+      grid-area: 1 / 1;
+    }
+    .testi-wall_stage {
+      display: flex;
+      animation: nj-straighten 1ms var(--ease-sine-in-out) both, nj-lean 1ms var(--ease-sine-in-out) forwards, nj-out 1ms var(--ease-power2-in-out) forwards;
+      animation-timeline: --nj-testi, --nj-testi, --nj-contact;
+      animation-range: contain 0% contain calc(18 / 217 * 100%), contain calc(207 / 217 * 100%) contain 100%, cover 0% cover 33%;
+    }
+    /* the front rows slide one way and the rows behind them the other */
+    .testi-wall_row {
+      --nj-1: 10.5%;
+      --nj-2: -10.5%;
+      --nj-3: -27.5%;
+
+      position: relative;
+      z-index: 1;
+      animation: nj-slide 1ms var(--ease-sine-in-out) both, nj-slide-on 1ms linear forwards;
+      animation-timeline: --nj-testi;
+      animation-range: contain 0% contain calc(18 / 217 * 100%), contain calc(18 / 217 * 100%) contain 100%;
+    }
+    .testi-wall_stage > .testi-wall_row {
+      opacity: calc(1 - 1.6 * var(--nj-parted));
+    }
+    .testi-wall_half { translate: 0 calc(var(--nj-parted) * var(--nj-half)); }
+    .testi-wall_half:first-child { --nj-half: -28%; }
+    .testi-wall_half:last-child { --nj-half: 28%; }
+    .testi-wall_half:first-child > :last-child,
+    .testi-wall_half:last-child > :first-child {
+      --nj-1: -9.75%;
+      --nj-2: 9.75%;
+      --nj-3: 26.75%;
+
+      z-index: 0;
+    }
+
+    /* tablets and phones: the wall's own line goes with it as Contact arrives */
+    .testi-wall_sticky > .seperator {
+      z-index: 3;
+      animation: nj-out 1ms linear forwards;
+      animation-timeline: --nj-contact;
+      animation-range: cover 0% cover 20%;
+    }
+    /* the title and the quotes share one place on the screen */
+    .testi-wall_quotes {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center start;
+      row-gap: 0;
+      padding-block: 0;
+    }
+    .testi-wall_quote {
+      --nj-in: calc(54 + (var(--nj-i) - 2) * 14);
+      --nj-out: calc(66 + (var(--nj-i) - 2) * 14);
+      --nj-until: calc(var(--nj-in) + 15);
+
+      grid-area: 1 / 1;
+      animation: nj-quote-in 1ms var(--ease-sine-in-out) both, nj-quote-drift 1ms linear forwards, nj-quote-out 1ms var(--ease-sine-in-out) forwards;
+      animation-timeline: --nj-testi;
+      animation-range: contain calc(var(--nj-in) / 217 * 100%) contain calc((var(--nj-in) + 5) / 217 * 100%),
+        contain calc((var(--nj-in) + 5) / 217 * 100%) contain calc(var(--nj-until) / 217 * 100%), contain calc(var(--nj-out) / 217 * 100%) contain calc((var(--nj-out) + 5) / 217 * 100%);
+    }
+    .testi-wall_quote:nth-child(1) { --nj-in: 23; --nj-out: 52; --nj-until: 50; }
+    .testi-wall_quote:nth-child(2) { --nj-i: 2; }
+    .testi-wall_quote:nth-child(3) { --nj-i: 3; }
+    .testi-wall_quote:nth-child(4) { --nj-i: 4; }
+    .testi-wall_quote:nth-child(5) { --nj-i: 5; }
+    .testi-wall_quote:nth-child(6) { --nj-i: 6; }
+    .testi-wall_quote:nth-child(7) { --nj-i: 7; }
+    .testi-wall_quote:nth-child(8) { --nj-i: 8; }
+    .testi-wall_quote:nth-child(9) { --nj-i: 9; }
+    .testi-wall_quote:nth-child(10) { --nj-i: 10; }
+    .testi-wall_quote:nth-child(11) { --nj-i: 11; }
+    .testimonials-header {
+      margin-bottom: 0;
+    }
+
+    /* ---------- contact: comes up over the wall while it is still held */
+    .contact {
+      z-index: 1;
+      margin-top: -100svh;
+      padding-top: 50svh;
+      scroll-margin-top: -50svh;
+      background: none;
+      view-timeline: --nj-contact block;
+    }
+    .contact-header {
+      animation: nj-rise 1ms var(--ease-back-out) both;
+      animation-timeline: --nj-contact;
+      animation-range: cover 20% cover 45%;
+    }
+  }
+}

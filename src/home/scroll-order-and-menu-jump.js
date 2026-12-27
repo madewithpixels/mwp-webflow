@@ -224,6 +224,49 @@
         else setTimeout(check, 100);
       })();
     }
+    // On a slow load the sections above can still change height after landing. Keep to the target until the page has loaded and stayed the same
+    // for 15 checks (counted, not timed: a frozen page would use up a time limit), or the visitor touches, scrolls or types.
+    function follow(target) {
+      var ST = window.ScrollTrigger;
+      var inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      var measured = 0;
+      var calm = 0;
+      var checks = 0;
+      var was = '';
+      var at = window.scrollY;
+      function count() {
+        measured++;
+      }
+      function stop() {
+        checks = Infinity;
+        inputs.forEach(function (n) {
+          window.removeEventListener(n, stop, true);
+        });
+        if (ST) ST.removeEventListener('refresh', count);
+      }
+      inputs.forEach(function (n) {
+        window.addEventListener(n, stop, { capture: true, passive: true });
+      });
+      if (ST) ST.addEventListener('refresh', count);
+      (function check() {
+        if (checks === Infinity) return;
+        var now = measured + '/' + (ST ? ST.getAll().length : 0) + '/' + root.scrollHeight;
+        var same = now === was;
+        was = now;
+        // moved with nothing re-measured: the visitor (scrollbar, assistive tech)
+        if (same && Math.abs(window.scrollY - at) > 2) return stop();
+        var to = Math.min(landing(target), root.scrollHeight - window.innerHeight);
+        if (Math.abs(to - window.scrollY) > 2) {
+          if (window.lenis) window.lenis.scrollTo(to, { immediate: true, force: true });
+          else window.scrollTo(0, to);
+          settleTimelines();
+        }
+        at = window.scrollY;
+        calm = same && document.readyState === 'complete' ? calm + 1 : 0;
+        if (calm >= 15 || ++checks > 120) return stop();
+        setTimeout(check, 150);
+      })();
+    }
     if (location.hash.length > 1 && (arriving || band() !== '')) {
       var wanted = location.hash;
       var land = function () {
@@ -253,19 +296,7 @@
           }
           if (t < 700) requestAnimationFrame(hold);
         })();
-        // On a slow load a section above can still change height after this. Follow the target for a few seconds, until the visitor scrolls.
-        var at = window.scrollY;
-        (function follow() {
-          if (Math.abs(window.scrollY - at) > 2 || performance.now() - began > 6000) return;
-          var to = Math.min(landing(target), document.documentElement.scrollHeight - window.innerHeight);
-          if (Math.abs(to - at) > 2) {
-            if (window.lenis) window.lenis.scrollTo(to, { immediate: true, force: true });
-            else window.scrollTo(0, to);
-            at = window.scrollY;
-            settleTimelines();
-          }
-          setTimeout(follow, 150);
-        })();
+        follow(target);
       };
       if (arriving) whenSettled(land);
       else setTimeout(land, Math.round(MWP.tune('back-landing-delay-s', 1.8) * 1000));

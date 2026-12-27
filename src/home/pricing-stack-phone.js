@@ -2,7 +2,8 @@
    (mobile portrait styles). This adds what Webflow can't know, because it depends on the text size:
    - a card that fits the screen pins; a card taller than the screen doesn't pin, it scrolls like the rest of the page
    - the last card, if it fits, stays put while the estimate panel slides over it
-   - the estimate panel stays put while the Work section slides over it (a taller panel scrolls to its end first)
+   - the estimate panel pins like the cards. Its bottom margin in Webflow is how long it holds before the Work section slides over it,
+     as on the cards (a panel taller than the screen scrolls to its end first)
    Without this script the cards still stack and the rest scrolls normally. */
 (function () {
   var wrapper = document.querySelector('.pricing-wrapper'),
@@ -50,10 +51,13 @@
     } else {
       css += '.pricing-wrapper{top:-' + (wrapper.offsetHeight - cards[cards.length - 1].offsetHeight) + 'px}';
     }
-    // 0, or negative by however much the panel is taller than the screen
-    css += '.pricing-cta{top:min(0px, 100dvh - ' + cta.offsetHeight + 'px)}';
+    // the hold becomes room in the container: as a margin it would let the panel go early
+    var panel = cta.offsetHeight,
+      hold = parseFloat(getComputedStyle(cta).marginBottom) || 0;
+    // pinned at the top like the cards, or higher by however much the panel is taller than the screen
+    css += '.pricing-cta{top:' + (panel > screen + 1 ? 'min(0px, 100dvh - ' + panel + 'px)' : '0px') + ';margin-bottom:0 !important}';
     // lvh, not dvh: these change the page's layout, which must not move when Safari's toolbar shows or hides
-    css += '.section-clipping-mask > .container{min-height:calc(' + cta.offsetHeight + 'px + 100lvh)}';
+    css += '.section-clipping-mask > .container{min-height:calc(' + (panel + hold) + 'px + 100lvh)}';
     css += 'section.portfolio{margin-top:-100lvh}';
     style.textContent = '@media (max-width: 478px){' + css + '}';
   }

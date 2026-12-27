@@ -55,6 +55,21 @@
     return bands.length ? { x: r.left, y: r.top, w: r.width, h: r.height, r: radius, b: bands } : null;
   }
 
+  // Both arrows have an animation of their own ("Pricing CTA Arrow Build", and "Estimate Button Hover Build" in the menu), and the zoom
+  // starts from where the arrow is. If it is on the move when it is clicked, put it in place first.
+  function settle(el) {
+    if (!el || !window.gsap) return;
+    var landed = new Map(); // each animation, and when its last moving part is in place
+    gsap.getTweensOf(el.querySelectorAll('.gradient-arrow, .grad-bg-strip')).forEach(function (t) {
+      var tl = t.parent;
+      if (!('xPercent' in t.vars || 'yPercent' in t.vars) || !tl || tl === gsap.globalTimeline || tl.scrollTrigger) return;
+      landed.set(tl, Math.max(landed.get(tl) || 0, t.startTime() + t.duration()));
+    });
+    landed.forEach(function (at, tl) {
+      if (tl.time() < at) tl.play(at);
+    });
+  }
+
   // the arrow that is about to travel: named as the zoom tile, so the picture of this page is taken without it while it stays on
   // screen (hiding it instead showed as a flash before the next page arrived)
   var leaving = null,
@@ -82,8 +97,10 @@
       // pricing: the big arrow where it is on screen, else the button's own
       else if (pricing) {
         var big = pricing.querySelector('.grad-arrow-wrapper.xxl');
+        settle(big);
         wrapper = big && onScreen(big.querySelector('svg')) ? big : a.querySelector('.grad-arrow-wrapper');
       }
+      settle(wrapper);
       var r = wrapper && onScreen(wrapper.querySelector('svg'));
       var tile = r && tileOf(wrapper);
       if (!tile) return;

@@ -1080,6 +1080,72 @@
     margin-top: 0;
   }
 
+/* Brand logos, reduced motion (27 Dec 2026): the marquee stands still, so all six show as a grid. Sizes follow the panel's shape at each breakpoint.
+   If logos are added, change the row counts. */
+  @media (prefers-reduced-motion: reduce) {
+    /* the marquee's fade, and the copies logo-marquee.js adds for the loop */
+    .logo-grad-mask,
+    .logo-track > [aria-hidden='true'] {
+      display: none;
+    }
+    .logo-track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem 2.5rem;
+      align-items: center;
+      justify-items: center;
+      width: 100%;
+      height: 100%;
+    }
+    .logo-track > .brand-logo {
+      width: 100%;
+      height: 100%;
+      max-width: 8.5rem;
+      margin: 0;
+      object-fit: contain;
+    }
+    /* the only square logo: a little smaller, so it doesn't outweigh the rest */
+    .logo-track > .english-heritage {
+      height: 80%;
+    }
+  }
+  @media (max-width: 991px) and (prefers-reduced-motion: reduce) {
+    .logo-track {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      padding-inline: 2rem;
+    }
+    .logo-track > .english-heritage {
+      height: 70%;
+    }
+  }
+  @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    .logo-track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem 1.25rem;
+      padding-inline: 1.5rem;
+    }
+    .logo-track > .english-heritage {
+      height: 100%;
+    }
+  }
+  @media (max-width: 479px) and (prefers-reduced-motion: reduce) {
+    .logo-mask {
+      height: 8.5rem;
+    }
+    .logo-track {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 1.75rem;
+      padding-inline: 1.75rem;
+    }
+    .logo-track > .english-heritage {
+      height: 85%;
+    }
+  }
+
 /* Testimonials list, no JavaScript and reduced motion (27 Dec 2026): the quotes move in until their hanging marks line up with the T of "Testimonials".
    Mark width + its gap (see .testi-wall_blockquote::before) + 1px for the T's own side gap. Lite has its own list. */
   @media (scripting: none), (prefers-reduced-motion: reduce) {

@@ -4,8 +4,10 @@
    - the last card, if it fits, stays put while the estimate panel slides over it
    - the estimate panel pins like the cards. Its bottom margin in Webflow is how long it holds before the Work section slides over it,
      as on the cards (a panel taller than the screen scrolls to its end first)
-   Without this script the cards still stack and the rest scrolls normally. */
+   Without this script the cards still stack and the rest scrolls normally.
+   Off in lite, where the cards run down the page (src/home/index.css). */
 (function () {
+  if (document.documentElement.hasAttribute('data-lite')) return;
   var wrapper = document.querySelector('.pricing-wrapper'),
     cta = document.querySelector('.pricing-cta');
   if (!wrapper || !cta || !window.ResizeObserver) return;

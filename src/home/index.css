@@ -28,6 +28,7 @@
   @media (prefers-reduced-motion: reduce) {
     .testi-wall {
       height: auto;
+      margin-top: 0; /* tablets and phones: the Designer pulls it up a screen for the pinned version, which put it over Work */
     }
     .testi-wall_sticky {
       position: relative;
@@ -47,6 +48,12 @@
     }
     .testi-wall_quote {
       position: relative;
+    }
+    .testimonials-header {
+      margin-bottom: 3rem;
+    }
+    .testi-wall_blockquote {
+      padding-block: 2rem;
     }
   }
   /* Testimonial Wall: inner rows recede (the interaction animates the Testi Inner/Back variables) */
@@ -644,6 +651,89 @@
     }
   }
 
+/* Lite: what the scroll animations would have finished or cancelled (27 Dec 2026). The rest of the lite layout is in src/perf-low. */
+  /* the Designer pulls these two up for the pinned version */
+  html[data-lite] .testi-wall,
+  html[data-lite] .about-section.bottom {
+    margin-top: 0 !important;
+  }
+  /* headings left at their hidden starting point: "Work" (its letters) and the About headings on portrait phones (split into lines) */
+  html[data-lite] .work-letter,
+  html[data-lite] .about-section .gsap_split_line {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* desktop: the estimate panel is wider than the column it sits in once it isn't pinned, so centre it (it hung 100px off the right) */
+  @media (min-width: 992px) {
+    html[data-lite] .pricing-cta {
+      left: 50% !important;
+      translate: -50% 0 !important;
+    }
+  }
+  /* portrait phones: the cards run down the page. Webflow's sticky stack brought the green card back after the estimate panel (pricing-stack-phone.js is off in lite) */
+  @media (max-width: 479px) {
+    html[data-lite] .pricing-wrapper,
+    html[data-lite] .pricing-block {
+      position: relative !important;
+      top: auto !important;
+    }
+    html[data-lite] .pricing-cta {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+    html[data-lite] .section-clipping-mask > .container {
+      min-height: 0 !important;
+    }
+  }
+
+/* Reduced motion (27 Dec 2026): the scroll interactions are set to "don't animate" in Webflow, so the pinned sections become plain ones, in order.
+   Lite has its own still hero and wall (src/perf-low), so those two are left alone there. */
+  @media (prefers-reduced-motion: reduce) {
+    /* the hero scrolls away: pinned, its logo would show through About */
+    html:not([data-lite]) .hero {
+      position: relative;
+    }
+    /* Folio wall: one still screen in its folded state, with the heading showing (folio-wall.js still measures the copy and sets where the wall stops) */
+    html:not([data-lite]) .folio-wall {
+      --_animation---folio-part-1: 1 !important;
+      --_animation---folio-part-2: 1 !important;
+      --_animation---folio-part-3: 1 !important;
+      --_animation---folio-part-4: 1 !important;
+      --_animation---folio-part-5: 1 !important;
+      height: 100svh;
+      background-color: var(--slate, #2b464e);
+    }
+    html:not([data-lite]) .folio-wall .folio-wall_sticky {
+      position: relative;
+      top: 0;
+    }
+    html:not([data-lite]) .folio-wall-blanker {
+      display: none;
+    }
+    /* front row on top, as the interaction stacks them; the rows below it never show */
+    .folio-wall_row:nth-child(4) { z-index: 2; }
+    .folio-wall_row:nth-child(5) { z-index: 3; }
+    .folio-wall_row:nth-child(6) { z-index: 4; }
+    .folio-wall_row:nth-child(7) { z-index: 5; }
+    html:not([data-lite]) .folio-wall_row:nth-child(n + 8) { visibility: hidden; }
+    .intro {
+      margin-top: 0;
+    }
+    .about-section.top,
+    [data-mwp-sequence-ready] > .about-section.top,
+    .about-section.bottom {
+      position: relative;
+      top: auto;
+      margin-top: 0;
+    }
+  }
+  /* desktop: no empty stretch between the hero and the wall (it is there for the hero to fade in) */
+  @media (min-width: 992px) and (prefers-reduced-motion: reduce) {
+    html:not([data-lite]) .folio-wall {
+      margin-top: 0;
+    }
+  }
+
 /* Folio wall trim (moved here from the "Folio Trim (CSS)" embed, 9 Dec 2026). Tiles never on screen (measured at 2044x973) were deleted in the Designer. Rows are centred flex boxes and the drift is a % of row width, so each row gets padding equal to the space the deleted tiles took: width, centre and drift are unchanged. If tiles are added or removed in a row, change its --fw-trim-l / --fw-trim-r (tile counts). Hidden, not deleted (display: none, so the lazy images are never fetched; easy to undo): rows 0-1 (nth-child 1-2: they leave before the staggered fade fills them) keep one tile of height and their original width; row 7 (nth-child 8) hides its first two tiles (writingsheffield02, kadow01) and last tile (kadow02), compensated in its --fw-trim values (5 / 3). Row 8 (nth-child 9) is fully shown. */
 
   .folio-wall {
@@ -847,7 +937,9 @@
     .about-section.top,
     .about-section.bottom {
       position: relative;
+      top: auto;
       z-index: 1;
+      margin-top: 0; /* the Designer overlaps the two blocks for the pinned version */
       background-color: var(--slate, #2b464e);
       height: auto;
     }
@@ -886,6 +978,7 @@
     /* 6. testimonials */
     .testi-wall {
       height: auto;
+      margin-top: 0; /* or it covers the end of Work on tablets and phones */
     }
     .testi-wall_sticky {
       position: relative;
@@ -931,6 +1024,14 @@
     .logo-track {
       animation: none;
     }
+    /* the no-JavaScript wall has its own flat rows: not folded */
+    html:not([data-lite]) .folio-wall {
+      --_animation---folio-part-1: 0 !important;
+      --_animation---folio-part-2: 0 !important;
+      --_animation---folio-part-3: 0 !important;
+      --_animation---folio-part-4: 0 !important;
+      --_animation---folio-part-5: 0 !important;
+    }
   }
 
 /* Intro over the Folio wall (10 Dec 2026): Webflow gives the Folio wall one extra screen and pulls the Intro up by the same, so the wall holds still while the Intro slides over it. Lite shows the wall as one static screen, so the Intro must not cover it. */
@@ -967,5 +1068,20 @@
     .about-section .about-top-h4,
     .about-section .built-to-last-heading {
       position: static;
+    }
+    /* room above "Our promise", with "HOW?" inside its own section (the Designer lifts it over the Intro) */
+    .about-section.top {
+      padding-top: 5rem;
+    }
+    .about-section.top .bg-text-header-wrapper {
+      margin-top: 0;
+    }
+    /* the quotes sit 8.5% in from the left: take that off the width, or the page scrolls sideways */
+    .testi-wall_quotes {
+      left: 0;
+      right: 0;
+      width: 91.5%;
+      margin-left: 8.5%;
+      margin-right: 0;
     }
   }

@@ -834,10 +834,7 @@ html[data-wf-page='6b1ffc35eac86d0e22ce88fc'] [data-faulty-terminal] {
     -webkit-text-stroke-width: 6px;
   }
 }
-/* If the terminal can't run (no GPU), the 404 stays as text: keep it readable on slate */
-body:has(.ft-static[data-faulty-terminal='404']) #ft-404 {
-  color: #e2e2e2;
-}
+/* If the terminal can't run (no GPU, or lite), the 404 stays as text in its own dim colour (the ._404 class), so "There is no spoon" reads over it */
 
 /* No JavaScript (scripting: none), every page. The menu opens as a small card (it can't close itself after a link click), the project arrows are removed
    (a script fills in their links), and the Instant Estimate is replaced by a note: its links are hidden everywhere and the Estimate page shows a message.
@@ -880,7 +877,7 @@ body:has(.ft-static[data-faulty-terminal='404']) #ft-404 {
     max-width: 100% !important;
   }
   .mwp-css-nav_link {
-    font-size: 1.5em;
+    font-size: 1.3125rem; /* rem: in em it shrank with the panel, to under 6px on phones */
   }
   [data-portfolio-nav],
   .project-nav_arrow,
@@ -906,4 +903,19 @@ body:has(.ft-static[data-faulty-terminal='404']) #ft-404 {
     font-size: 1.125rem;
     line-height: 1.5;
   }
+}
+/* sideways phones: the whole menu card fits the screen */
+@media (scripting: none) and (max-height: 480px) {
+  .mwp-css-nav_link {
+    font-size: 1rem;
+  }
+  .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_primary {
+    padding-block: 0.75rem !important;
+    gap: 0.5rem;
+  }
+}
+
+/* Lite: the "View the full version" button sits above the Instant Estimate's bottom bar (73px), not over its Next button */
+html[data-wf-page='6a36e521f139279efd8a6a96'] .mwp-full {
+  bottom: calc(73px + 12px + env(safe-area-inset-bottom, 0px));
 }

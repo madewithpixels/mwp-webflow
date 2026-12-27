@@ -1044,17 +1044,6 @@
     .testi-wall_blockquote {
       padding-block: 2rem;
     }
-    /* the quotes move in until their hanging marks line up with the T of "Testimonials": mark width + its gap (see .testi-wall_blockquote::before) + 1px for the T's own side gap */
-    .testi-wall_blockquote {
-      width: auto;
-      margin-left: calc(30px + 0.6em);
-    }
-  }
-  /* portrait phones: the heading sits 12% further left than the quotes (its margin in Webflow) */
-  @media (scripting: none) and (max-width: 479px) {
-    .testi-wall_blockquote {
-      margin-left: calc(29px + 0.6em - 12%);
-    }
   }
   /* CSS-only scroll effects */
   @media (scripting: none) and (prefers-reduced-motion: no-preference) {
@@ -1088,6 +1077,21 @@
 /* Intro over the Folio wall (10 Dec 2026): Webflow gives the Folio wall one extra screen and pulls the Intro up by the same, so the wall holds still while the Intro slides over it. Lite shows the wall as one static screen, so the Intro must not cover it. */
   html[data-lite] .intro {
     margin-top: 0;
+  }
+
+/* Testimonials list, no JavaScript and reduced motion (27 Dec 2026): the quotes move in until their hanging marks line up with the T of "Testimonials".
+   Mark width + its gap (see .testi-wall_blockquote::before) + 1px for the T's own side gap. Lite has its own list. */
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    html:not([data-lite]) .testi-wall_blockquote {
+      width: auto;
+      margin-left: calc(30px + 0.6em);
+    }
+  }
+  /* portrait phones: the heading sits 12% further left than the quotes (its margin in Webflow) */
+  @media (max-width: 479px) and (scripting: none), (max-width: 479px) and (prefers-reduced-motion: reduce) {
+    html:not([data-lite]) .testi-wall_blockquote {
+      margin-left: calc(29px + 0.6em - 12%);
+    }
   }
 
 /* About on phones: the Webflow interactions stack each heading and its paragraphs in one sticky spot.

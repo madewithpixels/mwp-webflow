@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 19:55 — Claude with Michael — One-screen Intro with reduced motion (R-055)
+
+- **Changed:** Claude pointed out that the desktop Intro held still for two and a half screens of scrolling with nothing moving; Michael: "yes" to one screen. Tablet had an extra half screen of the same, also gone. Phones and the other versions are unchanged.
+- **Outputs:** `src/home/index.css`; Home head (home.min.css) at `91b5942`. Published to staging only by Claude.
+- **Checked how:** staging, Chrome on the Mac, reduced motion simulated, six sizes. Not checked: Safari, the real setting.
+- **Open:** with the logos standing still, only two show on desktop, and the rest are never seen. Raised with Michael.
+- **Rollback:** Home head (home.min.css) back to `bd916d8`.
+
 ## 27 December 2026, 19:46 — Claude with Michael — Quote marks, no JavaScript and reduced motion (R-055)
 
 - **Changed:** Michael: "No JS version - let's align the the left edge of the quote marks with the left edge of the T in testimonials". First done by moving the marks only (`19ddf74`); then, on "shift the blockquotes across till the left edge of the quote mark aligns with the left edge of the T", the marks hang beside the text as before and the whole quote moves in. Every size. Then, on his "yes", the same in the reduced motion version; one shared rule. Lite and the normal version are unchanged.

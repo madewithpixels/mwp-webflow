@@ -51,7 +51,6 @@
 @keyframes nj-block-sink { to { --nj-sink: 1; } }
 @keyframes nj-line-in { from { opacity: 0; translate: 0 12px; } }
 @keyframes nj-line-out { to { opacity: 0; translate: 0 12px; } }
-@keyframes nj-estimate { from { opacity: 0; translate: 100%; } }
 @keyframes nj-shown { from { visibility: hidden; } }
 @keyframes nj-part { to { --nj-parted: 1; } }
 @keyframes nj-close { to { --nj-parted: 0; } }
@@ -338,6 +337,10 @@
       animation-timeline: --nj-promise;
       animation-range: cover calc(2.45 / 11.58 * 100%) cover calc(2.98 / 11.58 * 100%);
     }
+    .about-section.top .about-h4 {
+      animation-timeline: --nj-promise;
+      animation-range: cover calc(0.7 / 11.58 * 100%) cover calc(1.1 / 11.58 * 100%);
+    }
     /* a sheet of colour sweeps in from the right, and brings the letters with it */
     .about [data-mwp-sequence] .ticker {
       position: absolute;
@@ -428,7 +431,8 @@
     }
   }
   /* ---------- pricing: three blocks of colour drop, become cards, then sink. Held still only on desktop screens at least 750px tall, and only
-     where a block can find its card (anchor positioning). 11.33 beats, from the moment Pricing appears; Our expertise waits behind it. */
+     where a block can find its card (anchor positioning). 9 beats, from the moment Pricing appears; Our expertise waits behind it. No estimate panel: the
+     estimate tool needs JavaScript, so home.min.css and site.min.css already hide the ways into it. */
   @supports (top: anchor(top)) {
     @media (scripting: none) and (prefers-reduced-motion: no-preference) and (min-width: 1101px) and (min-height: 750px), (scripting: none) and (prefers-reduced-motion: no-preference) and (min-width: 992px) and (min-height: 750px) and (orientation: landscape) {
       .about-section.bottom {
@@ -437,20 +441,24 @@
         height: 100svh;
         margin-top: -55svh; /* starts while the sectors clear */
       }
+      .about-section.bottom .about-h4 {
+        animation-timeline: --nj-pricing;
+        animation-range: cover calc(-0.2 / 9 * 100%) cover calc(0.45 / 9 * 100%);
+      }
       .about-section.bottom > .bg-text-header-wrapper,
       .about-section.bottom .is-twocol {
         animation: nj-up-out 1ms var(--ease-power1-in-out) forwards;
         animation-timeline: --nj-pricing;
-        animation-range: cover calc(1.09 / 11.33 * 100%) cover calc(1.62 / 11.33 * 100%);
+        animation-range: cover calc(1.09 / 9 * 100%) cover calc(1.62 / 9 * 100%);
       }
       .about-section.bottom .is-twocol {
-        animation-range: cover calc(1.39 / 11.33 * 100%) cover calc(1.99 / 11.33 * 100%);
+        animation-range: cover calc(1.39 / 9 * 100%) cover calc(1.99 / 9 * 100%);
       }
       .pricing {
-        --nj-beats: 11.33;
+        --nj-beats: 9;
 
         display: block;
-        height: 1033svh;
+        height: 800svh;
         scroll-margin-top: -385svh; /* the menu's Pricing link lands on the finished cards */
         view-timeline: --nj-pricing block;
       }
@@ -498,11 +506,11 @@
         animation: nj-block-drop 1ms var(--ease-power2-in-out) both, nj-block-form 1ms var(--ease-power2-in-out) both, nj-block-widen 1ms var(--ease-power2-in-out) forwards,
           nj-block-sink 1ms var(--ease-power2-in-out) forwards, nj-gone 1ms step-end forwards;
         animation-timeline: --nj-pricing;
-        animation-range: cover calc((1.75 + var(--nj-card) * 0.137) / 11.33 * 100%) cover calc((2.58 + var(--nj-card) * 0.137) / 11.33 * 100%),
-          cover calc((2.58 + var(--nj-card) * 0.137) / 11.33 * 100%) cover calc((3.52 + var(--nj-card) * 0.137) / 11.33 * 100%),
-          cover calc((5.95 + var(--nj-last) * 0.126) / 11.33 * 100%) cover calc((6.54 + var(--nj-last) * 0.126) / 11.33 * 100%),
-          cover calc((6.55 + var(--nj-last) * 0.126) / 11.33 * 100%) cover calc((7.44 + var(--nj-last) * 0.126) / 11.33 * 100%),
-          cover calc(7.7 / 11.33 * 100%) cover calc(7.71 / 11.33 * 100%);
+        animation-range: cover calc((1.75 + var(--nj-card) * 0.137) / 9 * 100%) cover calc((2.58 + var(--nj-card) * 0.137) / 9 * 100%),
+          cover calc((2.58 + var(--nj-card) * 0.137) / 9 * 100%) cover calc((3.52 + var(--nj-card) * 0.137) / 9 * 100%),
+          cover calc((5.95 + var(--nj-last) * 0.126) / 9 * 100%) cover calc((6.54 + var(--nj-last) * 0.126) / 9 * 100%),
+          cover calc((6.55 + var(--nj-last) * 0.126) / 9 * 100%) cover calc((7.44 + var(--nj-last) * 0.126) / 9 * 100%),
+          cover calc(7.7 / 9 * 100%) cover calc(7.71 / 9 * 100%);
       }
       .price-card-content {
         position: relative; /* in front of its colour */
@@ -511,29 +519,12 @@
       .price-card-content > * {
         animation: nj-line-in 1ms var(--ease-power2-out) both, nj-line-out 1ms var(--ease-power2-in-out) forwards;
         animation-timeline: --nj-pricing;
-        animation-range: cover calc((3.29 + var(--nj-piece, 0) * 0.11 + var(--nj-card) * 0.137) / 11.33 * 100%) cover calc((3.62 + var(--nj-piece, 0) * 0.11 + var(--nj-card) * 0.137) / 11.33 * 100%),
-          cover calc((5.64 + var(--nj-piece, 0) * 0.068 + var(--nj-card) * 0.085) / 11.33 * 100%) cover calc((5.84 + var(--nj-piece, 0) * 0.068 + var(--nj-card) * 0.085) / 11.33 * 100%);
+        animation-range: cover calc((3.29 + var(--nj-piece, 0) * 0.11 + var(--nj-card) * 0.137) / 9 * 100%) cover calc((3.62 + var(--nj-piece, 0) * 0.11 + var(--nj-card) * 0.137) / 9 * 100%),
+          cover calc((5.64 + var(--nj-piece, 0) * 0.068 + var(--nj-card) * 0.085) / 9 * 100%) cover calc((5.84 + var(--nj-piece, 0) * 0.068 + var(--nj-card) * 0.085) / 9 * 100%);
       }
       .price-card-content > :nth-child(2) { --nj-piece: 1; }
       .price-card-content > :nth-child(3) { --nj-piece: 2; }
       .price-card-content > :nth-child(4) { --nj-piece: 3; }
-      /* the estimate panel */
-      .section-clipping-mask > .container {
-        position: static;
-        width: auto;
-        max-width: none;
-      }
-      .pricing-cta {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        display: grid;
-        align-items: center;
-        height: auto;
-        animation: nj-estimate 1ms var(--ease-power1-in-out) both;
-        animation-timeline: --nj-pricing;
-        animation-range: cover calc(7.41 / 11.33 * 100%) cover calc(8.56 / 11.33 * 100%);
-      }
       /* the line the blocks sink into, which waits at the bottom of the screen for the next section */
       .pricing::after {
         content: '';
@@ -547,7 +538,7 @@
         background: linear-gradient(90deg, var(--raspberry, #e03a5c) 33.33%, var(--coral, #f77a58) 33.33% 66.66%, var(--teal, #1c8675) 66.66%);
         animation: nj-shown 1ms step-end both;
         animation-timeline: --nj-pricing;
-        animation-range: cover calc(7.7 / 11.33 * 100%) cover calc(7.71 / 11.33 * 100%);
+        animation-range: cover calc(7.7 / 9 * 100%) cover calc(7.71 / 9 * 100%);
       }
     }
   }

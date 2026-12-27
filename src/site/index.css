@@ -99,8 +99,8 @@
   }
 
   /* Form fields (Home contact form, Estimate): the muted outline at rest is mwp-field-wrap's own gradient, set in the Designer. While the field inside has
-     focus, the bright one fades in, its colours run once round the outline and stop where they started. In code because the Designer has no state for
-     "something inside me has focus". Top and bottom halves slide opposite ways: a turning conic gradient races along the long sides. */
+     focus, the bright one fades in, its colours run once round the outline and stop where they started. In code because it is a second layer
+     over the Designer's outline, which a class can't add. Top and bottom halves slide opposite ways: a turning conic gradient races along the long sides. */
   .mwp-field-wrap {
     position: relative;
     isolation: isolate;

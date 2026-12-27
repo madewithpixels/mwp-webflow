@@ -2,6 +2,19 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 16:15 — Claude with Michael — Styles moved out of Webflow embeds and page heads (R-055)
+
+- **Changed:** Michael: "My feeling is that there is still a lot of CSS in custom code boxes or page embeds that would be better in the /src deployment. Find it and report back", then "yes - backed up. Be thorough". Five pieces moved: the no-JavaScript menu, project arrow and estimate rules (SB Header embed), the no-JavaScript folio wall rules (SB Header embed), the testimonial wall row moves (Home embed), the "Thanks" terminal styles (Contact Success, Estimate Success and Privacy heads) and the 404 heading styles (404 head). The hidden logo-grid embed on Home and its commented-out copy are deleted.
+- **Outputs:** `src/site/index.css`, `src/home/index.css`, shipped as `8488b26`. Site head (site.min.css) and Home head (home.min.css) point at it; the four page heads are empty; script pins unchanged. Published to staging only by Claude, 16:03. No Designer style, class, variable or interaction changed.
+- **Tidied on the way:** six no-JavaScript rules that Home held a second copy of; the no-JavaScript folio wall drift animation, which the embed had already switched off.
+- **Privacy:** its bigger terminal characters are kept by page ID, because it has no Thanks heading to go by. If that page is ever rebuilt from scratch, the ID in `src/site/index.css` needs changing.
+- **Checked how:** Chrome on the Mac. Before the switch, old and new styles compared on every element of the same loaded staging page, JavaScript off, at 1400, 820, 760 and 390 wide: Home, Estimate, a project page, Content use, Contact Success, Estimate Success, Privacy and the 404. The only difference was the pivot point of a folio wall layer that no longer rotates (not visible). Testimonial wall with JavaScript on, nine scroll positions at each width: row moves the same. After publishing: the same sizes and moves read back at all four widths; 47 pages use the new files; Contact Success, 404, the testimonial wall, the no-JavaScript Estimate page and folio wall looked at. **Not checked:** Safari, a real phone or simulator (Device Hub gave no window), Firefox, lite mode.
+- **Left in Webflow on purpose:** the folio tile shadow and the menu overlay position (Michael, 26 December: leave for now), two Designer-only style embeds, SmashBurger's and the estimate tool's own files.
+- **Still open:** the Cloudflare mirror still has the previous stylesheets; the next ship updates it.
+- **Needs Michael:** look at staging in Safari and on a phone (testimonial wall, Contact success, 404), then say when it can go to www. Check and back up.
+- **Next useful action:** publish to www on Michael's word.
+- **Rollback:** put the boxes and embeds back from `snapshots/2026-12-27-before-css-move/`, or restore Michael's Webflow backup from before 15:50.
+
 ## 27 December 2026, 13:05 — Claude with Michael — Faster Home animations; Back button fix (R-233, R-234)
 
 - **Changed (R-233, on staging):** Michael: "yes" to targets on three interactions, staging only. "Testimonial Wall" (3 actions), "Folio Wall" (10) and "Hero Nav Slide Desktop" (1) now change their variables on their own section instead of the whole page. Nothing else in them changed, apart from the arrows in three action names now reading `->`. Published to staging by Claude, 12:10. Not on www: "not yet - looks good though".

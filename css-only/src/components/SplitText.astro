@@ -1,0 +1,16 @@
+---
+/** Splits text into letters or words that can move one at a time. Each piece knows its place in the line: --i, counting from 0. */
+interface Props {
+  text: string;
+  by?: 'letters' | 'words';
+  /** The number the first piece starts at, when a line is made of several of these */
+  from?: number;
+}
+
+const { text, by = 'letters', from = 0 } = Astro.props;
+const words = text.split(' ');
+let i = from;
+const pieces = words.map((word) => (by === 'words' ? [{ piece: word, i: i++ }] : [...word].map((piece) => ({ piece, i: i++ }))));
+---
+
+{pieces.map((word, n) => <Fragment>{n > 0 && ' '}<span class="split-word">{word.map(({ piece, i }) => <span class="split-piece" style={`--i: ${i}`}>{piece}</span>)}</span></Fragment>)}

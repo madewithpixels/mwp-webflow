@@ -1,0 +1,40 @@
+---
+import wall from '../data/testimonial-wall.json';
+import quotes from '../data/testimonials.json';
+
+const [top, upper, middle, lower, bottom] = wall;
+---
+
+<section class="testi-wall" aria-label="Testimonials">
+  <span class="stop" id="testimonials"></span>
+  <div class="testi-wall_sticky">
+    <div class="testi-wall_stage" aria-hidden="true">
+      <div class="testi-wall_half is-top">
+        <div class="testi-wall_row is-front">{top.map((stack) => <div class="testi-wall_stack">{stack.map((colour) => <i class={`testi-wall_chip is-${colour}`}></i>)}</div>)}</div>
+        <div class="testi-wall_row is-inner">
+          {upper.map(([colour]) => <i class={`testi-wall_chip is-${colour}`}></i>)}
+          <div class="testi-wall_backrow">{upper.map(([colour]) => <i class={`testi-wall_chip is-${colour}`}></i>)}</div>
+        </div>
+      </div>
+      <div class="testi-wall_row is-middle">{middle.map(([colour]) => <i class={`testi-wall_chip is-${colour}`}></i>)}</div>
+      <div class="testi-wall_half is-bottom">
+        <div class="testi-wall_row is-inner">
+          {lower.map(([colour]) => <i class={`testi-wall_chip is-${colour}`}></i>)}
+          <div class="testi-wall_backrow">{lower.map(([colour]) => <i class={`testi-wall_chip is-${colour}`}></i>)}</div>
+        </div>
+        <div class="testi-wall_row is-front">{bottom.map((stack) => <div class="testi-wall_stack">{stack.map((colour) => <i class={`testi-wall_chip is-${colour}`}></i>)}</div>)}</div>
+      </div>
+    </div>
+    <div class="testi-wall_quotes">
+      <h3 class="testimonials-header">Testimonials</h3>
+      {
+        quotes.map((q, i) => (
+          <blockquote class="testi-wall_quote" style={`--i: ${i}`}>
+            <p class="testi-wall_text">{q.quote}</p>
+            <cite class="cite">{q.name}{q.role && <Fragment>,<br />{q.role}</Fragment>}</cite>
+          </blockquote>
+        ))
+      }
+    </div>
+  </div>
+</section>

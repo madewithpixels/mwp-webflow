@@ -1,0 +1,20 @@
+/* Work: W o r k arrives letter by letter once the section reaches the middle of the screen, and leaves the same way if you go
+   back up. The scroll only flips --arrived from 0 to 1; the transitions do the rest. From the "Work Header Desktop" interaction. */
+@keyframes work-arrived { from { --arrived: 0; } to { --arrived: 1; } }
+
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio {
+      view-timeline: --work block;
+      animation: work-arrived 1ms step-end both;
+      animation-timeline: --work;
+      animation-range: cover 50svh cover calc(50svh + 1px);
+    }
+    .work-letter {
+      opacity: var(--arrived, 1);
+      translate: 0 calc((1 - var(--arrived, 1)) * 24px);
+      transition: 0.1s var(--ease-power1-in-out) calc(var(--i) * 0.083s);
+      transition-property: opacity, translate;
+    }
+  }
+}

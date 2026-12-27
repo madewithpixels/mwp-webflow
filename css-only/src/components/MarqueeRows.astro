@@ -1,0 +1,30 @@
+---
+/** The rows of sectors inside the big letters. Shown twice, one on top of the other: plain, and in raspberry for the part that is lit. */
+interface Props {
+  class?: string;
+}
+
+const { class: extra } = Astro.props;
+const rows = [
+  ['Not-for-profits', 'Public & Private Sector'],
+  ['Charities', "SME's", 'Boutique Retailers'],
+  ['Commercial Manufacturing', 'Music Industry', 'Not-for-profits', 'Travel & Tourism'],
+  ['Healthcare', 'Arts & Publishing', 'Apps & Business Tools', 'Social Enterprise'],
+  ['Industry & Commerce', 'Visitor Attractions', 'Consultancy'],
+  ['E-commerce', 'Nightlife & Entertainment', 'Media'],
+  ['Retail', 'Museums & Heritage', 'Global Corporations'],
+];
+const copies = 4;
+---
+
+<div class:list={['marquee_rows', extra]}>
+  {
+    rows.map((row) => (
+      <div class="marquee_row">
+        <div class="marquee_track">
+          {Array.from({ length: copies }, () => row.map((sector) => <span class="marquee_item">{sector}<i class="dash"></i></span>))}
+        </div>
+      </div>
+    ))
+  }
+</div>

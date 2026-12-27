@@ -19,10 +19,14 @@
   let head = 0; // playhead, beats
   let following = false; // the canvas position is known
   let playing;
-  let step = 0; // one undo step per drag
+  let step = 0; // names each run of key presses, so it is one undo step
   const saves = [];
 
-  const all = () => files.flatMap((f) => f.timelines.map((t, n) => ({ file: f, line: t, n })));
+  let screen; // the canvas's size: a stylesheet can hold other numbers for smaller screens
+  let tops = new Map(); // how far down the page each section is, to list them in that order
+
+  const topOf = (t) => tops.get(t.line.selector) ?? Infinity;
+  const all = () => files.flatMap((f) => f.timelines.map((t, n) => ({ file: f, line: t, n }))).sort((a, b) => (topOf(a) === topOf(b) ? 0 : topOf(a) - topOf(b)));
   const now = () => all()[current];
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
@@ -42,26 +46,59 @@
   }
 
   async function load() {
+    const was = now()?.line.selector;
+    trees.clear();
     try {
       const paths = await cssFiles(STYLES);
       const texts = await Promise.all(paths.map(async (path) => ({ path, css: (await stacki.files.read({ path })).content })));
       eases = texts.flatMap((f) => T.eases(f.css));
-      files = texts.map((f) => ({ ...f, timelines: T.read(f.css) })).filter((f) => f.timelines.length > 0);
+      files = texts.map((f) => ({ ...f, timelines: T.read(f.css, screen) })).filter((f) => f.timelines.length > 0);
     } catch (error) {
       files = [];
       show(`The styles couldn't be read: ${error.message}`);
     }
-    if (current >= all().length) current = 0;
+    const onScreen = await arrange();
+    current = Math.max(0, all().findIndex((t) => t.line.selector === (was ?? onScreen)));
     if (selected && !trackOf(selected.track)) selected = undefined;
     draw();
     await place(true);
+  }
+
+  /** Finds how far down the page each timeline's section is. Gives back the one that is on screen. */
+  async function arrange() {
+    const found = [];
+    try {
+      const view = await stacki.canvas.getViewport();
+      if (view.device === 'canvas') return undefined;
+      for (const { line } of all()) {
+        const place = await findSection(line);
+        const rects = place ? (await stacki.node.measure({ nodeId: place.nodeId })).rects : [];
+        if (rects.length) found.push({ selector: line.selector, top: Math.min(...rects.map((r) => r.y)) });
+      }
+      tops = new Map(found.map((f) => [f.selector, f.top]));
+      found.sort((a, b) => a.top - b.top);
+      return (found.filter((f) => f.top <= view.heightPx / 2).at(-1) ?? found[0])?.selector;
+    } catch {
+      return undefined; // the page is still loading: the order can wait
+    }
+  }
+
+  /** The canvas changed size: some numbers may be different there. */
+  function resized(view) {
+    if (screen?.width === view.widthPx && screen?.height === view.heightPx) return;
+    screen = { width: view.widthPx, height: view.heightPx };
+    const selector = now()?.line.selector;
+    files = files.map((f) => ({ ...f, timelines: T.read(f.css, screen) }));
+    current = Math.max(0, all().findIndex((t) => t.line.selector === selector));
+    if (selected && !trackOf(selected.track)) selected = undefined;
+    draw();
   }
 
   const trackOf = (name) => now()?.line.tracks.find((t) => t.name === name);
 
   // ---------------------------------------------------------------- saving
 
-  /** Changes values in the file as it is on disk now, as one undo step (drags pass the same `merge`). */
+  /** Changes values in the file as it is on disk now, as one undo step (quick key presses pass the same `merge`). */
   let queue = Promise.resolve();
   function save(changes, label, merge) {
     const path = now().file.path;
@@ -76,15 +113,56 @@
         if (!out.applied) throw new Error(out.reason);
       }, merge ? { merge } : undefined);
       if (!done.applied) return say(done.reason);
-      const file = files.find((f) => f.path === path);
-      if (file && !drag) {
-        file.css = next;
-        file.timelines = T.read(next);
-        draw();
-      }
+      saved(path, next);
       return undefined;
     }).catch((error) => say(error.message));
     return queue;
+  }
+  function saved(path, css) {
+    const file = files.find((f) => f.path === path);
+    if (!file || drag) return;
+    file.css = css;
+    file.timelines = T.read(css, screen);
+    draw();
+  }
+
+  /** Saves a drag as it goes, so the canvas follows. However long it takes, it is all one undo step, which stays open until the
+      bar is let go of (d.done) or the drag is cancelled, when Stacki puts the file back. */
+  function saveDrag(d) {
+    const path = now().file.path;
+    queue = queue.then(async () => {
+      let css;
+      let last;
+      const done = await stacki.history.step(dragLabel(d), async () => {
+        for (;;) {
+          if (d.cancelled) throw new Error('Cancelled');
+          const finished = d.done;
+          const changes = JSON.stringify(d.changes);
+          if (changes !== last && (finished || canSave())) {
+            const { content } = await stacki.files.read({ path });
+            css = T.write(content, d.changes);
+            if (css === undefined) throw new Error("That value can't be used here, so nothing was changed.");
+            if (css !== content) {
+              saves.push(Date.now());
+              const out = await stacki.files.write({ path, content: css, label: dragLabel(d) });
+              if (!out.applied) throw new Error(out.reason);
+            }
+            last = changes;
+          }
+          if (finished) return;
+          await new Promise((wake) => {
+            d.wake = wake;
+            setTimeout(wake, SAVE_EVERY);
+          });
+        }
+      });
+      if (d.cancelled) return load();
+      if (!done.applied) {
+        say(done.reason);
+        return load();
+      }
+      return saved(path, css);
+    }).catch((error) => (d.cancelled ? load() : say(error.message)));
   }
   const canSave = () => {
     const minute = Date.now() - 60000;
@@ -100,6 +178,8 @@
 
   function show(message, action) {
     const note = $('note');
+    if (!note.hidden && note.dataset.message === message) return; // redrawing it would take the button from under the pointer
+    note.dataset.message = message ?? '';
     note.hidden = !message;
     note.replaceChildren(message ?? '');
     if (message && action) {
@@ -282,6 +362,7 @@
       field('Start', T.format(from), asNumber((n) => save(moved(track, lane, n - from), `Move ${track.label.toLowerCase()}`))),
       field('Length', T.format(track.length.value), asNumber((n) => (n > 0 ? save([{ address: track.length.address, value: T.format(n) }], `${track.label} length`) : say('The length must be more than 0.')))),
     ];
+    if (track.upTo) parts.splice(1, 0, el('span', 'faint', `on screens up to ${track.upTo}`));
     if (track.stagger) parts.push(field('Stagger', T.format(track.stagger.value), asNumber((n) => save([{ address: track.stagger.address, value: T.format(n) }], `${track.label} stagger`))));
     if (track.ease) parts.push(easeField(track));
     for (const s of track.settings) {
@@ -373,7 +454,7 @@
     live.classList.add('is-dragging');
     live.setPointerCapture(e.pointerId);
     const was = { starts: track.lanes.map((l) => l.start.value), length: track.length.value, ...span(track, lane) };
-    drag = { id: e.pointerId, track, lane, clip: live, was, edge: e.target.classList.contains('is-start') ? 'start' : e.target.classList.contains('is-end') ? 'end' : 'move', x: e.clientX, targets: edges(track, lane), merge: `drag-${++step}`, changes: [], saved: 0, timer: 0 };
+    drag = { id: e.pointerId, track, lane, clip: live, was, edge: e.target.classList.contains('is-start') ? 'start' : e.target.classList.contains('is-end') ? 'end' : 'move', x: e.clientX, targets: edges(track, lane), changes: [] };
   });
 
   window.addEventListener('pointermove', (e) => {
@@ -407,14 +488,9 @@
     }
     redrawClips();
     inspect();
-    // save now and then on the way, so the canvas keeps up
-    if (!drag.timer && canSave()) {
-      const d = drag;
-      d.timer = setTimeout(() => {
-        d.timer = 0;
-        if (drag === d) save(d.changes, dragLabel(d), d.merge);
-      }, Math.max(0, SAVE_EVERY - (Date.now() - d.saved)));
-      d.saved = Date.now();
+    if (!drag.saving) {
+      drag.saving = true;
+      saveDrag(drag);
     }
   });
 
@@ -423,14 +499,12 @@
   function drop(cancelled) {
     if (!drag) return;
     const d = drag;
-    clearTimeout(d.timer);
     d.clip.classList.remove('is-dragging');
     drag = undefined;
-    if (cancelled) {
-      load();
-      return;
-    }
-    if (d.moved) save(d.changes, dragLabel(d), d.merge);
+    d.cancelled = cancelled;
+    d.done = true;
+    d.wake?.();
+    if (cancelled && !d.saving) load();
   }
   window.addEventListener('pointerup', (e) => { if (e.pointerId === drag?.id) drop(false); });
   window.addEventListener('pointercancel', (e) => { if (e.pointerId === drag?.id) drop(true); });
@@ -481,9 +555,11 @@
   let section; // the scrolled section on the canvas: { nodeId, page }
   let ground; // how far down the page it starts, for one size of canvas
 
-  /** Finds the timeline's section on the open page: an element with its class, or a component whose root has it. */
-  async function findSection() {
-    const cls = /\.([\w-]+)$/.exec(now()?.line.selector ?? '')?.[1];
+  const trees = new Map(); // the classes on each component's outermost element
+
+  /** Finds a timeline's section on the open page: an element with its class, or a component whose root has it. */
+  async function findSection(line) {
+    const cls = /\.([\w-]+)$/.exec(line?.selector ?? '')?.[1];
     const page = cls && (await stacki.page.get());
     if (!page) return undefined;
     const flat = [];
@@ -495,8 +571,8 @@
     for (const n of flat.filter((f) => f.kind === 'component')) {
       components ??= await astroFiles('src/components');
       const path = components.find((p) => p.endsWith(`/${n.name}.astro`));
-      const tree = path && (await stacki.page.getTree({ path }));
-      if (tree?.nodes.some((c) => c.classes.includes(cls))) return { nodeId: n.id };
+      if (path && !trees.has(path)) trees.set(path, (await stacki.page.getTree({ path })).nodes.flatMap((c) => c.classes));
+      if (path && trees.get(path).includes(cls)) return { nodeId: n.id };
     }
     return undefined;
   }
@@ -513,18 +589,24 @@
     if (!rects.length) return undefined;
     const top = Math.min(...rects.map((r) => r.y));
     const height = Math.max(...rects.map((r) => r.y + r.height)) - top;
-    return { view, top, height, travel: height - view.heightPx, size: `${view.widthPx}/${view.heightPx}/${Math.round(height)}` };
+    const cover = now().line.range === 'cover';
+    return { view, top: cover ? top - view.heightPx : top, height, travel: height + (cover ? view.heightPx : -view.heightPx), size: `${view.widthPx}/${view.heightPx}/${Math.round(height)}` };
   }
 
   /** Reads where the canvas is scrolled to, and moves the playhead there. */
   let looking = false;
+  let lookAgain = false;
   async function place(again) {
-    if (looking || drag) return;
+    if (looking || drag) {
+      lookAgain ||= again;
+      return;
+    }
     looking = true;
     try {
-      if (again || !section) section = await findSection();
+      if (again || !section) section = await findSection(now()?.line);
       const m = section && (await measure());
       const stretched = m?.view.device === 'canvas';
+      if (m && !stretched) resized(m.view);
       following = Boolean(m) && !stretched && m.travel > 0;
       if (!now()) show();
       else if (stretched) show('The playhead needs one screen size at a time.', { label: 'Show desktop', run: () => stacki.canvas.setDevice({ device: 'desktop' }).then(() => setTimeout(() => place(true), 600)) });
@@ -540,6 +622,10 @@
     } finally {
       looking = false;
     }
+    if (lookAgain) {
+      lookAgain = false;
+      await place(true);
+    }
   }
   setInterval(() => { if (!document.hidden && !scrubbing && !playing) place(false); }, 250);
 
@@ -547,6 +633,18 @@
     if (!now()) return;
     $('playhead').style.left = x(head);
     $('time').textContent = head.toFixed(2);
+  }
+
+  /** Measures after a scroll. A long page takes a moment to arrive, so this waits until two looks agree. */
+  async function settled(before) {
+    let last = await measure();
+    for (let tries = 0; tries < 12; tries++) {
+      await new Promise((done) => setTimeout(done, 40));
+      const next = await measure();
+      if (Math.abs(next.top - last.top) < 0.5 && (Math.abs(next.top - before) > 0.5 || tries > 6)) return next;
+      last = next;
+    }
+    return last;
   }
 
   /** Scrolls the canvas to a beat. */
@@ -568,7 +666,7 @@
           if (!m) break;
           const y = Math.round(m.travel / 3);
           await stacki.canvas.scrollTo({ x: 0, y, block: 'start' });
-          const after = await measure();
+          const after = await settled(m.top);
           ground = { top: after.top + y, travel: after.travel, size: after.size };
         }
         await stacki.canvas.scrollTo({ x: 0, y: Math.max(0, Math.round(ground.top + (to / now().line.beats) * ground.travel)), block: 'start' });
@@ -642,6 +740,8 @@
   $('which').addEventListener('change', (e) => {
     current = Number(e.target.value);
     selected = undefined;
+    section = ground = undefined;
+    following = false;
     draw();
     place(true);
   });
@@ -667,7 +767,7 @@
     clearTimeout(reload);
     reload = setTimeout(load, 80);
   });
-  stacki.on('page.change', () => { section = ground = undefined; place(true); });
+  stacki.on('page.change', () => { section = ground = undefined; load(); });
   stacki.on('canvas.change', () => { ground = undefined; place(false); });
 
   load();

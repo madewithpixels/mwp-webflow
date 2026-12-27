@@ -5,7 +5,7 @@
 .folio-wall {
   --tile: max(24svh, 14vw);
   --tile-gap: 0.5rem;
-  --line: 8px; /* the colour line, including its 1px edges */
+  --line: 8.4px; /* the colour line, including its 1px edges */
   --copy-gap: calc(var(--section-padding) + 0.9rem); /* the same above the heading and below the strapline */
 
   position: relative;

@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: extra } = Astro.props;
+---
+
+<div class:list={['separator', extra]} aria-hidden="true">
+  <span class="separator_block is-raspberry"></span>
+  <span class="separator_block is-coral"></span>
+  <span class="separator_block is-teal"></span>
+</div>

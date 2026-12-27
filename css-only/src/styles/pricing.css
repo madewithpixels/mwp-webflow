@@ -1,0 +1,187 @@
+/* Pricing: how it looks at rest, three cards and then the estimate panel. services-timeline.css adds the movement. */
+.pricing {
+  --card-gap: min(2.4vw, 48px);
+
+  position: relative;
+}
+.pricing-shape {
+  display: none; /* only the moving version draws the colours separately */
+}
+.pricing-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, min((100vw - 4 * var(--card-gap)) / 3, 600px));
+  gap: var(--card-gap);
+  justify-content: center;
+  padding-block: calc(var(--section-padding) * 2);
+}
+.pricing-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  min-width: 0;
+  padding: 3vw 2.4vw;
+  border-radius: 0 var(--border-radius) var(--border-radius) var(--border-radius);
+  background-color: var(--card-colour);
+}
+.pricing-block > p {
+  max-width: 50ch;
+}
+.is-raspberry { --card-colour: var(--raspberry-dark); }
+.is-coral { --card-colour: var(--coral-dark); }
+.is-teal { --card-colour: var(--teal); }
+
+.pricing-header {
+  min-height: 2lh;
+  margin-bottom: 0;
+  color: var(--offwhite);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: var(--leading-r);
+}
+.pricing-strapline {
+  align-self: stretch;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 calc(var(--border-radius) / 3) calc(var(--border-radius) / 3) calc(var(--border-radius) / 3);
+  background-color: var(--darkgrey);
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: var(--leading-xl);
+  letter-spacing: var(--kern-wide-l);
+  text-transform: uppercase;
+  text-wrap: pretty;
+}
+.price-block {
+  margin-top: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.price {
+  padding-block: 0.25rem 0.2rem;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: var(--leading-s);
+  letter-spacing: var(--kern-tight-xxxs);
+  -webkit-text-stroke: 1px;
+}
+
+/* the estimate panel */
+.pricing-cta {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-inline: var(--section-padding);
+}
+.cta-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  align-self: end;
+  text-wrap: balance;
+}
+.pricing-header.cta-header {
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 4vw, 3.5em);
+}
+.pricing-cta-para {
+  max-width: 40ch;
+  margin-bottom: 2.5vw;
+}
+.icon-arrow {
+  justify-self: end;
+  padding: 0;
+}
+.icon-arrow:hover .segment-01 { background-color: var(--raspberry); }
+.icon-arrow:hover .segment-02 { background-color: var(--coral); }
+.icon-arrow:hover .segment-03 { background-color: var(--teal); }
+
+/* tablets: the cards run down the page, full width */
+@media (max-width: 991px) {
+  .pricing-wrapper {
+    display: block;
+    padding-block: var(--section-padding) 0;
+  }
+  .pricing-block {
+    padding: 7.5vw;
+    border-radius: 0;
+  }
+  .pricing-cta {
+    min-height: 0;
+    padding-block: calc(var(--section-padding) * 2);
+  }
+  .price {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  .icon-arrow {
+    width: 100%;
+  }
+}
+@media (max-width: 479px) {
+  .pricing-block {
+    min-height: 100svh;
+    padding: calc(5.3rem + 7.5vw) 7.5vw 7.5vw;
+  }
+  .pricing-header {
+    font-size: clamp(1.8rem, 2.5vw, 2.25rem);
+  }
+  .price {
+    font-size: 4rem;
+  }
+  .cta-grid {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2.5rem;
+  }
+  .pricing-header.cta-header {
+    max-width: 12ch;
+    color: var(--raspberry);
+  }
+  .pricing-cta-para {
+    max-width: 23ch;
+    margin: 0;
+  }
+  .cta-content-wrapper,
+  .cta-content-wrapper .instant-quote-btn {
+    width: 100%;
+  }
+  .cta-content-wrapper .instant-quote-btn .button-inner {
+    font-size: 5.5vw;
+  }
+  .icon-arrow {
+    display: none;
+  }
+}
+
+/* Portrait phones: the cards stack. Each one sticks to the top and waits there half a screen, the next slides over it, and Work
+   slides over the estimate panel at the end. The screen is measured in em, so with very large text, when a card would be taller
+   than the screen, the cards simply follow each other. */
+@media (max-width: 479px) and (min-height: 40em) and (min-width: 20em) {
+  .pricing-wrapper {
+    display: contents; /* so every card, and the estimate panel, shares one place to stick in */
+  }
+  .pricing-block,
+  .pricing-cta {
+    position: sticky;
+    top: 0;
+    min-height: 100lvh;
+  }
+  .pricing-block {
+    margin-bottom: 50svh;
+  }
+  .pricing-cta {
+    align-items: end;
+    padding-bottom: calc(100lvh - 100svh + 4rem);
+    background-color: var(--backdrop);
+  }
+  .separator.is-under-pricing {
+    display: none; /* Work brings its own line */
+  }
+  .pricing_stage::after {
+    display: block;
+    height: 150lvh; /* half a screen to read the panel, then it waits while Work comes up over it */
+    content: '';
+  }
+  .about + .from-work-on {
+    margin-top: -100lvh;
+  }
+}

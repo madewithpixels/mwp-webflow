@@ -1,12 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Contact from '../components/Contact.astro';
+import Expertise from '../components/Expertise.astro';
 import FolioWall from '../components/FolioWall.astro';
+import Intro from '../components/Intro.astro';
 import Opening from '../components/Opening.astro';
+import Pricing from '../components/Pricing.astro';
+import OurPromise from '../components/OurPromise.astro';
+import Separator from '../components/Separator.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import Terminal from '../components/Terminal.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Work from '../components/Work.astro';
 ---
 
 <Layout title="madewithpixels, CSS only">
   <Terminal />
+  <SiteHeader />
   <Opening />
-  <FolioWall />
+  <main>
+    <FolioWall />
+    <Intro />
+    <div class="about">
+      <Separator class="is-stuck-top is-over-promise" />
+      <OurPromise />
+      <div class="services">
+        <Expertise />
+        <Pricing />
+      </div>
+    </div>
+    <div class="from-work-on">
+      <Separator class="is-stuck-top" />
+      <Work />
+      <Testimonials />
+      <Contact />
+    </div>
+  </main>
 </Layout>

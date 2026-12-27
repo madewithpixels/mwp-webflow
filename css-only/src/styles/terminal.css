@@ -35,8 +35,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(ellipse at center, transparent 45%, var(--slate) 115%),
-    repeating-linear-gradient(to bottom, rgb(from var(--slate) r g b / 0.75) 0 1px, transparent 1px var(--dot));
+    radial-gradient(ellipse at center, transparent 45%, var(--backdrop) 115%),
+    repeating-linear-gradient(to bottom, rgb(from var(--backdrop) r g b / 0.75) 0 1px, transparent 1px var(--dot));
 }
 
 @media (max-width: 767px) {

@@ -1,0 +1,37 @@
+---
+import MarqueeRows from './MarqueeRows.astro';
+import SplitText from './SplitText.astro';
+---
+
+<section class="promise" aria-label="Our promise">
+  <div class="promise_sticky">
+    <div class="bg-text-header-wrapper top" aria-hidden="true">
+      <div class="big-bg-header ethos"><SplitText text="HOW?" /></div>
+    </div>
+    <div class="container about-top-track">
+      <div class="is-twocol is-about-stage">
+        <div class="about-phone-big" aria-hidden="true">HOW?</div>
+        <div class="about-stage">
+          <h4 class="about-h4">
+            <span class="sr-only">Our promise: Personal service. Agency-level expertise. Freelance prices.</span>
+            <span aria-hidden="true"><strong><SplitText text="Our promise:" /></strong><br /><SplitText text="Personal service." from={11} /><br /><SplitText text="Agency-level expertise." from={27} /><br /><SplitText text="Freelance prices." from={49} /></span>
+          </h4>
+        </div>
+        <div class="content-wrapper top">
+          <p>You’ll work directly with the people creating your website. No account managers. No unnecessary layers. Just experienced designers and developers focused on doing great work.</p>
+          <p>All of this means that we're able to offer a service that competes with the big guns; yet comes with an affordable price tag.</p>
+          <p class="has-zero-padding-bottom"><strong>Great news for you and your project.</strong></p>
+        </div>
+      </div>
+    </div>
+    <aside class="marquee" aria-label="Sectors served">
+      <div class="marquee_sweep"></div>
+      <h2 class="marquee_heading"><span>We Work With</span></h2>
+      <div class="marquee_window">
+        <MarqueeRows />
+        <MarqueeRows class="is-lit" />
+        <div class="marquee_heading is-window" aria-hidden="true"><span>We Work With</span></div>
+      </div>
+    </aside>
+  </div>
+</section>

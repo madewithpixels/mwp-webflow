@@ -1,0 +1,39 @@
+---
+import SplitText from './SplitText.astro';
+
+const assets = 'https://cdn.prod.website-files.com/683cced100c63d0f60a847a3/';
+---
+
+<div class="expertise">
+  <div class="bg-text-header-wrapper bottom" aria-hidden="true">
+    <div class="big-bg-header tech"><SplitText text="TECH" /></div>
+  </div>
+  <div class="container">
+    <div class="is-twocol expertise_columns">
+      <div class="content-wrapper is-about-track">
+        <div class="about-phone-big is-tech" aria-hidden="true">TECH</div>
+        <div class="about-stage is-expertise">
+          <h4 class="about-h4">
+            <span class="sr-only">Our expertise. Your website. Built to last.</span>
+            <span aria-hidden="true"><strong><SplitText text="Our expertise." /></strong><br /><SplitText text="Your website." from={13} /><br /><SplitText text="Built to last." from={25} /></span>
+          </h4>
+        </div>
+        <div class="about-stage is-second">
+          <p>Websites shouldn’t need replacing every few years. We build on proven platforms with clean code, scalable content-management and solid technical foundations. Accessibility and sustainability are at the core of every decision, so your investment continues to deliver long after launch.</p>
+        </div>
+      </div>
+      <aside class="focus-wrapper">
+        <h4 class="focussed-heading">We're focussed on...</h4>
+        <div class="focus-block">
+          <img class="icon-webflow" src={assets + '6a33cb2385d170cc293ab3a9_IconWebflow.svg'} alt="" />
+          <div><strong class="heavy-text">Webflow<br />100%</strong> bespoke websites without the complexity and cost of a traditional custom build.</div>
+        </div>
+        <div class="focus-block">
+          <img class="icon-lovable" src={assets + '6aacf4f9634db7f6d06a7f1e_a56f1d65c7d0357f7fab4935d8bf7e15_Lovable.svg'} alt="" />
+          <div><strong class="heavy-text">Lovable</strong><br />Bringing your business ideas to life with sustainable development, maintenance and ownership costs.</div>
+        </div>
+        <div class="type-block">Thoughtful design<br />Sustainable development<br />Long term support</div>
+      </aside>
+    </div>
+  </div>
+</div>

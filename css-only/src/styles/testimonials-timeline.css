@@ -1,0 +1,212 @@
+/* Testimonials: the movement. 217 beats, the units of the "Testimonial Wall" interaction (209, plus the 8 that testi-reveal.js
+   adds to slow the opening). One screen is held still while they pass.
+
+     0 to 18      the wall of bubbles straightens up as Work lifts off it
+     20 to 25     it parts, and the quotes come through one at a time, 14 beats apart
+     196 to 201   it closes
+     207 to 217   it leans away, and Contact comes up over it */
+
+.testi-wall {
+  --beats: 217;
+  --scroll-length: 2094svh;
+
+  --straighten-at: 0;
+  --straighten-for: 18;
+  --straighten-ease: var(--ease-sine-in-out);
+  --straighten-tilt: -20deg;
+  --straighten-scale: 1.45;
+
+  --part-at: 20;
+  --part-for: 5;
+  --part-ease: var(--ease-sine-in-out);
+
+  --title-at: 23;
+  --title-for: 5;
+  --title-ease: var(--ease-sine-in-out);
+  --title-out-at: 52;
+  --title-out-for: 5;
+
+  /* the quotes: each one arrives, drifts while you read it, and leaves */
+  --quotes-at: 54;
+  --quotes-for: 5;
+  --quotes-stagger: 14;
+  --quotes-count: 10;
+  --quotes-ease: var(--ease-sine-in-out);
+  --quotes-out-at: 66;
+  --quotes-out-for: 5;
+  --quotes-out-stagger: 14;
+  --quotes-out-count: 10;
+
+  --close-at: 196;
+  --close-for: 5;
+  --close-ease: var(--ease-sine-in-out);
+
+  --lean-at: 207;
+  --lean-for: 10;
+  --lean-ease: var(--ease-sine-in-out);
+  --lean-tilt: 20deg;
+  --lean-scale: 1.45;
+}
+
+/* 0 = wall closed, 1 = wall parted. The rows, their blur and their colour all follow it. */
+@property --parted { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+@keyframes wall-part { to { --parted: 1; } }
+@keyframes wall-close { to { --parted: 0; } }
+@keyframes wall-straighten { from { rotate: var(--straighten-tilt); scale: var(--straighten-scale); } }
+@keyframes wall-lean { to { rotate: var(--lean-tilt); scale: var(--lean-scale); } }
+@keyframes wall-fade { to { opacity: 0; } }
+@keyframes bubbles-slide { from { transform: translateX(var(--slide-1)); } to { transform: translateX(var(--slide-2)); } }
+@keyframes bubbles-drift { to { transform: translateX(var(--slide-3)); } }
+@keyframes back-drift { to { transform: translateX(-38%); } }
+@keyframes quote-in { from { opacity: 0; translate: 110%; } to { translate: 2.5%; } }
+@keyframes quote-drift { to { translate: -2.5%; } }
+@keyframes quote-out { to { translate: -115%; } }
+@keyframes title-out { to { opacity: 0; translate: -115%; } }
+
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    main {
+      timeline-scope: --contact; /* the wall fades as Contact arrives */
+    }
+    .testi-wall {
+      height: var(--scroll-length);
+      margin-top: -100svh; /* waits under Work, which lifts off it */
+      view-timeline: --testimonials block;
+      animation: wall-part 1ms var(--part-ease) both, wall-close 1ms var(--close-ease) forwards;
+      animation-timeline: --testimonials;
+      animation-range-start: contain calc(var(--part-at) / var(--beats) * 100%), contain calc(var(--close-at) / var(--beats) * 100%);
+      animation-range-end: contain calc((var(--part-at) + var(--part-for)) / var(--beats) * 100%),
+        contain calc((var(--close-at) + var(--close-for)) / var(--beats) * 100%);
+    }
+    .testi-wall > .stop {
+      top: 300svh; /* just after the title has arrived */
+    }
+    .portfolio {
+      box-shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 20px 36px rgb(0 0 0 / 0.45), 0 72px 160px rgb(0 0 0 / 0.55);
+      clip-path: inset(0 0 -320px); /* the shadow falls below only */
+    }
+    .testi-wall_sticky {
+      position: sticky;
+      top: 0;
+      display: grid;
+      grid-template: 100% / 100%;
+      place-items: center;
+      height: var(--screen);
+      overflow: hidden;
+    }
+    .testi-wall_stage,
+    .testi-wall_quotes {
+      grid-area: 1 / 1;
+    }
+
+    .testi-wall_stage {
+      display: flex;
+      animation: wall-straighten 1ms var(--straighten-ease) both, wall-lean 1ms var(--lean-ease) forwards, wall-fade 1ms var(--ease-power2-in-out) forwards;
+      animation-timeline: --testimonials, --testimonials, --contact;
+      animation-range-start: contain calc(var(--straighten-at) / var(--beats) * 100%), contain calc(var(--lean-at) / var(--beats) * 100%), cover 0%;
+      animation-range-end: contain calc((var(--straighten-at) + var(--straighten-for)) / var(--beats) * 100%),
+        contain calc((var(--lean-at) + var(--lean-for)) / var(--beats) * 100%), cover 33%;
+    }
+
+    /* Each row slides one way while the wall straightens, then drifts back. The outer rows and the inner ones go opposite ways. */
+    .testi-wall_row {
+      --slide-1: 10.5%;
+      --slide-2: -10.5%;
+      --slide-3: -27.5%;
+
+      position: relative;
+      z-index: 1;
+      translate: 0 calc(var(--parted) * var(--move, 0%));
+      filter: drop-shadow(0 calc(0.6 * var(--unit)) calc(1.2 * var(--unit)) rgb(0 0 0 / 0.28));
+      animation: bubbles-slide 1ms var(--straighten-ease) both, bubbles-drift 1ms linear forwards;
+      animation-timeline: --testimonials;
+      animation-range-start: contain calc(var(--straighten-at) / var(--beats) * 100%), contain calc((var(--straighten-at) + var(--straighten-for)) / var(--beats) * 100%);
+      animation-range-end: contain calc((var(--straighten-at) + var(--straighten-for)) / var(--beats) * 100%), contain 100%;
+    }
+    .testi-wall_row.is-inner {
+      --slide-1: -9.75%;
+      --slide-2: 9.75%;
+      --slide-3: 26.75%;
+
+      z-index: 0;
+      filter: drop-shadow(0 calc(0.6 * var(--unit)) calc(1.2 * var(--unit)) rgb(0 0 0 / 0.28)) blur(calc(var(--parted) * 5px));
+    }
+    .testi-wall_row.is-middle {
+      opacity: calc(1 - 1.6 * var(--parted));
+    }
+    /* how far the wall parts: the halves move, and the rows inside them move further */
+    .testi-wall_half { translate: 0 calc(var(--parted) * var(--half-move)); }
+    .testi-wall_half.is-top { --half-move: -28%; }
+    .testi-wall_half.is-bottom { --half-move: 28%; }
+    .is-top .is-front { --move: -28%; }
+    .is-top .is-inner { --move: -152%; }
+    .is-bottom .is-front { --move: 28%; }
+    .is-bottom .is-inner { --move: 152%; }
+
+    /* the rows behind go darker and softer, with a fainter copy tucked under them */
+    .is-inner .testi-wall_chip {
+      background-color: color-mix(in srgb, var(--slate) calc(var(--parted) * 50%), var(--chip));
+    }
+    .is-inner .testi-wall_backrow .testi-wall_chip {
+      background-color: color-mix(in srgb, var(--slate) calc(50% + var(--parted) * 25%), var(--chip));
+    }
+    .testi-wall_backrow {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      margin-left: calc(-11 * var(--unit));
+      opacity: var(--parted);
+      filter: blur(calc(var(--parted) * 10px));
+      scale: 0.8;
+      translate: 0 calc(var(--parted) * var(--tuck));
+      animation: back-drift 1ms linear both;
+      animation-timeline: --testimonials;
+      animation-range: contain calc(var(--straighten-for) / var(--beats) * 100%) contain 100%;
+    }
+    .is-top .testi-wall_backrow { --tuck: 33%; }
+    .is-bottom .testi-wall_backrow { --tuck: -33%; }
+
+    /* the title and the quotes share one place on the screen */
+    .testi-wall_quotes {
+      z-index: 2;
+      place-items: center start;
+      gap: 0;
+      padding-block: 0;
+    }
+    .testimonials-header,
+    .testi-wall_quote {
+      grid-area: 1 / 1;
+      width: 100%;
+      animation: 1ms;
+      animation-fill-mode: both, forwards, forwards;
+      animation-timeline: --testimonials;
+      animation-timing-function: var(--quotes-ease), linear, var(--quotes-ease);
+      animation-range-start: contain calc(var(--in) / var(--beats) * 100%), contain calc((var(--in) + 5) / var(--beats) * 100%), contain calc(var(--out) / var(--beats) * 100%);
+      animation-range-end: contain calc((var(--in) + 5) / var(--beats) * 100%), contain calc((var(--in) + var(--drift, 10)) / var(--beats) * 100%),
+        contain calc((var(--out) + 5) / var(--beats) * 100%);
+    }
+    .testimonials-header {
+      --in: var(--title-at);
+      --out: var(--title-out-at);
+      --drift: 27;
+      animation-name: fade-in, quote-drift, title-out;
+    }
+    .testi-wall_quote {
+      margin-left: 0;
+      --in: calc(var(--quotes-at) + var(--i) * var(--quotes-stagger));
+      --out: calc(var(--quotes-out-at) + var(--i) * var(--quotes-out-stagger));
+      animation-name: quote-in, quote-drift, quote-out;
+    }
+    /* the words fade as each one leaves */
+    .testi-wall_quote > *,
+    .testimonials-header {
+      --fade: calc(var(--out) / var(--beats) * 100%);
+    }
+    .testi-wall_quote > * {
+      animation: fade-out 1ms var(--quotes-ease) forwards;
+      animation-timeline: --testimonials;
+      animation-range: contain var(--fade) contain calc((var(--out) + 5) / var(--beats) * 100%);
+    }
+  }
+}

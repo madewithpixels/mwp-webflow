@@ -2,18 +2,50 @@
 :root {
   /* colours */
   --raspberry: #e03a5c;
+  --raspberry-dark: color-mix(in hsl, var(--raspberry) 90%, var(--darkgrey) 10%);
   --coral: #f77a58;
+  --coral-dark: #e36b4d;
   --teal: #1c8675;
   --slate: #223f45;
+  --backdrop: #2b464e; /* the page behind everything */
+  --big-word: hsl(195 28.93% 23.73%); /* HOW? and TECH, just off the backdrop */
+  --marquee-sweep: #27434a;
+  --keylines: #42595e;
   --offwhite: #e6e6e6;
+  --lightgrey: #e4e0e1;
+  --darkgrey: #2c2c2c;
 
   /* type */
   --brand: 'Apercu', 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Source Serif 4', Georgia, serif;
+  --leading-s: 0.8;
+  --leading-n: 1;
+  --leading-r: 1.19;
+  --leading-l: 1.35;
+  --leading-xl: 1.5;
+  --leading-xxl: 1.75;
+  --kern-tight-xxxs: -0.06em;
+  --kern-tight-xxs: -0.03em;
+  --kern-tight-xs: -0.025em;
+  --kern-tight-s: -0.015em;
+  --kern-wide-l: 0.05em;
+  --kern-wide-xl: 0.175em;
+  --kern-wide-xxl: 0.45em;
 
   /* spacing */
   --section-padding: 7.5vw;
+  --content-width: calc(100% - 2 * var(--section-padding));
+  --max-width: 1200px;
+  --paragraph-padding: 1.5rem;
+  --border-radius: 3rem;
+  --line: 8.4px; /* the three-colour line, including its 1px edges */
   --screen: 100svh;
+  --hero-height: 100svh;
+
+  /* the pixel heart */
+  --pixel-size: 16px;
+  --pixel-gap: 2px;
+  --pixel-corner: 3px;
 }
 
 @media (min-width: 1280px) {
@@ -21,11 +53,36 @@
     --section-padding: 5vw;
   }
 }
+@media (min-width: 1440px) {
+  :root {
+    --max-width: 1400px;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --max-width: 1600px;
+  }
+}
 
 /* tablets and phones: the full height, so nothing shows below the wall when the browser's toolbar slides away */
 @media (max-width: 991px) {
   :root {
     --screen: 100lvh;
+    --hero-height: 100dvh;
+    --pixel-corner: 2px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --border-radius: 2rem;
+    --pixel-size: 10px;
+    --pixel-gap: 1px;
+  }
+}
+@media (max-width: 479px) {
+  :root {
+    --hero-height: 100svh;
+    --pixel-size: 12px;
   }
 }
 
@@ -35,6 +92,12 @@
   font-weight: 700;
   font-display: swap;
   src: url('https://cdn.prod.website-files.com/683cced100c63d0f60a847a3/683cd03853773d9881c1cc2f_Apercu-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Apercu';
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://cdn.prod.website-files.com/683cced100c63d0f60a847a3/683cd03853773d9881c1cc46_Apercu-Regular.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Source Serif 4';

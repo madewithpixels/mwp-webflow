@@ -1,0 +1,47 @@
+---
+import ArrowTile from './ArrowTile.astro';
+
+const links = [
+  { name: 'Home', to: '#top' },
+  { name: 'About', to: '#about' },
+  { name: 'Pricing', to: '#pricing' },
+  { name: 'Work', to: '#work' },
+  { name: 'Testimonials', to: '#testimonials' },
+  { name: 'Contact', to: '#contact' },
+];
+---
+
+<a class="skip-link" href="#about">Skip to main content</a>
+
+<!-- The menu is open while the address ends in #menu. A link inside it changes the address, so choosing one also closes it. -->
+<nav class="menu" id="menu" aria-label="Site navigation">
+  <span class="menu_wipe is-raspberry"></span>
+  <span class="menu_wipe is-coral"></span>
+  <span class="menu_wipe is-teal"></span>
+  <span class="menu_wipe is-slate"></span>
+  <ul class="menu_links">
+    {links.map(({ name, to }, i) => <li class="menu_line" style={`--i: ${i}`}><a class="menu_link" href={to}>{name}</a></li>)}
+    <li class="menu_line" style="--i: 6">
+      <a class="instant-quote-btn is-in-menu" href="https://www.madewithpixels.co.uk/estimate">
+        <span class="button-inner">Instant Estimate <ArrowTile /></span>
+      </a>
+    </li>
+  </ul>
+  <a class="menu_small" href="https://www.madewithpixels.co.uk/privacy-policy">Privacy policy</a>
+</nav>
+
+<header class="header">
+  <div class="header_inner">
+    <div class="header_buttons">
+      <a class="menu-button is-burger" href="#menu" aria-label="Open the menu"><span></span><span></span><span></span></a>
+      <a class="menu-button is-close" href="#menu-closed" aria-label="Close the menu"><span></span><span></span></a>
+      <a class="menu-button is-tel" href="tel:+447515392390" aria-label="Call madewithpixels on +44(0)7515 392390">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M6 5.5h12M6 18h12" /></svg>
+      </a>
+      <a class="menu-button is-email" href="mailto:michael@madewithpixels.co.uk?subject=Enquiry%20from%20website" aria-label="Email madewithpixels">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="M3.5 7 12 12.5 20.5 7" /></svg>
+      </a>
+    </div>
+  </div>
+  <span id="menu-closed"></span>
+</header>

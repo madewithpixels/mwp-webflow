@@ -1,0 +1,349 @@
+/* Our expertise and Pricing: the movement. They share one timeline because pricing plays over the expertise panel, which stays
+   where it is behind it. A beat is one screen of scrolling, counted from the moment the panel appears ("cover").
+
+     0.9 to 1.7    the expertise panel's text arrives
+     2 to 3        it leaves
+     2.75 to 4.7   three blocks of colour drop, then shrink into cards
+     4.3 to 5.3    the cards' text arrives, and there is time to read it
+     6.6 to 8.6    the text leaves; the cards grow back into blocks and sink into the line at the bottom
+     8.4 to 9.6    the estimate panel slides in, and its arrow builds itself
+     10.58         the screen lets go
+
+   From the "About Section Bottom", "About Bottom Section Fade Out", "Pricing Section Desktop" and "Pricing CTA Arrow Build"
+   interactions, and pricing.js and pricing-exit.js, which move the shapes on the live site. */
+
+/* Only screens the section is held still on, as further down. Elsewhere the text just comes in as you reach it. */
+@media (min-width: 1101px) and (min-height: 750px), (min-width: 992px) and (min-height: 750px) and (orientation: landscape) {
+  .services {
+    --beats: 12.33;
+    --timeline-range: cover;
+
+    /* expertise: T E C H, the heading, the text and the box */
+    --letters-at: 0.91;
+    --letters-for: 0.74;
+    --letters-stagger: 0.15;
+    --letters-count: 4;
+    --letters-ease: var(--ease-power1-in-out);
+    --heading-at: 1.04;
+    --heading-for: 0.47;
+    --heading-stagger: 0.016;
+    --heading-count: 38;
+    --heading-ease: var(--ease-power1-in-out);
+    --text-at: 1.04;
+    --text-for: 0.43;
+    --text-ease: var(--ease-power1-in-out);
+    --box-at: 1.29;
+    --box-for: 0.32;
+    --box-ease: var(--ease-power1-in-out);
+    --word-out-at: 2.09;
+    --word-out-for: 0.53;
+    --word-out-ease: var(--ease-power1-in-out);
+    --panel-out-at: 2.39;
+    --panel-out-for: 0.6;
+    --panel-out-ease: var(--ease-power1-in-out);
+    --line-out-at: 2.75;
+    --line-out-for: 0.23;
+
+    /* the blocks drop, then become cards */
+    --drop-at: 2.75;
+    --drop-for: 0.83;
+    --drop-stagger: 0.137;
+    --drop-count: 3;
+    --drop-ease: var(--ease-power2-in-out);
+    --form-at: 3.58;
+    --form-for: 0.94;
+    --form-stagger: 0.137;
+    --form-count: 3;
+    --form-ease: var(--ease-power2-in-out);
+
+    /* the cards' text, line by line and card by card */
+    --cards-at: 4.29;
+    --cards-for: 0.33;
+    --cards-stagger: 0.11; /* from one line to the next */
+    --cards-count: 4;
+    --cards-gap: 0.137; /* from one card to the next */
+    --cards-ease: var(--ease-power2-out);
+    --cards-out-at: 6.64;
+    --cards-out-for: 0.2;
+    --cards-out-stagger: 0.068;
+    --cards-out-count: 4;
+    --cards-out-gap: 0.085;
+    --cards-out-ease: var(--ease-power2-in-out);
+
+    /* the cards become blocks again, then sink; the last card in is the first out */
+    --widen-at: 6.95;
+    --widen-for: 0.59;
+    --widen-stagger: 0.126;
+    --widen-count: 3;
+    --widen-ease: var(--ease-power2-in-out);
+    --sink-at: 7.55;
+    --sink-for: 0.89;
+    --sink-stagger: 0.126;
+    --sink-count: 3;
+    --sink-ease: var(--ease-power2-in-out);
+
+    /* the estimate panel */
+    --estimate-at: 8.41;
+    --estimate-for: 1.15;
+    --estimate-ease: var(--ease-power1-in-out);
+    --title-at: 8.8;
+    --title-for: 0.17;
+    --title-stagger: 0.0084;
+    --title-count: 33;
+    --arrow-at: 9.13; /* from here the arrow builds itself, on the clock */
+  }
+}
+
+/* how far each block has got: 0 to 1. Registered as numbers so they can be animated. */
+@property --drop { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --form { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --sink { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+@keyframes block-drop { to { --drop: 1; } }
+@keyframes block-form { to { --form: 1; } }
+@keyframes block-widen { from { --form: 1; } to { --form: 0; } }
+@keyframes block-sink { to { --sink: 1; } }
+@keyframes line-lift { to { translate: 0 -130%; } }
+@keyframes from-right { from { opacity: 0; translate: 50%; } }
+@keyframes box-in { from { opacity: 0; translate: 40%; } }
+@keyframes word-up { to { opacity: 0; translate: 0 -100%; } }
+@keyframes panel-up { to { opacity: 0; translate: 0 -20%; } }
+@keyframes line-in { from { opacity: 0; translate: 0 12px; } }
+@keyframes line-back { to { opacity: 0; translate: 0 12px; } }
+@keyframes estimate-in { from { opacity: 0; translate: 100%; } }
+@keyframes arrow-built { from { --built: 0; } to { --built: 1; } }
+@keyframes shown { from { visibility: hidden; } }
+
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* everywhere the section isn't held still: text comes in as it enters the screen */
+    .expertise .content-wrapper,
+    .focus-wrapper,
+    .pricing-block > *,
+    .cta-content-wrapper > * {
+      animation: line-in 1ms var(--ease-power2-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .pricing-block > *,
+    .cta-content-wrapper > * {
+      animation-range: cover 5% cover 25%;
+    }
+    @media (max-width: 479px) {
+      .price-block {
+        animation-range: cover 0% cover 8%; /* it sits at the bottom of the screen while its card is held */
+      }
+    }
+
+    /* The held version needs a wide screen at least 750px tall (the live site draws the same line), and anchor positioning,
+       which is how a block knows where its card is. */
+    @supports (top: anchor(top)) {
+      @media (min-width: 1101px) and (min-height: 750px), (min-width: 992px) and (min-height: 750px) and (orientation: landscape) {
+        .about {
+          timeline-scope: --services; /* lets the line at the top, outside this section, follow it too */
+        }
+        .services {
+          position: relative;
+          margin-top: -55svh; /* starts while the sectors clear */
+          view-timeline: --services block;
+        }
+        .expertise {
+          position: sticky;
+          top: 0;
+          height: 100svh;
+        }
+        .pricing > .stop {
+          top: 385svh; /* the cards, with their text in */
+        }
+        .pricing_pin {
+          height: 958svh; /* 8.58 beats held, plus the screen itself */
+        }
+        .pricing_stage {
+          position: sticky;
+          top: 0;
+          display: grid;
+          grid-template-rows: minmax(8.75rem, 1fr) auto minmax(0, 1fr); /* in the middle, or just clear of the menu buttons */
+          height: 100svh;
+          overflow: hidden;
+        }
+        .pricing-wrapper {
+          grid-row: 2;
+          padding: 0;
+        }
+        .pricing-block {
+          background: none;
+        }
+        .pricing-block:nth-child(1) { --card: 0; anchor-name: --card-1; }
+        .pricing-block:nth-child(2) { --card: 1; anchor-name: --card-2; }
+        .pricing-block:nth-child(3) { --card: 2; anchor-name: --card-3; }
+
+        .pricing-cta {
+          position: absolute;
+          inset: 0;
+          min-height: 0;
+        }
+
+        /* Every moving part below sets --start and --length, and some a second pair for the way out. */
+        .is-over-promise,
+        .tech .split-piece,
+        .expertise .about-h4 .split-piece,
+        .expertise .content-wrapper,
+        .focus-wrapper,
+        .expertise .bg-text-header-wrapper,
+        .expertise_columns,
+        .pricing-block > *,
+        .pricing-cta,
+        .cta-header .split-piece {
+          animation-timeline: --services;
+          animation-duration: 1ms;
+          animation-fill-mode: both, forwards;
+          animation-range-start: cover calc(var(--start) / var(--beats) * 100%), cover calc(var(--start-2, 0) / var(--beats) * 100%);
+          animation-range-end: cover calc((var(--start) + var(--length)) / var(--beats) * 100%),
+            cover calc((var(--start-2, 0) + var(--length-2, 0)) / var(--beats) * 100%);
+        }
+        .cta-content-wrapper > * {
+          animation: none;
+        }
+
+        /* expertise */
+        .is-over-promise {
+          /* outside .services, so it can't read the values above: keep these the same as --line-out and --beats */
+          animation-name: line-lift;
+          animation-range: cover calc(2.75 / 12.33 * 100%) cover calc(2.98 / 12.33 * 100%);
+        }
+        .tech .split-piece {
+          --start: calc(var(--letters-at) + var(--i) * var(--letters-stagger));
+          --length: var(--letters-for);
+          animation-name: letter-drop;
+          animation-timing-function: var(--letters-ease);
+        }
+        .expertise .about-h4 .split-piece {
+          --start: calc(var(--heading-at) + var(--i) * var(--heading-stagger));
+          --length: var(--heading-for);
+          animation-name: fade-in;
+          animation-timing-function: var(--heading-ease);
+        }
+        .expertise .content-wrapper {
+          --start: var(--text-at);
+          --length: var(--text-for);
+          animation-name: from-right;
+          animation-timing-function: var(--text-ease);
+        }
+        .focus-wrapper {
+          --start: var(--box-at);
+          --length: var(--box-for);
+          animation-name: box-in;
+          animation-timing-function: var(--box-ease);
+        }
+        .expertise .bg-text-header-wrapper {
+          --start: var(--word-out-at);
+          --length: var(--word-out-for);
+          animation-name: word-up;
+          animation-timing-function: var(--word-out-ease);
+        }
+        .expertise_columns {
+          --start: var(--panel-out-at);
+          --length: var(--panel-out-for);
+          animation-name: panel-up;
+          animation-timing-function: var(--panel-out-ease);
+        }
+
+        /* The three blocks. Each starts as a full-height third of the screen and moves between that and its card's own box. */
+        .pricing-shape {
+          --third: calc((100% - 2px) / 3);
+          --turn-out: calc(2 - var(--card));
+
+          position: absolute;
+          display: block;
+          top: calc(var(--form) * anchor(var(--its-card) top) + var(--sink) * (100% - var(--line) + 1px));
+          bottom: calc((1 - var(--drop)) * 100% + var(--form) * anchor(var(--its-card) bottom) + var(--sink) * 1px);
+          left: calc((1 - var(--form)) * var(--card) * (var(--third) + 1px) + var(--form) * anchor(var(--its-card) left));
+          right: calc((1 - var(--form)) * (2 - var(--card)) * (var(--third) + 1px) + var(--form) * anchor(var(--its-card) right));
+          border-radius: 0 calc(var(--form) * 48px) calc(var(--form) * 48px) calc(var(--form) * 48px);
+          background-color: var(--card-colour);
+          animation: 1ms;
+          animation-name: block-drop, block-form, block-widen, block-sink, gone;
+          animation-fill-mode: both, both, forwards, forwards, forwards;
+          animation-timing-function: var(--drop-ease), var(--form-ease), var(--widen-ease), var(--sink-ease), step-end;
+          animation-timeline: --services;
+          animation-range-start: cover calc((var(--drop-at) + var(--card) * var(--drop-stagger)) / var(--beats) * 100%),
+            cover calc((var(--form-at) + var(--card) * var(--form-stagger)) / var(--beats) * 100%),
+            cover calc((var(--widen-at) + var(--turn-out) * var(--widen-stagger)) / var(--beats) * 100%),
+            cover calc((var(--sink-at) + var(--turn-out) * var(--sink-stagger)) / var(--beats) * 100%),
+            cover calc((var(--sink-at) + var(--sink-for) + 2 * var(--sink-stagger)) / var(--beats) * 100%);
+          animation-range-end: cover calc((var(--drop-at) + var(--card) * var(--drop-stagger) + var(--drop-for)) / var(--beats) * 100%),
+            cover calc((var(--form-at) + var(--card) * var(--form-stagger) + var(--form-for)) / var(--beats) * 100%),
+            cover calc((var(--widen-at) + var(--turn-out) * var(--widen-stagger) + var(--widen-for)) / var(--beats) * 100%),
+            cover calc((var(--sink-at) + var(--turn-out) * var(--sink-stagger) + var(--sink-for)) / var(--beats) * 100%),
+            cover calc((var(--sink-at) + var(--sink-for) + 2 * var(--sink-stagger) + 0.01) / var(--beats) * 100%);
+        }
+        .pricing-shape.is-raspberry { --card: 0; --its-card: --card-1; }
+        .pricing-shape.is-coral { --card: 1; --its-card: --card-2; }
+        .pricing-shape.is-teal { --card: 2; --its-card: --card-3; }
+
+        /* the line they become, which waits at the bottom of the screen for the next section's */
+        .is-under-pricing {
+          margin-top: calc(75svh - var(--line));
+          margin-bottom: calc(-1 * var(--line));
+          animation: shown 1ms step-end both;
+          animation-timeline: --services;
+          animation-range: cover calc((var(--sink-at) + var(--sink-for) + 2 * var(--sink-stagger)) / var(--beats) * 100%)
+            cover calc((var(--sink-at) + var(--sink-for) + 2 * var(--sink-stagger) + 0.01) / var(--beats) * 100%);
+        }
+
+        /* the cards' text */
+        .pricing-block > * {
+          --start: calc(var(--cards-at) + var(--piece) * var(--cards-stagger) + var(--card) * var(--cards-gap));
+          --length: var(--cards-for);
+          --start-2: calc(var(--cards-out-at) + (3 - var(--piece)) * var(--cards-out-stagger) + (2 - var(--card)) * var(--cards-out-gap));
+          --length-2: var(--cards-out-for);
+          position: relative;
+          animation-name: line-in, line-back;
+          animation-timing-function: var(--cards-ease), var(--cards-out-ease);
+        }
+        .pricing-block > :nth-child(1) { --piece: 0; }
+        .pricing-block > :nth-child(2) { --piece: 1; }
+        .pricing-block > :nth-child(3) { --piece: 2; }
+        .pricing-block > :nth-child(4) { --piece: 3; }
+
+        /* the estimate panel */
+        .pricing-cta {
+          --start: var(--estimate-at);
+          --length: var(--estimate-for);
+          animation-name: estimate-in;
+          animation-timing-function: var(--estimate-ease);
+        }
+        .cta-header .split-piece {
+          --start: calc(var(--title-at) + var(--i) * var(--title-stagger));
+          --length: var(--title-for);
+          animation-name: fade-in;
+          animation-timing-function: ease-in-out;
+        }
+
+        /* The arrow: the scroll only flips --built from 0 to 1. The transitions do the rest, so it takes the same time however fast
+           you scroll: the strips drop in colour, the arrow arrives, then the strips fade to slate. */
+        .pricing_stage {
+          animation: arrow-built 1ms step-end both;
+          animation-timeline: --services;
+          animation-range: cover calc(var(--arrow-at) / var(--beats) * 100%) cover calc((var(--arrow-at) + 0.01) / var(--beats) * 100%);
+        }
+        .xxl .grad-bg-strip {
+          translate: 0 calc((var(--built, 0) - 1) * 100%);
+          background-color: color-mix(in srgb, var(--strip-end) calc(var(--built, 0) * 100%), var(--strip-start));
+          transition: translate 0.5s var(--ease-power2-in-out) calc(var(--strip) * 0.1s), background-color 0.4s calc(1.2s + var(--strip) * 0.08s);
+        }
+        .xxl .segment-01 { --strip: 0; --strip-start: var(--raspberry); --strip-end: #3b545c; }
+        .xxl .segment-02 { --strip: 1; --strip-start: var(--coral); --strip-end: #547884; }
+        .xxl .segment-03 { --strip: 2; --strip-start: var(--teal); --strip-end: #4a6974; }
+        .xxl .gradient-arrow {
+          translate: calc((var(--built, 0) - 1) * 125%) calc((var(--built, 0) - 1) * 125%);
+          transition: translate 0.45s var(--ease-power2-out) 0.5s;
+        }
+        .icon-arrow:hover .grad-bg-strip {
+          background-color: var(--strip-start);
+          transition-delay: 0s;
+        }
+      }
+    }
+  }
+}

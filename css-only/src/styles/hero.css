@@ -1,0 +1,158 @@
+/* Hero: how it looks at rest. hero-timeline.css adds the movement. */
+.opening {
+  position: relative;
+}
+/* the line that appears as soon as you scroll, and waits at the bottom of the screen for the folio wall's own line */
+.opening_line {
+  display: none;
+}
+.hero {
+  position: sticky;
+  top: 0;
+  height: var(--hero-height);
+}
+.hero-content-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--content-width);
+  max-width: var(--max-width);
+  height: 100%;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.hero-h1 {
+  position: absolute;
+  top: 4.5rem;
+  right: 15rem;
+  color: var(--raspberry);
+  font-family: var(--serif);
+  font-size: clamp(16px, 1vw, 18px);
+  font-weight: 400;
+  line-height: var(--leading-xl);
+  letter-spacing: var(--kern-tight-xxxs);
+}
+
+/* the heart at the top, the name and the strapline at the bottom */
+.logo-wrapper {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: max-content;
+  flex: 1;
+  align-self: flex-start;
+  padding-block: 3rem var(--section-padding);
+}
+.mwp-logo {
+  justify-self: start;
+}
+.hero-wordmark {
+  align-self: end;
+  justify-self: start;
+  margin-left: -0.5rem;
+  font-size: 12.4cqw;
+}
+.hero-wordmark-svg {
+  width: 6.3602em;
+  height: 1.0125em;
+  max-width: none;
+  margin-bottom: -0.1125em;
+}
+.hero-strapline {
+  justify-self: end;
+  margin: 5px -4px 0 0;
+  color: var(--raspberry);
+  font-size: 1.165cqw;
+  font-weight: 700;
+  line-height: 0.9em;
+  letter-spacing: var(--kern-wide-xxl);
+  text-transform: uppercase;
+}
+.hero-strapline span {
+  display: inline-block;
+}
+.hero-strapline b {
+  color: var(--offwhite);
+}
+.hero-strapline .is-coral { color: var(--coral); }
+.hero-strapline .is-teal { color: var(--teal); }
+
+/* "Scroll to explore" */
+.scroll-wrapper {
+  position: absolute;
+  right: 1rem;
+  bottom: var(--section-padding);
+  display: flex;
+  gap: 0.4em;
+  margin: 0;
+  font-size: calc(0.8 * clamp(0.7rem, 0.9cqw, 1rem));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--kern-tight-xxs);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.scroll-cue-text.is-roll {
+  display: flex;
+}
+.roll {
+  height: 1em;
+  overflow: hidden;
+}
+.roll i {
+  display: block;
+  font-style: normal;
+  translate: 0 -50%;
+}
+.scroll-cue-text.is-sweep {
+  color: transparent;
+  background: linear-gradient(90deg, rgb(230 230 230 / 0.35) 30%, var(--offwhite) 50%, rgb(230 230 230 / 0.35) 70%) 100% 0 / 300% 100%;
+  background-clip: text;
+}
+
+/* the big heading for tablets and phones, which takes the logo's place as you scroll */
+.hero-panel_h1 {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .hero-content-wrapper {
+    width: 100%;
+    max-width: none;
+    justify-content: center;
+  }
+  .hero-h1 {
+    position: static;
+    order: 1;
+    margin-top: 2.5rem;
+  }
+  .logo-wrapper {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    padding: 0;
+  }
+  .hero-wordmark {
+    align-self: auto;
+    margin-block: 1rem 1.25rem;
+  }
+  .hero-strapline {
+    margin: 0;
+    font-size: 2cqw;
+  }
+  .scroll-wrapper {
+    right: auto;
+    bottom: 2rem;
+    font-size: clamp(0.7rem, 0.9cqw, 1rem);
+  }
+}
+@media (max-width: 479px) {
+  .hero-wordmark {
+    font-size: 12cqw;
+  }
+  .hero-strapline {
+    font-size: 3cqw;
+  }
+}

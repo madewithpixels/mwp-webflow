@@ -1,0 +1,232 @@
+/* The buttons at the top, and the menu */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1001;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--darkgrey);
+  color: var(--offwhite);
+  translate: 0 -200%;
+}
+.skip-link:focus {
+  translate: none;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  width: 100%;
+  padding-inline: var(--section-padding);
+  pointer-events: none;
+}
+.header_inner {
+  max-width: var(--max-width);
+  margin: 3rem auto 0;
+  container-type: inline-size;
+}
+.header_buttons {
+  display: flex;
+  width: max-content;
+  pointer-events: auto;
+}
+/* --side: 1 = on the right, clear of the logo; 0 = on the left. hero-timeline.css changes it as you scroll. */
+@media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
+  .header {
+    --side: 1;
+  }
+  .header_buttons {
+    transform: translateX(calc(var(--side) * (100cqw - 100%)));
+  }
+}
+.menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  background-color: var(--coral);
+  color: var(--darkgrey);
+}
+.menu-button svg {
+  width: 1.75rem;
+}
+.menu-button.is-burger,
+.menu-button.is-close {
+  position: relative;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 50%;
+}
+.menu-button span {
+  width: 24px;
+  height: 2px;
+  background-color: currentColor;
+}
+.menu-button.is-close {
+  display: none;
+  background-color: var(--raspberry);
+}
+.menu-button.is-close span {
+  position: absolute;
+  rotate: 45deg;
+}
+.menu-button.is-close span + span {
+  rotate: -45deg;
+}
+.menu-button.is-tel {
+  margin-right: 1px;
+  border-radius: 2.25rem 0 0 2.25rem;
+}
+.menu-button.is-email {
+  border-radius: 0 2.25rem 2.25rem 0;
+}
+
+/* The menu. The address ends in #menu while it is open. */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 3rem;
+  overflow: hidden auto;
+  visibility: hidden;
+  transition: visibility 0s 0.62s;
+}
+.menu:target {
+  visibility: visible;
+  transition-delay: 0s;
+}
+html:has(.menu:target) {
+  overflow: hidden;
+  scrollbar-gutter: stable; /* the page doesn't jump sideways as its scrollbar goes */
+  background-color: var(--slate); /* the strip where the scrollbar was */
+}
+.menu:target ~ .header .is-burger,
+.menu:target ~ .header :is(.is-tel, .is-email) {
+  display: none;
+}
+.menu:target ~ .header .is-close {
+  display: flex;
+}
+
+/* four sheets of colour drop one after another; closing, they lift in the opposite order, a little faster */
+.menu_wipe {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--sheet);
+  translate: 0 -101%;
+  transition: translate 0.38s var(--ease-power3-in-out) calc((3 - var(--sheet-number)) * 0.08s);
+}
+.menu:target .menu_wipe {
+  translate: none;
+  transition: translate 0.575s var(--ease-power3-in-out) calc(var(--sheet-number) * 0.12s);
+}
+.menu_wipe.is-raspberry { --sheet: var(--raspberry); --sheet-number: 0; }
+.menu_wipe.is-coral { --sheet: var(--coral); --sheet-number: 1; }
+.menu_wipe.is-teal { --sheet: var(--teal); --sheet-number: 2; }
+.menu_wipe.is-slate { --sheet: var(--slate); --sheet-number: 3; }
+
+.menu_links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.menu_line,
+.menu_small {
+  opacity: 0;
+  transition: opacity 0.12s, translate 0s 0.12s;
+}
+.menu_line {
+  translate: 0 -50%;
+}
+.menu:target :is(.menu_line, .menu_small) {
+  opacity: 1;
+  translate: none;
+  transition: 0.6s var(--ease-power3-out) calc(0.6s + var(--i, 7) * 0.05s);
+  transition-property: opacity, translate;
+}
+.menu_link {
+  display: block;
+  padding: 1rem;
+  color: var(--offwhite);
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: var(--leading-r);
+}
+.menu_link:hover {
+  color: var(--raspberry);
+}
+.menu_small {
+  color: var(--offwhite);
+  font-size: 0.8rem;
+}
+.instant-quote-btn.is-in-menu {
+  margin-top: 1.5rem;
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+}
+.instant-quote-btn.is-in-menu .button-inner {
+  grid-template-columns: 1fr auto;
+  column-gap: 1.25rem;
+  padding: 1rem 1rem 1rem 1.75rem;
+}
+.instant-quote-btn.is-in-menu .grad-arrow-wrapper {
+  width: 2.9rem;
+}
+.instant-quote-btn.is-in-menu .segment-01 { background-color: var(--raspberry); }
+.instant-quote-btn.is-in-menu .segment-02 { background-color: var(--coral); }
+.instant-quote-btn.is-in-menu .segment-03 { background-color: var(--teal); }
+
+@media (max-width: 991px) {
+  .header {
+    padding-inline: calc(var(--section-padding) / 2);
+  }
+  .header_inner {
+    margin-top: 1.5rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px), (max-width: 479px) {
+  /* the menu on the left, call and email on the right */
+  .header_buttons {
+    width: 100%;
+  }
+  .menu-button.is-tel {
+    margin-left: auto;
+  }
+}
+@media (max-width: 767px) {
+  .menu-button {
+    width: 4rem;
+    height: 4rem;
+  }
+  .menu {
+    gap: 3svh;
+  }
+  .menu_link {
+    padding-block: 1.4svh;
+    font-size: min(6.5svh, 1.9rem);
+  }
+  .instant-quote-btn.is-in-menu {
+    margin-top: 1.5svh;
+    font-size: min(5svh, 1.5rem);
+  }
+  .instant-quote-btn.is-in-menu .button-inner {
+    padding-block: 1.4svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu:target,
+  .menu *,
+  .menu:target * {
+    transition: none;
+  }
+}

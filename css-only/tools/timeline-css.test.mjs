@@ -65,3 +65,61 @@ test('refuses values that would break the stylesheet', () => {
 test('every declaration it reports is exactly the text at that place', () => {
   for (const d of declarations(css)) assert.equal(css.slice(d.start, d.end), d.value);
 });
+
+const file = (name) => readFileSync(new URL(`../src/styles/${name}-timeline.css`, import.meta.url), 'utf8');
+const desktop = { width: 1440, height: 900 };
+const phone = { width: 390, height: 844 };
+const names = (line) => line.tracks.map((t) => t.name);
+
+test('every section of Home has one timeline, and all its bars fit in it', () => {
+  const home = { hero: '.opening', 'folio-wall': '.folio-wall', intro: '.intro', promise: '.promise', services: '.services', testimonials: '.testi-wall', contact: '.contact' };
+  for (const [name, selector] of Object.entries(home)) {
+    for (const screen of [desktop, { width: 820, height: 1180 }, { width: 760, height: 350 }, phone]) {
+      const lines = read(file(name), screen);
+      if (name === 'services' && screen !== desktop) {
+        assert.equal(lines.length, 0, 'pricing is only held still on desktop');
+        continue;
+      }
+      assert.deepEqual(lines.map((l) => l.selector), [selector]);
+      for (const t of lines[0].tracks) {
+        const end = Math.max(...t.lanes.map((l) => l.start.value)) + t.length.value + (t.stagger ? t.stagger.value * ((t.count ?? 1) - 1) : 0);
+        assert.ok(end <= lines[0].beats + 0.02, `${selector} ${t.name} ends at ${end} of ${lines[0].beats} on ${screen.width}px`);
+      }
+    }
+  }
+});
+
+test('knows where the beats are counted from', () => {
+  assert.equal(wall.range, 'contain');
+  assert.equal(read(file('promise'))[0].range, 'cover');
+});
+
+test('a smaller screen gets its own numbers, and changing one leaves desktop alone', () => {
+  const css = file('intro');
+  const [big] = read(css, desktop), [small] = read(css, phone);
+  assert.equal(big.beats, 4.5);
+  assert.equal(small.beats, 2.5);
+  const words = (line) => line.tracks.find((t) => t.name === 'words');
+  assert.equal(words(big).lanes.length, 1);
+  assert.equal(words(big).upTo, undefined);
+  assert.equal(words(small).upTo, '991px');
+  const next = write(css, [{ address: words(small).lanes[0].start.address, value: '0.4' }]);
+  assert.equal(words(read(next, phone)[0]).lanes[0].start.value, 0.4);
+  assert.equal(words(read(next, desktop)[0]).lanes[0].start.value, 0.5);
+});
+
+test('movements that only some screens have', () => {
+  assert.ok(names(read(file('hero'), phone)[0]).includes('big-heading'));
+  assert.ok(!names(read(file('hero'), desktop)[0]).includes('big-heading'));
+  assert.ok(!names(read(file('promise'), phone)[0]).includes('pass'));
+});
+
+test('@media: lists, heights, orientation and reduced motion', () => {
+  const t = (at) => read(`@media ${at} { .a { --beats: 1; --x-at: 0; --x-for: 1; } }`, desktop).length;
+  assert.equal(t('(max-width: 500px), (min-width: 1000px) and (orientation: landscape)'), 1);
+  assert.equal(t('(min-width: 1000px) and (min-height: 901px)'), 0);
+  assert.equal(t('(orientation: portrait)'), 0);
+  assert.equal(t('(prefers-reduced-motion: reduce)'), 0);
+  assert.equal(t('(min-width: 90em)'), 1);
+  assert.equal(t('(min-width: 90.1em)'), 0);
+});

@@ -1,0 +1,139 @@
+/* Testimonials: how they look at rest, a heading and the quotes in a list. testimonials-timeline.css adds the wall. */
+.testi-wall {
+  position: relative;
+}
+.testi-wall_stage {
+  display: none;
+}
+.testi-wall_quotes {
+  display: grid;
+  gap: 5rem;
+  width: min(52rem, 100%);
+  margin-inline: auto;
+  padding: 8rem 2rem;
+}
+.testimonials-header {
+  max-width: none;
+  margin: 0;
+  color: var(--offwhite);
+  font-family: var(--brand);
+  font-size: min(10rem, 15.5vw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--kern-tight-xxxs);
+}
+
+.testi-wall_quote {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 47' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000' stroke-width='5' stroke-dasharray='5 1' d='M6 2.5h17M0 8.5h29M0 14.5h29M0 20.5h29M12 26.5h17M12 32.5h17M6 38.5h17M0 44.5h17'/%3E%3C/svg%3E");
+
+  position: relative;
+}
+.testi-wall_text {
+  margin: 0 0 1rem;
+  font-size: clamp(1.125rem, 0.8rem + 1.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: var(--leading-r);
+  letter-spacing: var(--kern-tight-xxs);
+  text-wrap: balance;
+}
+/* pixel quote marks */
+.testi-wall_text::before,
+.testi-wall_text::after {
+  content: '';
+  display: inline-block;
+  width: 29px;
+  height: 47px;
+  background-color: #495f64;
+  mask: var(--mark) center / 100% 100% no-repeat;
+}
+.testi-wall_text::before {
+  position: absolute;
+  top: calc(0.97em - 42px);
+  right: calc(100% + 1rem);
+  rotate: 180deg;
+}
+.testi-wall_text::after {
+  position: relative;
+  top: 0.35em;
+  margin: 0 0 -47px 0.4em;
+  vertical-align: top;
+}
+.cite {
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  font-style: normal;
+  font-weight: 700;
+  line-height: var(--leading-r);
+}
+@media (max-width: 991px) {
+  .testi-wall_text::before {
+    top: -58px;
+    right: auto;
+    left: 0;
+  }
+}
+@media (max-width: 767px) {
+  .testi-wall_quotes {
+    padding-inline: 10%;
+  }
+}
+
+/* At rest each quote moves in so that its mark, not its text, lines up with the T of Testimonials. From 992px the mark hangs
+   beside the text; below that it sits above it. testimonials-timeline.css puts this back. */
+@media (min-width: 992px) {
+  .testi-wall_quote {
+    margin-left: calc(29px + 1rem);
+  }
+}
+
+/* the wall of speech bubbles. Everything is sized from the height of the screen. */
+.testi-wall_stage {
+  --unit: 1svh;
+}
+@media (max-width: 767px) {
+  .testi-wall_stage {
+    --unit: 1lvh;
+  }
+}
+.testi-wall_stage,
+.testi-wall_half,
+.testi-wall_stack {
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--unit));
+}
+.testi-wall_half,
+.testi-wall_row,
+.testi-wall_stack,
+.testi-wall_backrow {
+  display: flex;
+  flex-shrink: 0;
+}
+.testi-wall_row,
+.testi-wall_backrow {
+  gap: calc(2 * var(--unit));
+}
+.testi-wall_stack {
+  align-items: stretch;
+}
+.testi-wall_chip {
+  --corner: calc(3.4 * var(--unit));
+
+  flex: 1 0 auto;
+  height: calc(13 * var(--unit));
+  background-color: var(--chip);
+}
+.testi-wall_chip.is-coral {
+  --chip: var(--coral-dark);
+  min-width: calc(22 * var(--unit));
+  border-radius: var(--corner) var(--corner) var(--corner) 0;
+}
+.testi-wall_chip.is-teal {
+  --chip: var(--teal);
+  min-width: calc(14 * var(--unit));
+  border-radius: var(--corner) 0 var(--corner) var(--corner);
+}
+.testi-wall_chip.is-raspberry {
+  --chip: var(--raspberry-dark);
+  min-width: calc(32 * var(--unit));
+  border-radius: var(--corner) var(--corner) 0 var(--corner);
+}

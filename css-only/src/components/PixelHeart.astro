@@ -1,0 +1,25 @@
+---
+/** The heart: 42 pixels on a grid of 9 by 7. heart.json holds each one's colour and place. */
+import pixels from '../data/heart.json';
+
+interface Props {
+  class?: string;
+  /** Also give each pixel its place in the speech bubble, and where it flies in from (Contact) */
+  moving?: boolean;
+}
+
+const { class: extra, moving = false } = Astro.props;
+const wall = 13 * 1.45; // height of a leaning wall tile, in svh
+
+const styleOf = (p: (typeof pixels)[number], i: number) => {
+  const [x, y] = p.heart;
+  const place = `--x: ${x}; --y: ${y}; --order: ${((i * 17) % 42) / 42}`;
+  return moving
+    ? `${place}; --bubble-x: ${p.bubble[0] - x}; --bubble-y: ${p.bubble[1] - y}; --from-x: ${p.from[0]}vw; --from-y: ${p.from[1]}svh; --tile-w: ${(p.width * 1.45).toFixed(1)}svh; --tile-h: ${wall.toFixed(1)}svh`
+    : place;
+};
+---
+
+<div class:list={['pixel-heart', extra]} aria-hidden="true">
+  {pixels.map((p, i) => <span class={`pixel is-${p.colour}`} style={styleOf(p, i)}><i></i></span>)}
+</div>

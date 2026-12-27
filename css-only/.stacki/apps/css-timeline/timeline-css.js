@@ -6,7 +6,10 @@
      --NAME-at and --NAME-for                    = a movement called NAME. If several rules set --NAME-at, each is a lane
      --NAME-stagger, --NAME-count, --NAME-ease   = optional
      --NAME-anything                             = shown as a setting of that movement
-     --NAME-at: var(--other)                     = follows --other; dragging it changes --other */
+     --NAME-at: var(--other)                     = follows --other; dragging it changes --other
+     --timeline-range: cover                     = beats run from the section's first edge on screen to its last. Without it,
+                                                   from when the section fills the screen to when it stops doing so ("contain")
+     the same name again inside @media           = used on screens that rule matches, and left out on the others */
 (function (root) {
   'use strict';
 
@@ -90,13 +93,44 @@
     return cls ? words(cls[1].replace(/_+/g, ' ')) : last;
   }
 
+  const DESKTOP = { width: 1440, height: 900 };
+  const px = (n, unit) => Number(n) * (unit === 'px' ? 1 : 16);
+
+  /** Whether the @ rules around a declaration let it through on a screen of this size. What can't be told apart counts as yes. */
+  function applies(at, screen) {
+    if (/@supports not/.test(at)) return false;
+    return [...at.matchAll(/@media ([^@]+)/g)].every(([, list]) =>
+      list.split(',').some((query) =>
+        [...query.matchAll(/\(([^()]+)\)/g)].every(([, feature]) => {
+          const size = /^(min|max)-(width|height)\s*:\s*([\d.]+)(px|em|rem)$/.exec(feature.trim());
+          if (size) return size[1] === 'min' ? screen[size[2]] >= px(size[3], size[4]) : screen[size[2]] <= px(size[3], size[4]);
+          const [name, value] = feature.split(':').map((t) => t.trim());
+          if (name === 'orientation') return value === (screen.width > screen.height ? 'landscape' : 'portrait');
+          if (name === 'prefers-reduced-motion') return value === 'no-preference';
+          return true;
+        }),
+      ),
+    );
+  }
+
+  /** The declarations in force on a screen: the ones whose @media matches, and of the same one twice, the later. */
+  function inForce(all, screen) {
+    const last = new Map();
+    for (const d of all) if (applies(d.at, screen)) last.set(`${d.selector} ${d.prop}`, d);
+    return all.filter((d) => last.get(`${d.selector} ${d.prop}`) === d);
+  }
+
+  /** "991px" when a value is only used up to that width. */
+  const upTo = (at) => /\(max-width:\s*([\d.]+px)\)(?!.*@media)/.exec(at)?.[1];
+
   /** A declaration's address: stays right when other values in the file change. */
   const address = (all, d) => ({ prop: d.prop, selector: d.selector, at: d.at, nth: all.filter((x) => x.prop === d.prop && x.selector === d.selector && x.at === d.at).indexOf(d) });
   const locate = (all, a) => all.filter((x) => x.prop === a.prop && x.selector === a.selector && x.at === a.at)[a.nth];
 
-  /** The timelines in one stylesheet. */
-  function read(css) {
-    const all = declarations(css);
+  /** The timelines in one stylesheet, as they are on a screen of this size. */
+  function read(css, screen = DESKTOP) {
+    const every = declarations(css);
+    const all = inForce(every, screen);
     return all
       .filter((d) => d.prop === '--beats' && number(d.value) > 0)
       .map((beats) => {
@@ -105,7 +139,7 @@
           const one = (key) => all.find((d) => d.prop === `--${name}-${key}`);
           const field = (d) => {
             const s = d && source(all, d);
-            return s && { value: number(s.value), address: address(all, s) };
+            return s && { value: number(s.value), address: address(every, s) };
           };
           const length = field(one('for'));
           const lanes = all
@@ -120,18 +154,21 @@
             name,
             label: words(name),
             length,
+            upTo: upTo(one('at').at) ?? upTo(one('for').at),
             lanes,
             stagger: field(one('stagger')),
             count: one('count') ? number(one('count').value) : undefined,
-            ease: ease && { value: ease.value, address: address(all, ease) },
-            settings: all.filter((d) => mine(d) && !known.includes(d.prop)).map((d) => ({ label: words(d.prop.slice(name.length + 3)), value: d.value, address: address(all, d) })),
+            ease: ease && { value: ease.value, address: address(every, ease) },
+            settings: all.filter((d) => mine(d) && !known.includes(d.prop)).map((d) => ({ label: words(d.prop.slice(name.length + 3)), value: d.value, address: address(every, d) })),
           };
         });
-        const scroll = all.find((d) => d.prop === '--scroll-length' && d.selector === beats.selector);
+        const own = (prop) => all.find((d) => d.prop === prop && d.selector === beats.selector);
+        const scroll = own('--scroll-length');
         return {
           selector: beats.selector,
           beats: number(beats.value),
-          scrollLength: scroll && { value: scroll.value, address: address(all, scroll) },
+          range: own('--timeline-range')?.value === 'cover' ? 'cover' : 'contain',
+          scrollLength: scroll && { value: scroll.value, address: address(every, scroll) },
           tracks: tracks.filter((t) => t.length && t.lanes.length).sort((a, b) => Math.min(...a.lanes.map((l) => l.start.value)) - Math.min(...b.lanes.map((l) => l.start.value))),
         };
       });

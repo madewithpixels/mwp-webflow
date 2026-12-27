@@ -102,7 +102,7 @@
 @supports (animation-timeline: view()) and (animation-range: contain) {
   @media (prefers-reduced-motion: no-preference) {
     body {
-      timeline-scope: --folio-wall; /* lets the terminal, outside the wall, follow it too */
+      timeline-scope: --opening, --folio-wall; /* lets the buttons and the terminal, which sit outside these sections, follow them too */
     }
 
     .folio-wall {

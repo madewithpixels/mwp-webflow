@@ -1,0 +1,40 @@
+---
+import Separator from './Separator.astro';
+import SplitText from './SplitText.astro';
+
+const assets = 'https://cdn.prod.website-files.com/683cced100c63d0f60a847a3/';
+const brands = [
+  { name: 'English Heritage', class: 'english-heritage', file: '6a7b78475dec571164e6c07a_dae95914bda20d8d92ad3e58e8d2e1db_EH%20Logo.svg' },
+  { name: 'ITV', class: 'itv', file: '6a7b7847f4235f9cc7b0edda_2db3aa39cac962ee993fea5cc796feb8_ITV%20Logo.svg' },
+  { name: 'University of Nottingham', class: '', file: '6a7b7847205cc3c5a3e02dae_629fc5b1df010e659c1427afea40de53_the-university-of-nottingham-logo.svg' },
+  { name: 'Speedo', class: 'speedo', file: '6a7b78476352ed2d3fb06487_04e9f1d8c24cf3eb15446ff65999ff76_Speedo-logo.svg' },
+  { name: 'Armitage Shanks', class: 'armitage-shanks', file: '6a7b784768bddddd71ac01f2_40e36dcb99f3f4bed0234d9652b6524c_Armitage-shanks-logo.svg' },
+  { name: 'BBC', class: '', file: '6a345c87f7eed081995551c6_699dfd46e7e2244d92eea156299ce79d_bbc-logo.svg' },
+];
+---
+
+<section class="intro">
+  <span class="stop" id="about"></span>
+  <div class="intro_sticky">
+    <div class="bg-text-header-wrapper" aria-hidden="true">
+      <div class="big-bg-header about-header"><SplitText text="ABOUT" /></div>
+    </div>
+    <Separator class="is-on-intro-top" />
+    <div class="container">
+      <div class="is-twocol top">
+        <h3 class="intro_text"><SplitText by="words" text="For almost two decades we’ve helped businesses across the UK use the web to grow. Whether it’s building a brand, selling products or raising awareness." /> <strong><SplitText by="words" from={25} text="We create websites built around the challenges that matter most." /></strong></h3>
+        <aside class="brands">
+          <div class="logo-mask">
+            <div class="logo-track">
+              {brands.map((b) => <img class:list={['brand-logo', b.class]} src={assets + b.file} alt={`${b.name} logo`} />)}
+              {brands.map((b) => <img class:list={['brand-logo', b.class]} src={assets + b.file} alt="" />)}
+            </div>
+            <div class="logo-grad-mask"></div>
+          </div>
+          <div class="brand-text">Some brands we've worked with</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <Separator class="is-under-intro" />
+</section>

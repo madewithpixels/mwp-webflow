@@ -1,0 +1,98 @@
+/* Introduction: the movement. A beat is one screen of scrolling, counted from the moment the section appears at the bottom
+   of the screen until it has left at the top (that is what "cover" means, here and in the ranges below).
+   From the "About Header Text" and "About Section Desktop" interactions. */
+
+.intro {
+  --beats: 4.5;
+  --timeline-range: cover;
+  --scroll-length: 350svh;
+
+  /* A B O U T drops in */
+  --letters-at: 0;
+  --letters-for: 0.765;
+  --letters-stagger: 0.153;
+  --letters-count: 5;
+  --letters-ease: var(--ease-power2-in-out);
+
+  /* the text fills in, word by word */
+  --words-at: 0.5;
+  --words-for: 0.136;
+  --words-stagger: 0.04;
+  --words-count: 35;
+  --words-ease: var(--ease-power2-in-out);
+}
+
+@keyframes letter-drop { from { opacity: 0; translate: 0 -100%; } }
+@keyframes word-in { from { opacity: 0; } }
+
+/* the logos loop: the list is in there twice, so half way along looks the same as the start */
+@keyframes logos-up { to { translate: 0 calc(-50% - var(--section-padding) / 2); } }
+@keyframes logos-left { to { translate: calc(-50% - var(--logo-gap) / 2) 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-track {
+    animation: logos-up 6s linear infinite;
+  }
+  @media (max-width: 991px) {
+    .logo-track {
+      --logo-gap: calc(var(--section-padding) * 1.5);
+
+      animation: logos-left 7s linear infinite;
+    }
+  }
+  @media (max-width: 767px) {
+    .logo-track {
+      --logo-gap: 5rem;
+    }
+  }
+  @media (max-width: 479px) {
+    .logo-track {
+      --logo-gap: 6rem;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    .intro {
+      height: var(--scroll-length);
+      margin-top: -100svh; /* comes up over the last screen of the folio wall, which holds still for it */
+      view-timeline: --intro block;
+    }
+    @media (max-width: 991px) {
+      .intro {
+        --beats: 2.5;
+        --scroll-length: 150svh;
+        --letters-for: 0.425;
+        --letters-stagger: 0.085;
+        --words-at: 0.35;
+        --words-stagger: 0.02;
+      }
+    }
+    @media (max-width: 479px) {
+      .intro {
+        height: auto;
+      }
+    }
+
+    .about-header .split-piece,
+    .intro_text .split-piece {
+      animation: 1ms both;
+      animation-timeline: --intro;
+      animation-range-start: cover calc(var(--start) / var(--beats) * 100%);
+      animation-range-end: cover calc((var(--start) + var(--length)) / var(--beats) * 100%);
+    }
+    .about-header .split-piece {
+      --start: calc(var(--letters-at) + var(--i) * var(--letters-stagger));
+      --length: var(--letters-for);
+      animation-name: letter-drop;
+      animation-timing-function: var(--letters-ease);
+    }
+    .intro_text .split-piece {
+      --start: calc(var(--words-at) + var(--i) * var(--words-stagger));
+      --length: var(--words-for);
+      animation-name: word-in;
+      animation-timing-function: var(--words-ease);
+    }
+  }
+}

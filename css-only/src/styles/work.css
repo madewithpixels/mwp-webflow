@@ -1,0 +1,166 @@
+/* Work. work-timeline.css adds the movement. */
+.portfolio {
+  --tricolour: linear-gradient(90deg, var(--raspberry) 33%, var(--coral) 33% 66%, var(--teal) 66%);
+
+  position: relative;
+  z-index: 2;
+  background-color: var(--darkgrey);
+}
+.folio-wrapper {
+  display: grid;
+  grid-template-columns: 1.11fr 1fr;
+  align-items: end;
+  width: var(--content-width);
+  padding-block: calc(var(--section-padding) * 2) calc(var(--section-padding) * 4);
+}
+.folio-header-wrapper {
+  position: sticky;
+  bottom: var(--section-padding);
+}
+.portfolio-header {
+  margin: 0;
+  color: var(--offwhite);
+  font-size: 10rem;
+}
+.work-wordmark-svg {
+  width: 2.2855em;
+  height: 0.7223em;
+}
+
+.folio-list-block {
+  display: grid;
+  grid-template-columns: 4vw 1fr;
+  gap: 2rem;
+  margin-bottom: calc(var(--section-padding) * 1.5);
+}
+.folio-list-block:last-child {
+  margin-bottom: 0;
+}
+.folio-block-title {
+  position: sticky;
+  top: 9.5rem; /* clear of the menu buttons */
+  justify-self: end;
+  align-self: start;
+  margin: 0 -11px 0 0;
+  padding-right: 1rem;
+  border-right: 1px dotted var(--raspberry);
+  color: var(--offwhite);
+  font-family: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: var(--leading-xl);
+  letter-spacing: var(--kern-wide-xl);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+.folio-list {
+  padding-top: 1px;
+  background: var(--tricolour) top / 100% 1px no-repeat;
+}
+.folio-list-link {
+  position: relative;
+  display: block;
+  padding: 1.5vw 1.5vw 1.5vw 0;
+  background: var(--tricolour) bottom / 100% 1px no-repeat;
+  color: var(--offwhite);
+  transition: 0.2s ease;
+  transition-property: padding-left, background-color;
+}
+.folio-title {
+  font-family: var(--serif);
+  font-size: 1.185rem;
+  font-weight: 300;
+  line-height: var(--leading-l);
+  letter-spacing: -0.5px;
+}
+
+@media (min-width: 1920px) {
+  .folio-list-link {
+    padding-block: 1vw;
+  }
+}
+@media (max-width: 991px) {
+  .folio-wrapper {
+    display: block;
+    padding-top: calc(var(--section-padding) * 3);
+  }
+  .folio-header-wrapper {
+    position: static;
+    padding-bottom: calc(var(--section-padding) * 2);
+  }
+  .work-wordmark-svg {
+    margin-inline: auto;
+  }
+  .folio-list-block {
+    grid-template-columns: 7.5vw 1fr;
+    gap: 0.5rem 1.25rem;
+  }
+  .folio-block-title {
+    top: 8rem;
+    margin-right: 0;
+  }
+  .folio-list-link {
+    padding-block: 2vw;
+  }
+}
+@media (max-width: 767px) {
+  .portfolio-header {
+    font-size: min(10rem, 24vw);
+  }
+  .folio-list-link {
+    padding: 3vw 0 3vw 0.75rem;
+  }
+}
+@media (max-width: 479px) {
+  .folio-list-block {
+    margin-bottom: calc(var(--section-padding) * 2);
+  }
+  .folio-block-title {
+    padding-right: 0.5rem;
+    border: 0;
+    font-size: 0.6rem;
+  }
+  .folio-list-link {
+    padding-block: 4vw;
+  }
+}
+
+/* the screenshot: fixed to its row, because following the pointer needs a script */
+.folio-preview {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .folio-list-link:is(:hover, :focus-visible) {
+    padding-left: 2vw;
+    background-color: rgb(255 255 255 / 0.07);
+  }
+  .folio-preview {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 2rem);
+    z-index: 10;
+    display: block;
+    width: min(400px, 30vw);
+    max-height: 80svh;
+    object-fit: cover;
+    object-position: 50% 0;
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.3);
+    opacity: 0;
+    visibility: hidden;
+    scale: 0.9;
+    translate: 0 -50%;
+    pointer-events: none;
+    transition: 0.15s ease-out;
+    transition-property: opacity, scale, visibility;
+  }
+  .folio-list-link:is(:hover, :focus-visible) .folio-preview {
+    opacity: 1;
+    visibility: visible;
+    scale: 1;
+  }
+}
+@media (max-width: 991px) {
+  .folio-preview {
+    display: none;
+  }
+}

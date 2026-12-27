@@ -2,6 +2,17 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 20:12 — Claude with Michael — All of Home in CSS only (R-235)
+
+- **Changed:** Michael: "build out the home page". `css-only/` now has every Home section: hero, menu, folio wall, introduction, our promise, We Work With, our expertise, pricing, estimate, Work, testimonials and contact. No JavaScript. Timings copied from the Webflow interactions and Tuning variables.
+- **CSS Timeline (R-236):** lists every section in page order, and shows the numbers for the screen size you are on. Slow drags are now one undo step; before, a pause of about a second split them.
+- **Not touched:** Webflow (only read), the live site, `src/` and `dist/`.
+- **Outputs:** `css-only/`. Its `README.md` has the file list and every difference from the live page.
+- **Checked how:** headless Chrome with JavaScript off. Compared by eye with the live desktop page at the same scroll positions, from the hero to our expertise, and with single live screenshots after that. Photographed at 1440 x 900, 2044 x 1000, 1366 x 650, 1024 x 1366, 820 x 1180, 760 x 350 and 390 x 844. No sideways scrolling at 16 sizes from 320 to 2560 wide. Menu, its links, hover previews, form checks and reduced motion tested. Folio wall still matches GSAP at 169 positions. The built page has no script tags. CSS Timeline: 12 of 12 unit tests, and every section scrubbed in the real Stacki 1.4.35 app on Linux. With reduced motion the logos, quote marks and missing marquee follow the decisions made for the live site today (R-055).
+- **Not checked:** Safari, Firefox, a real phone, a Mac, smoothness, and the page with its real screenshots and Apercu (stand-ins were used). Phone and tablet layouts were built from the Webflow settings and not compared with the live page.
+- **Needs Michael:** `git pull`, scroll it in Safari, Chrome and Firefox and on his phone, and say what looks wrong.
+- **Next useful action:** fix what he finds, then adding new movements from the CSS Timeline panel.
+- **Rollback:** revert this commit; the folio wall version before it is `01292b9`.
 ## 27 December 2026, 20:05 — Claude with Michael — Reduced motion, lite and no-JavaScript fixes live on www (R-055)
 
 - **Live:** published to www by Michael ("published", 20:03). This covers every R-055 entry from today that says "staging only".

@@ -1,0 +1,51 @@
+---
+import ArrowTile from './ArrowTile.astro';
+import Separator from './Separator.astro';
+import SplitText from './SplitText.astro';
+
+const estimate = 'https://www.madewithpixels.co.uk/estimate';
+---
+
+<section class="pricing" aria-label="Pricing">
+  <span class="stop" id="pricing"></span>
+  <div class="pricing_pin">
+    <div class="pricing_stage">
+      <div class="pricing-shape is-raspberry" aria-hidden="true"></div>
+      <div class="pricing-shape is-coral" aria-hidden="true"></div>
+      <div class="pricing-shape is-teal" aria-hidden="true"></div>
+
+      <div class="pricing-wrapper">
+        <article class="pricing-block is-raspberry">
+          <h3 class="pricing-header"><strong>Simple websites</strong> <br />for small business</h3>
+          <div class="pricing-strapline">Perfect for service businesses, portfolios and product showcases</div>
+          <p>A bespoke website, designed around your business and easy to update yourself. It's ready for Google and AI search from day one, and can include a simple online shop.<br /><br />It costs less to build, maintain and own than you might think. Pop in for a coffee or give us a call.</p>
+          <div class="price-block">Prices from<div class="price">£500</div>+ hosting fees</div>
+        </article>
+        <article class="pricing-block is-coral">
+          <h3 class="pricing-header"><strong>More complex</strong> <br />digital projects</h3>
+          <div class="pricing-strapline">For businesses and organisations with more in-depth requirements.</div>
+          <p>When your website <em>is</em> the business it needs to do more. We join it up with the software you rely on every day, with advanced content management, E-commerce and tailored business tools built in.<br /><br />Got something in mind? Talk it through with us and we'll help you work out what comes next.</p>
+          <div class="price-block">Prices from<div class="price">£2000</div>+ hosting fees</div>
+        </article>
+        <article class="pricing-block is-teal">
+          <h3 class="pricing-header"><strong>Yes,</strong> we do brands, apps and social media</h3>
+          <div class="pricing-strapline">Turning your business ideas into affordable and sustainable solutions</div>
+          <p>A great website is just the beginning. We help businesses make better use of digital technology, from AI-driven tools and automations to brand design, search visibility and social media.<br /><br />Have an idea that could change the way you do business? Reach out, we're always happy to help.</p>
+          <div class="price-block">Prices from<div class="price">£TBC</div>Pop in for a chat about it...</div>
+        </article>
+      </div>
+
+      <div class="pricing-cta">
+        <div class="container is-twocol cta-grid">
+          <div class="cta-content-wrapper">
+            <h3 class="pricing-header cta-header"><span class="sr-only">Wondering about the cost of your site?</span><span aria-hidden="true"><SplitText text="Wondering about the cost of" /> <strong><SplitText text="your site?" from={23} /></strong></span></h3>
+            <p class="pricing-cta-para">Answer a few simple questions about your project. It takes less than a minute, at the end we'll give you an estimate. <strong>No email address necessary</strong>.</p>
+            <a class="instant-quote-btn" href={estimate}><span class="button-inner about-cta">Get your estimate... <ArrowTile class="is-phone-only" /></span></a>
+          </div>
+          <a class="icon-arrow" href={estimate} aria-label="Get an instant website estimate"><ArrowTile class="xxl" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <Separator class="is-stuck-bottom is-under-pricing" />
+</section>

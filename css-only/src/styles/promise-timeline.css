@@ -1,0 +1,266 @@
+/* Our promise, then who we work with: the movement. A beat is one screen of scrolling, counted from the moment the section
+   appears at the bottom of the screen ("cover"). On desktop one screen is held still while all of this happens:
+
+     0 to 1        the panel arrives and its text fades in
+     1 to 1.86     time to read it
+     1.86 to 3.18  a wide sheet of colour sweeps in from the right
+     3.18 to 10.58 "We Work With" passes, and the sectors are seen through its letters
+
+   From the "Service Header Text", "About Top Desktop", "Promise to Sectors Sweep", "Ticker Mask Scroll", "Ticker Drift" and
+   "Marquee Exit Reveal" interactions, and the Tuning variables for this section. */
+
+.promise {
+  --beats: 11.58;
+  --timeline-range: cover;
+  --scroll-length: 1058svh;
+
+  /* H O W ? drops in */
+  --letters-at: 0;
+  --letters-for: 0.65;
+  --letters-stagger: 0.073;
+  --letters-count: 4;
+  --letters-ease: var(--ease-power1-in-out);
+
+  --heading-at: 0.76;
+  --heading-for: 0.096;
+  --heading-stagger: 0.0021;
+  --heading-count: 66;
+  --heading-ease: var(--ease-power1-in-out);
+
+  --text-at: 0.76;
+  --text-for: 0.155;
+  --text-ease: var(--ease-power1-in-out);
+}
+
+/* desktop only: smaller screens have no sweep or big letters */
+@media (min-width: 992px) {
+  .promise {
+    /* the sheet of colour */
+    --sweep-at: 1.16;
+    --sweep-for: 1.82;
+    --word-out-at: 2.45;
+    --word-out-for: 0.53;
+    --word-out-ease: var(--ease-power1-in-out);
+    --text-out-at: 2.7;
+    --text-out-for: 0.28;
+
+    /* the big letters pass from right to left */
+    --pass-at: 3.18;
+    --pass-for: 7.4;
+
+    /* the raspberry light, which spreads from the middle of each row; the middle row goes first */
+    --light-at: 3.85;
+    --light-for: 0.55;
+    --light-stagger: 0.55;
+    --light-count: 7;
+
+    --clear-at: 10.08;
+    --clear-for: 0.5;
+  }
+}
+
+@keyframes promise-text-in { from { opacity: 0; translate: 0 20%; } }
+@keyframes giant-letter-drop { from { opacity: 0; translate: 0 -200%; } }
+@keyframes sweep-across { from { translate: 50%; } to { translate: -50%; } }
+@keyframes letters-pass { from { translate: calc(50% + 50vw); } to { translate: calc(-50% - 50vw); } }
+@keyframes light-spread { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+@keyframes row-slide { from { translate: var(--from); } to { translate: var(--to); } }
+@keyframes window-open { from { visibility: hidden; } to { visibility: visible; } }
+
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    .promise {
+      view-timeline: --promise block;
+    }
+    .promise .split-piece,
+    .promise .content-wrapper {
+      animation: 1ms both;
+      animation-timeline: --promise;
+      animation-range-start: cover calc(var(--start) / var(--beats) * 100%);
+      animation-range-end: cover calc((var(--start) + var(--length)) / var(--beats) * 100%);
+    }
+    .ethos .split-piece {
+      --start: calc(var(--letters-at) + var(--i) * var(--letters-stagger));
+      --length: var(--letters-for);
+      animation-name: giant-letter-drop;
+      animation-timing-function: var(--letters-ease);
+    }
+    .promise .about-h4 .split-piece {
+      --start: calc(var(--heading-at) + var(--i) * var(--heading-stagger));
+      --length: var(--heading-for);
+      animation-name: fade-in;
+      animation-timing-function: var(--heading-ease);
+    }
+    .promise .content-wrapper {
+      --start: var(--text-at);
+      --length: var(--text-for);
+      animation-name: promise-text-in;
+      animation-timing-function: var(--text-ease);
+    }
+
+    /* tablets and phones: the panel scrolls by and the sectors are the plain list; only the text moves */
+    @media (max-width: 991px) {
+      .promise {
+        --beats: 2.6;
+        --letters-at: 0.2;
+        --letters-for: 0.5;
+        --heading-at: 0.45;
+        --text-at: 0.55;
+        --text-for: 0.3;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .promise {
+        height: var(--scroll-length);
+      }
+      .promise_sticky {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+      }
+      .marquee {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: grid;
+        grid-template: 100% / 100%;
+        background: none;
+        mask-image: linear-gradient(transparent, black 10% 90%, transparent);
+      }
+      .marquee > *,
+      .marquee_window > * {
+        grid-area: 1 / 1;
+      }
+
+      .promise .bg-text-header-wrapper,
+      .about-top-track,
+      .marquee,
+      .marquee_sweep,
+      .marquee_heading span,
+      .is-lit .marquee_row {
+        animation: 1ms linear both;
+        animation-timeline: --promise;
+        animation-range-start: cover calc(var(--start) / var(--beats) * 100%);
+        animation-range-end: cover calc((var(--start) + var(--length)) / var(--beats) * 100%);
+      }
+      .promise .bg-text-header-wrapper {
+        --start: var(--word-out-at);
+        --length: var(--word-out-for);
+        animation-name: fade-out;
+        animation-timing-function: var(--word-out-ease);
+      }
+      .about-top-track {
+        --start: var(--text-out-at);
+        --length: var(--text-out-for);
+        animation-name: fade-out;
+      }
+      .marquee {
+        --start: var(--clear-at);
+        --length: var(--clear-for);
+        animation-name: fade-out;
+      }
+      .marquee_sweep {
+        --start: var(--sweep-at);
+        --length: var(--sweep-for);
+        position: absolute;
+        top: -10%;
+        left: 0;
+        width: 220%;
+        height: 120%;
+        background-image: linear-gradient(104deg, transparent 0 30svh, var(--marquee-sweep) 42%);
+        animation-name: sweep-across;
+      }
+
+      /* The letters are drawn once in their own colour. Over them goes a window: a black sheet that shows the sectors only
+         where a copy of the letters is cut out of it. "plus-lighter" adds the window to what is underneath, so its black
+         parts add nothing. The colours inside are therefore what has to be added to the letters to get the colour you see. */
+      .marquee_heading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100svh;
+        margin-top: 9.5svh;
+        padding: 0;
+        color: #1b3942;
+        font-family: var(--brand);
+        font-size: 160svh;
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: var(--kern-tight-xxs);
+        white-space: nowrap;
+      }
+      .marquee_heading span {
+        --start: var(--pass-at);
+        --length: var(--pass-for);
+        flex: none;
+        -webkit-text-stroke: 20px;
+        animation-name: letters-pass;
+      }
+      .marquee_window {
+        display: grid;
+        grid-template: 100% / 100%;
+        height: 100svh;
+        isolation: isolate;
+        overflow: hidden;
+        background-color: black;
+        mix-blend-mode: plus-lighter;
+        animation: window-open 1ms step-end both;
+        animation-timeline: --promise;
+        animation-range: cover calc(var(--pass-at) / var(--beats) * 100%) cover calc((var(--pass-at) + 0.01) / var(--beats) * 100%);
+      }
+      .marquee_heading.is-window {
+        display: flex;
+        height: calc(100svh + 9.5svh);
+        margin-top: 0;
+        padding-top: 9.5svh;
+        background-color: black;
+        color: white;
+        mix-blend-mode: multiply;
+      }
+
+      .marquee_rows {
+        display: block;
+        padding: 0;
+      }
+      .marquee_rows.is-lit {
+        display: block;
+      }
+      .marquee_row {
+        height: calc(100svh / 7);
+        overflow: hidden;
+      }
+      .marquee_item {
+        color: #0a0a0a;
+        font-size: calc(100svh / 7);
+        line-height: 1;
+      }
+      .dash {
+        background-image: linear-gradient(90deg, #c5011a 33%, #dc4116 33% 66%, #014d33 66%);
+      }
+      .is-lit .marquee_item {
+        color: #c5011a;
+      }
+      .is-lit .dash {
+        visibility: hidden;
+      }
+      .is-lit .marquee_row {
+        --start: calc(var(--light-at) + var(--turn) * var(--light-stagger));
+        --length: var(--light-for);
+        animation-name: light-spread;
+      }
+      .marquee_row:nth-child(1) { --from: -18.3%; --to: -21.4%; --turn: 5; }
+      .marquee_row:nth-child(2) { --from: -40.8%; --to: -38.3%; --turn: 3; }
+      .marquee_row:nth-child(3) { --from: -14.2%; --to: -17%; --turn: 1; }
+      .marquee_row:nth-child(4) { --from: -36.7%; --to: -34.4%; --turn: 0; }
+      .marquee_row:nth-child(5) { --from: -38%; --to: -40.2%; --turn: 0; }
+      .marquee_row:nth-child(6) { --from: -20%; --to: -17.1%; --turn: 2; }
+      .marquee_row:nth-child(7) { --from: -35%; --to: -37%; --turn: 4; }
+      .marquee_track {
+        animation: row-slide 1ms linear both;
+        animation-timeline: --promise;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+}

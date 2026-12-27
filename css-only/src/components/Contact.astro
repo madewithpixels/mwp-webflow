@@ -1,0 +1,25 @@
+---
+import PixelHeart from './PixelHeart.astro';
+import Separator from './Separator.astro';
+import SplitText from './SplitText.astro';
+---
+
+<section class="contact" aria-label="Contact">
+  <span class="stop" id="contact"></span>
+  <div class="contact-grid">
+    <div class="contact-wrapper">
+      <PixelHeart class="mwp-logo-2" moving />
+      <h3 class="contact-header"><span class="sr-only">Hello.</span><span aria-hidden="true"><SplitText text="Hello." /></span></h3>
+      <!-- With no script or server, the button opens the visitor's email app with their answers in it -->
+      <form class="form-block" action="mailto:michael@madewithpixels.co.uk?subject=Enquiry%20from%20website" method="post" enctype="text/plain">
+        <div class="mwp-field-wrap"><input class="iwa-email-input is-wrapped" type="text" name="Name" placeholder="Your name" aria-label="Name" autocomplete="name" required /></div>
+        <div class="mwp-field-wrap"><input class="iwa-email-input is-wrapped" type="email" name="Email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required /></div>
+        <div class="mwp-field-wrap"><input class="iwa-email-input is-wrapped" type="tel" name="Telephone" placeholder="Your telephone number" aria-label="Telephone" autocomplete="tel" /></div>
+        <div class="mwp-field-wrap"><textarea class="mwp-textarea is-wrapped" name="Comment" placeholder="How can we help?" aria-label="Comment" required></textarea></div>
+        <button class="contact-input contact-btn" type="submit">Get in touch</button>
+      </form>
+    </div>
+    <a class="cu-link" href="https://www.madewithpixels.co.uk/content-usage">© 2026 - Content usage guidelines</a>
+  </div>
+  <Separator />
+</section>

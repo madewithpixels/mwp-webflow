@@ -1817,19 +1817,20 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Left alone:** `scroll-magnet.js`; remembering its catch points would change where it settles (see `docs/shared-core.md`).
 
 ### R-235 · CSS-only version of Home, as an Astro project that opens in Stacki
-**State:** in progress (folio wall and terminal built; the rest of Home not started) · **Evidence:** verified (local): headless Chrome 159 with JavaScript off at 1440 x 900, 2044 x 1000, 820 x 1180, 760 x 350 and 390 x 800, plus reduced motion; timing compared with GSAP 3 at 169 scroll positions, 27 December 2026 · **Acceptance:** pending
+**State:** in progress (all of Home built; waiting for Michael to try it) · **Evidence:** verified (local): headless Chrome with JavaScript off at seven sizes from 390 x 844 to 2044 x 1000, plus reduced motion; desktop compared by eye with the live page; folio wall compared with GSAP 3 at 169 scroll positions, 27 December 2026 · **Acceptance:** pending
 **From:** Michael, 27 December 2026: "Lets have it in the repo. I'd be interested in having it setup in Stacki too because I also want to start developing a webflow/GSAP animation Ui tool for purely CSS driven animations (maybe even a webflow app eventually)."
 **Where:** `css-only/` (its `README.md` says how to run it). Not loaded by Webflow and not part of `npm run ship`.
 **Done when:** (first test) Michael has tried the folio wall in Safari, Chrome and Firefox and says whether to carry on; (later) the other Home sections are built the same way.
-**Not checked:** Safari, Firefox, a real phone, the real screenshots and fonts (the test browser can't reach them), smoothness.
+**Not checked:** Safari, Firefox, a real phone, the real screenshots and Apercu (the test browser can't reach them), smoothness. Phone and tablet layouts not compared with the live page.
 **Later, separate:** the animation tool. Stacki's Style panel skips `@keyframes`, and its Apps can read and write project files, so a Stacki App that edits the timings in `folio-wall-timeline.css` is a natural first version. Now R-236.
 **27 December 2026:** Michael on the terminal: "terminal is close enough for now - happy to move forward with your recommendation" (the timeline app, before more Home sections).
+**27 December 2026, evening:** Michael: "build out the home page". Every Home section built. Differences from the live page are listed in `css-only/README.md`.
 
 ### R-236 · CSS Timeline: a Stacki app that shows scroll animation timings as draggable bars
 **State:** in progress (first version built) · **Evidence:** verified (local): driven in the real Stacki 1.4.35 desktop app on Linux, 27 December 2026 · **Acceptance:** pending
 **From:** Michael, 27 December 2026: "I also want to start developing a webflow/GSAP animation Ui tool for purely CSS driven animations (maybe even a webflow app eventually)."
 **Where:** `css-only/.stacki/apps/css-timeline/`. How to use it, and the naming pattern it reads, are in `css-only/README.md`.
-**Does:** scrub, play, move, resize, move rows alone or together, eases, staggers, typed values, scroll length, undo. Edits the CSS file itself.
+**Does:** every section of Home, in page order, with separate numbers for phones and tablets; scrub, play, move, resize, move rows alone or together, eases, staggers, typed values, scroll length, undo. Edits the CSS file itself.
 **Doesn't yet:** add or delete a movement, or edit what a movement does (its keyframes) beyond the values named in the CSS.
 **Done when:** (first version) Michael has opened it on his Mac, changed the wall's timing with it, and says what's missing.
 **Not checked:** Stacki on a Mac.

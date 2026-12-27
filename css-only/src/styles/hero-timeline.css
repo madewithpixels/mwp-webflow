@@ -1,0 +1,231 @@
+/* Hero: the movement. Two parts: it builds itself when the page opens, then clears away as you scroll.
+   How the names work is explained at the top of folio-wall-timeline.css.
+
+   Here a beat is one screen of scrolling. The timings come from the "Hero", "Hero Fade Out Desktop", "Hero Fade Out Tablet",
+   "Hero Panel H1" and "Hero Nav Slide Desktop" interactions. */
+
+.opening {
+  --beats: 2.25;
+  --scroll-length: 325svh; /* the beats, plus the screen itself */
+
+  /* the heart's pixels shrink away in no particular order */
+  --pixels-out-at: 1.48;
+  --pixels-out-for: 0.56;
+  --pixels-out-spread: 0.09; /* the wait between the first pixel to go and the last */
+  --pixels-out-ease: var(--ease-power3-out);
+
+  --cue-out-at: 1.61;
+  --cue-out-for: 0.55;
+  --cue-out-ease: var(--ease-power1-in-out);
+
+  /* the name and strapline fade */
+  --name-out-at: 1.86;
+  --name-out-for: 0.39;
+  --name-out-ease: var(--ease-power1-in-out);
+
+  /* where the folio wall reaches the top of the screen, and its colour line takes over from this one */
+  --wall-at: 1.6;
+}
+@media (min-width: 992px) {
+  .opening {
+    --heading-out-at: 1.61;
+    --heading-out-for: 0.05;
+  }
+}
+@media (max-width: 991px) {
+  .opening {
+    /* tablets and phones only: the big heading comes and goes */
+    --big-heading-at: 1.02;
+    --big-heading-for: 0.15;
+    --big-heading-stagger: 0.03;
+    --big-heading-count: 3;
+    --big-heading-out-at: 2.54;
+    --big-heading-out-for: 0.13;
+  }
+}
+
+@keyframes rise-in { from { opacity: 0; translate: 0 20%; } }
+@keyframes drop-in { from { opacity: 0; translate: 0 -20%; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes pixel-in { from { scale: 0; } }
+@keyframes pixel-out { to { scale: 0; } }
+@keyframes gone { to { visibility: hidden; } }
+
+/* the scroll cue: "Scroll" rolls letter by letter, then a highlight sweeps along the rest */
+@keyframes cue-roll {
+  0% { animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  18%, 100% { translate: none; }
+}
+@keyframes cue-sweep {
+  0%, 32% { background-position: 100% 0; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  82%, 100% { background-position: 0 0; }
+}
+
+/* The buttons start on the right and slide to the left once you leave the hero. The scroll only flips --side from 1 to 0;
+   the transition does the sliding, so it always takes the same time. */
+@keyframes change-sides { from { --side: 1; } to { --side: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .roll i {
+    animation: cue-roll 2.4s linear calc(var(--i) * 50ms) infinite;
+  }
+  .scroll-cue-text.is-sweep {
+    animation: cue-sweep 2.4s linear infinite;
+  }
+  .mwp-logo .pixel {
+    animation: pixel-in 0.45s var(--ease-back-out) calc(0.1s + var(--order) * 0.5s) both;
+  }
+  .hero-wordmark path {
+    animation: fade-in 0.53s var(--ease-power1-in-out) calc(0.7s + var(--i) * 0.25s) both;
+  }
+  .hero-strapline span {
+    animation: rise-in 0.3s calc(1.1s + var(--i) * 0.1s) both;
+  }
+  .hero-h1 {
+    animation: drop-in 0.3s 0.8s both;
+  }
+  .scroll-wrapper {
+    animation: fade-in 0.5s 1.3s both;
+  }
+  .header_buttons {
+    animation: drop-in 0.3s 0.6s both;
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    .opening {
+      height: var(--scroll-length);
+      margin-bottom: -225svh; /* the folio wall comes up over the hero while it is still held */
+      view-timeline: --opening block;
+    }
+
+    /* each of these has two animations: the first runs on the clock, the second follows the scroll */
+    .mwp-logo .pixel,
+    .hero-h1,
+    .scroll-wrapper,
+    .hero-wordmark,
+    .hero-strapline {
+      animation-timeline: auto, --opening;
+      animation-fill-mode: both, forwards;
+      animation-range-start: normal, contain calc(var(--start) / var(--beats) * 100%);
+      animation-range-end: normal, contain calc((var(--start) + var(--length)) / var(--beats) * 100%);
+    }
+    .mwp-logo .pixel {
+      --start: calc(var(--pixels-out-at) + var(--order) * var(--pixels-out-spread));
+      --length: calc(var(--pixels-out-for) - var(--pixels-out-spread));
+      animation-name: pixel-in, pixel-out;
+      animation-duration: 0.45s, 1ms;
+      animation-delay: calc(0.1s + var(--order) * 0.5s), 0s;
+      animation-timing-function: var(--ease-back-out), var(--pixels-out-ease);
+    }
+    .hero-h1 {
+      --start: var(--heading-out-at);
+      --length: var(--heading-out-for);
+      animation-name: drop-in, fade-out;
+      animation-duration: 0.3s, 1ms;
+      animation-delay: 0.8s, 0s;
+      animation-timing-function: ease, linear;
+    }
+    .scroll-wrapper {
+      --start: var(--cue-out-at);
+      --length: var(--cue-out-for);
+      animation-name: fade-in, fade-out;
+      animation-duration: 0.5s, 1ms;
+      animation-delay: 1.3s, 0s;
+      animation-timing-function: ease, var(--cue-out-ease);
+    }
+    .hero-wordmark,
+    .hero-strapline {
+      --start: var(--name-out-at);
+      --length: var(--name-out-for);
+      animation-name: none, fade-out;
+      animation-duration: 0s, 1ms;
+      animation-timing-function: ease, var(--name-out-ease);
+    }
+
+    .opening_line {
+      position: absolute;
+      inset: 100svh 0 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      pointer-events: none;
+      animation: gone 1ms step-end forwards;
+      animation-timeline: --opening;
+      animation-range: contain calc(var(--wall-at) / var(--beats) * 100%) contain calc((var(--wall-at) + 0.01) / var(--beats) * 100%);
+    }
+
+    .hero {
+      animation: gone 1ms step-end forwards;
+      animation-timeline: --opening;
+      animation-range: contain 99% contain 100%;
+    }
+
+    @media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
+      .header {
+        animation: change-sides 1ms step-end both;
+        animation-timeline: --opening;
+        animation-range: contain calc(1.7 / 2.25 * 100%) contain calc(1.71 / 2.25 * 100%); /* just after the wall arrives */
+      }
+      .header_buttons {
+        transition: transform 0.6s var(--ease-power3-in-out);
+      }
+    }
+
+    @media (max-width: 991px) {
+      .header {
+        animation-range: contain calc(2.7 / 2.73 * 100%) contain calc(2.71 / 2.73 * 100%);
+      }
+      .opening {
+        --beats: 2.73;
+        --scroll-length: 373svh;
+        --pixels-out-at: 0.7;
+        --pixels-out-for: 0.31;
+        --pixels-out-spread: 0.05;
+        --name-out-at: 0.64;
+        --name-out-for: 0.12;
+        --cue-out-at: 2.54;
+        --cue-out-for: 0.13;
+        --wall-at: 2.6;
+
+        margin-bottom: -113svh;
+      }
+      .hero-h1 {
+        display: none;
+      }
+      .hero-panel_h1 {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        color: var(--raspberry);
+        font-family: var(--serif);
+        font-weight: 400;
+        line-height: var(--leading-s);
+        letter-spacing: var(--kern-tight-xxxs);
+      }
+      .h1-line-01 { font-size: 8.45cqw; }
+      .h1-line-02 { margin-block: 1.15rem 0.4rem; font-size: 11cqw; }
+      .h1-line-03 { font-size: 12.5cqw; }
+      .hero-panel_h1 span {
+        --start: calc(var(--big-heading-at) + var(--i) * var(--big-heading-stagger));
+        --start-2: calc(var(--big-heading-out-at) + var(--i) * var(--big-heading-stagger));
+        animation: fade-in 1ms var(--ease-power1-in-out) both, fade-out 1ms var(--ease-power1-in-out) forwards;
+        animation-timeline: --opening;
+        animation-range-start: contain calc(var(--start) / var(--beats) * 100%), contain calc(var(--start-2) / var(--beats) * 100%);
+        animation-range-end: contain calc((var(--start) + var(--big-heading-for)) / var(--beats) * 100%),
+          contain calc((var(--start-2) + var(--big-heading-out-for)) / var(--beats) * 100%);
+      }
+    }
+    @media (max-width: 479px) {
+      .h1-line-01 { font-size: 10.55cqw; }
+      .h1-line-02 { margin-block: 0.9rem 0.4rem; font-size: 14cqw; }
+      .h1-line-03 { font-size: 15.75cqw; }
+    }
+  }
+}

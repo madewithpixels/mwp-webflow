@@ -1,0 +1,19 @@
+---
+/** The arrow on its three-colour tile */
+interface Props {
+  class?: string;
+}
+
+const { class: extra } = Astro.props;
+---
+
+<span class:list={['grad-arrow-wrapper', extra]} aria-hidden="true">
+  <svg class="gradient-arrow" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 29 L71.5 71.5 M34 71.5 H71.5 V34" />
+  </svg>
+  <span class="bg-strip-wrapper">
+    <span class="grad-bg-strip segment-01"></span>
+    <span class="grad-bg-strip segment-02"></span>
+    <span class="grad-bg-strip segment-03"></span>
+  </span>
+</span>

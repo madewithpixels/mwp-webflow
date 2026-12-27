@@ -560,6 +560,11 @@
       clip-path: inset(0 0 -320px);
     }
     .testi-wall {
+      /* the site's own rules part the rows, and blur and darken the ones behind, from these three */
+      --_animation---testi-part: var(--nj-parted);
+      --_animation---testi-inner-blur: calc(var(--nj-parted) * 5px);
+      --_animation---testi-inner-mix: calc(100% - var(--nj-parted) * 50%);
+
       height: 2094svh;
       margin-top: calc(-100svh - 10px);
       scroll-margin-top: -300svh; /* the menu's Testimonials link lands on the title */
@@ -599,8 +604,6 @@
 
       position: relative;
       z-index: 1;
-      translate: 0 calc(var(--nj-parted) * var(--nj-move, 0%));
-      filter: drop-shadow(0 0.6svh 1.2svh rgb(0 0 0 / 0.28));
       animation: nj-slide 1ms var(--ease-sine-in-out) both, nj-slide-on 1ms linear forwards;
       animation-timeline: --nj-testi;
       animation-range: contain 0% contain calc(18 / 217 * 100%), contain calc(18 / 217 * 100%) contain 100%;
@@ -611,8 +614,6 @@
     .testi-wall_half { translate: 0 calc(var(--nj-parted) * var(--nj-half)); }
     .testi-wall_half:first-child { --nj-half: -28%; }
     .testi-wall_half:last-child { --nj-half: 28%; }
-    .testi-wall_half:first-child > :first-child { --nj-move: -28%; }
-    .testi-wall_half:last-child > :last-child { --nj-move: 28%; }
     .testi-wall_half:first-child > :last-child,
     .testi-wall_half:last-child > :first-child {
       --nj-1: -9.75%;
@@ -620,10 +621,7 @@
       --nj-3: 26.75%;
 
       z-index: 0;
-      filter: drop-shadow(0 0.6svh 1.2svh rgb(0 0 0 / 0.28)) blur(calc(var(--nj-parted) * 5px)) brightness(calc(1 - var(--nj-parted) * 0.45));
     }
-    .testi-wall_half:first-child > :last-child { --nj-move: -152%; }
-    .testi-wall_half:last-child > :first-child { --nj-move: 152%; }
 
     /* the title and the quotes share one place on the screen */
     .testi-wall_quotes {

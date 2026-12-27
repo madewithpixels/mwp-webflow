@@ -2,6 +2,20 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 19:43 — Claude with Michael — Second round on the reduced motion, lite and no-JavaScript versions (R-055)
+
+- **Changed:** seven faults Michael found trying staging. Reduced motion: "turn off the ticker marquee section", "Pricing cards content still staggers in", "Pricing CTA still scrolls in from the right", "Contact 'Hello' still staggers in". Lite on a phone: "Work header is cut off. Testimonials visible beneath the separator". No JavaScript: "'hundreds' header is crashing the folio wall".
+- **In Webflow:** "Pricing Section Desktop", "Contact Wrapper" and "About Header Text" had no reduced motion setting; now "don't animate". The third (the big background words) wasn't on Michael's list. All 51 Home interactions read: every one that runs now has a setting.
+- **Reduced motion, desktop Pricing:** no pin. The finished cards stand still for one screen, the estimate panel sits in its own screen underneath, then Work. No extra reading gap on short windows. The marquee is hidden and About runs straight on.
+- **Menu jumps, reduced motion and lite:** offsets of a screen or more, meant for the pinned sections, are ignored, so About and Testimonials land at their start.
+- **Lite "Work":** Safari ignores `transform: none` on the letters and uses the lowered position stored in the SVG; now `translate(0, 0)`.
+- **Lite testimonials, tablets and phones:** a slate strip hangs under the pinned bands, covering the area behind Safari's toolbar.
+- **No JavaScript folio wall:** the copy starts 2rem below the pictures at any size; the section grows if the copy needs it.
+- **Outputs:** `src/home/index.css`, `pricing.js`, `pricing-exit.js`, `scroll-order-and-menu-jump.js`. Home head (home.min.css) at `8b26c21`, Home footer (home.min.js) at `2cc5e09`. Published to **staging only** by Claude.
+- **Checked how:** staging, Chrome on the Mac: reduced motion at 1400 x 800, 1400 x 700, 820 x 1180, 760 x 350 and 390 x 800, menu jumps at three widths; lite at 390 and 1400; no JavaScript at nine sizes. Normal version: every element on Home at five sizes the same as with the previous stylesheet (`2cc5e09` against `a51710f`; the later commits only touch no-JavaScript rules). The two Safari faults were reproduced and fixed in small test pages in a Safari engine (WebKitGTK), not on the real site. **Not checked:** Safari on a phone or simulator, the real Reduce Motion setting.
+- **Needs Michael:** try lite "Work" and testimonials on the phone, and the rest on staging; `git pull`, update the mirror, back up. Then say when it can go to www.
+- **Rollback:** pins to `a51710f` (home.min.css) and `65c493b` (home.min.js); interactions in `snapshots/2026-12-27-before-reduced-motion-2/`.
+
 ## 27 December 2026, 18:03 — Claude with Michael — CSS Timeline, a first version of the animation tool (R-236)
 
 - **Changed:** Michael: "terminal is close enough for now - happy to move forward with your recommendation." New Stacki app, CSS Timeline, inside `css-only/`: the folio wall's timings as bars to drag, with scrub, play, eases and undo. It edits the CSS file directly.

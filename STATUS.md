@@ -2,6 +2,13 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 19:46 — Claude with Michael — No-JavaScript quote marks (R-055)
+
+- **Changed:** Michael: "No JS version - let's align the the left edge of the quote marks with the left edge of the T in testimonials". Done at every size, no-JavaScript version only; the text hasn't moved.
+- **Outputs:** `src/home/index.css`; Home head (home.min.css) at `19ddf74`. Published to staging only by Claude.
+- **Checked how:** published staging, Chrome on the Mac, 1400, 820, 760 and 390 wide: the mark is within 1px of the T. The normal version's marks haven't moved. Not checked: Safari.
+- **Rollback:** Home head (home.min.css) back to `8b26c21`.
+
 ## 27 December 2026, 19:43 — Claude with Michael — Second round on the reduced motion, lite and no-JavaScript versions (R-055)
 
 - **Changed:** seven faults Michael found trying staging. Reduced motion: "turn off the ticker marquee section", "Pricing cards content still staggers in", "Pricing CTA still scrolls in from the right", "Contact 'Hello' still staggers in". Lite on a phone: "Work header is cut off. Testimonials visible beneath the separator". No JavaScript: "'hundreds' header is crashing the folio wall".

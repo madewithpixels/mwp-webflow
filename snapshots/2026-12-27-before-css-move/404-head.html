@@ -1,0 +1,19 @@
+<!-- 404: if the terminal can't run (no GPU), the heading stays as text; keep it readable on slate.
+     On tall screens: a smaller heading, centred (tablet and mobile centring is on the ._404 class).
+     Written by Claude, 10 Dec 2026. -->
+<style>
+  body:has(.ft-static[data-faulty-terminal="404"]) #ft-404 {
+    color: #e2e2e2;
+  }
+  @media (orientation: portrait) {
+    #ft-404 {
+      top: 50%;
+      left: 50%;
+      right: auto;
+      bottom: auto;
+      transform: translate(-50%, -50%);
+      font-size: 48em;
+      -webkit-text-stroke-width: 6px;
+    }
+  }
+</style>

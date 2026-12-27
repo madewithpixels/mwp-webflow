@@ -1,0 +1,27 @@
+<style>
+  .logo-wrapper {
+  --grid-unit: calc(
+    var(--_logo---pixel-size) + var(--_logo---pixel-gap)
+  );
+
+  --grid-colour: rgba(255, 255, 255, 0.08);
+
+  background-image:
+    /* Vertical gaps */
+    linear-gradient(
+      to right,
+      transparent 0 var(--_logo---pixel-size),
+      var(--grid-colour) var(--_logo---pixel-size) var(--grid-unit)
+    ),
+
+    /* Horizontal gaps */
+    linear-gradient(
+      to bottom,
+      transparent 0 var(--_logo---pixel-size),
+      var(--grid-colour) var(--_logo---pixel-size) var(--grid-unit)
+    );
+
+  background-size: var(--grid-unit) var(--grid-unit);
+  background-position: left top;
+}
+</style>

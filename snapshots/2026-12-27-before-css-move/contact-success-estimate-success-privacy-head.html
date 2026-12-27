@@ -1,0 +1,19 @@
+<!-- Terminal "Thanks" knockout: 30px cells on desktop (scaling down on narrow screens). On tall screens: a smaller heading, centred
+     (tablet and mobile centring is on the .thanks class).
+     Written by Claude, 10 Dec 2026. -->
+<style>
+  [data-faulty-terminal] {
+    --_logo---ft-cell-size: clamp(9px, 2.3vw, 30px);
+  }
+  @media (orientation: portrait) {
+    #ft-thanks {
+      top: 50%;
+      left: 50%;
+      right: auto;
+      bottom: auto;
+      transform: translate(-50%, -50%);
+      font-size: 29em;
+      -webkit-text-stroke-width: 0;
+    }
+  }
+</style>

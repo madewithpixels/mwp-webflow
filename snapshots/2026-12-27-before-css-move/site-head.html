@@ -1,0 +1,89 @@
+<!-- Cookie consent: settings and the "denied by default" signal. Must run before anything else, so they stay inline. The banner itself is in the bundles (src/_vendor/cookie-consent in github.com/madewithpixels/mwp-webflow). -->
+<script>window.CookieConsentConfig={"cookieName":"cc_consent","version":"mwp-1","expiryDays":180,"consentMode":true,"categories":["analytics"],"cookies":{"analytics":[],"marketing":[]},"cookiePaths":[],"privacyPolicyUrl":"/privacy-policy","cookiePolicyUrl":"","copySource":"config","copy":{"bannerTitle":"Mind a few cookies?","bannerDescription":"Just analytics, to see how the site is used.","acceptAll":"Accept all","rejectAll":"Reject all","manage":"Manage preferences","save":"Save preferences","modalTitle":"Cookie preferences","modalDescription":"Choose which categories of cookies we can use. Necessary cookies are always on because the site can’t work without them. You can change your choice here at any time. Turning cookies off reloads the page.","necessaryLabel":"Necessary","necessaryDesc":"Required for core site functionality (navigation, forms, security). Cannot be switched off.","analyticsLabel":"Analytics","analyticsDesc":"Google Analytics, so we can see how the site is used and improve it.","privacyLinkText":"Privacy policy","cookieLinkText":"Cookie Policy"}},window.dataLayer=window.dataLayer||[],window.gtag=window.gtag||function(){window.dataLayer.push(arguments)},!0===window.CookieConsentConfig.consentMode&&window.gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",functionality_storage:"granted",personalization_storage:"denied",security_storage:"granted",wait_for_update:500});</script>
+
+<!-- Start fetching faulty-terminal while the page parses (footer tag then runs from cache). Keep the version in sync with the footer script. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<!-- Source Serif 4 is an uploaded Webflow font; fonts added through the API are served from this host (Apercu is on cdn.prod.website-files.com), so connect early -->
+<link rel="preconnect" href="https://webflow-files-prod.global.ssl.fastly.net" crossorigin />
+<!-- Site styles (all the site-wide CSS): built from src/site/index.css, served by jsDelivr. Pinned to a commit, same as the script tags in the footer. If jsDelivr fails, onerror loads the same file from the Cloudflare mirror (mwp-webflow.madewithpixels.workers.dev; upload dist/ there again when the CSS changes). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@f7e522c/dist/site.min.css" onerror="this.onerror=null;this.href='https://mwp-webflow.madewithpixels.workers.dev/site.min.css'">
+<!-- Everything that must run before first paint (src/arrive/ in github.com/madewithpixels/mwp-webflow): shared core, opened-scrolled check, page transitions, arrival covers, terminal settings. A plain tag on purpose: no defer or async. -->
+<script src="https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@d03d92e/dist/arrive.min.js"></script>
+<!-- Madewithpixels staging. Install in the site Head code. -->
+<script>
+(() => {
+  if (location.origin !== 'https://madewithpixels-dev.webflow.io' ||
+      !['/', '/estimate'].includes(location.pathname) || window.__mwpStartupQueue) return;
+
+  const api = 'https://mwp-interaction-maps.madewithpixels.workers.dev';
+  const params = new URLSearchParams(location.search);
+  const optedIn = params.has('mwp-maps-test') && !params.has('mwp-maps');
+  let enabled = optedIn;
+  const allowedEvents = new Set(['navigation-jump', 'scroll-motion', 'preview']);
+  let adapterReady = false;
+  const queue = window.__mwpStartupQueue = {
+    handlesLegacyMotion: true,
+    records: [],
+    setEnabled(value) {
+      enabled = optedIn && value === true;
+      if (!enabled) this.clear();
+    },
+    clear() { this.records.length = 0; },
+    drain() {
+      const now = Date.now();
+      const records = this.records.filter(item => now - item.time <= 10000).map(item => item.record);
+      this.clear();
+      return records;
+    },
+    emit(type, value) {
+      if (!enabled || !allowedEvents.has(type) || !value || typeof value !== 'object') return false;
+      if (type === 'navigation-jump' && (!Number.isFinite(value.from) || !Number.isFinite(value.position))) return false;
+      if (type === 'scroll-motion' && (!['catch', 'jump', 'navigation'].includes(value.kind) ||
+          !Number.isFinite(value.from) || !Number.isFinite(value.position) || !Number.isFinite(value.durationMs))) return false;
+      if (type === 'preview' && (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(value.label) ||
+          !Number.isFinite(value.x) || !Number.isFinite(value.y))) return false;
+      const record = Object.create(null);
+      for (const key of ['kind', 'label', 'position', 'from', 'durationMs', 'incomingPxPerSecond', 'x', 'y']) {
+        const v = value[key];
+        if (typeof v === 'string' && v.length <= 80 || Number.isFinite(v)) record[key] = v;
+      }
+      if (adapterReady) window.dispatchEvent(new CustomEvent('mwp:startup-event', { detail: { ...record, type } }));
+      else {
+        if (this.records.length >= 50) this.records.shift();
+        this.records.push({ time: Date.now(), record: { ...record, type } });
+      }
+      return true;
+    },
+    ready() {
+      adapterReady = true;
+      for (const record of this.drain()) {
+        window.dispatchEvent(new CustomEvent('mwp:startup-event', { detail: { ...record, buffered: true } }));
+      }
+    }
+  };
+  if (optedIn && location.pathname === '/') {
+    window.addEventListener('mwp:navigation-jump', event => queue.emit('navigation-jump', event.detail));
+    window.addEventListener('mwp:scroll-motion', event => queue.emit('scroll-motion', event.detail));
+  }
+
+  const loader = document.createElement('script');
+  loader.src = api + '/maps.js';
+  loader.referrerPolicy = 'no-referrer';
+  loader.dataset.site = 'mwp-staging';
+  loader.dataset.endpoint = api;
+  loader.dataset.estimateSteps = 'project_type,website_size,brand_state,content_state,visual_assets,features,result';
+  loader.addEventListener('load', () => {
+    if (optedIn) {
+      window.MWPMaps?.setCollectionEnabled(true);
+    }
+    const adapter = document.createElement('script');
+    adapter.src = api + '/webflow/staging.js';
+    adapter.referrerPolicy = 'no-referrer';
+    adapter.addEventListener('load', () => queue.ready(), { once: true });
+    const attachAdapter = () => document.head.append(adapter);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachAdapter, { once: true });
+    else attachAdapter();
+  }, { once: true });
+  document.head.append(loader);
+})();
+</script>

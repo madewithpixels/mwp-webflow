@@ -1,0 +1,53 @@
+<!-- Navbar Light CDN loader: exact version 0.2.9 (v0.2.9) -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.2.9/dist/navbar-light.min.css"
+  integrity="sha384-XYHRx4fCekGtMBqw7lVYeJZkabKcWkw21nGloj6DLKu9YvRG5P/YhECBf3W60k0i"
+  crossorigin="anonymous"
+  data-mwp-navbar-light-cdn="css"
+  data-mwp-navbar-light-version="0.2.9"
+  onload="this.dataset.mwpStatus='loaded'"
+  onerror="this.dataset.mwpStatus='error';window.dispatchEvent(new CustomEvent('mwp-navbar-light:cdn-error',{detail:{asset:'css',version:'0.2.9'}}));console.error('Navbar Light 0.2.9: CDN CSS failed to load; native navigation content remains available.')">
+<script
+  defer
+  src="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.2.9/dist/navbar-light.js"
+  integrity="sha384-DQzsQmGP3YzxoV1tQRAnceoAVWgqbfie5N9MyLFQCvZe3e0aH9d06DI4Tohj9/la"
+  crossorigin="anonymous"
+  data-mwp-navbar-light-cdn="javascript"
+  data-mwp-navbar-light-version="0.2.9"
+  onload="this.dataset.mwpStatus='loaded'"
+  onerror="this.dataset.mwpStatus='error';window.dispatchEvent(new CustomEvent('mwp-navbar-light:cdn-error',{detail:{asset:'javascript',version:'0.2.9'}}));console.error('Navbar Light 0.2.9: CDN JavaScript failed to load; native details behavior remains available.')"></script>
+
+<style>
+/* Overlay behaviour only: keep the restored site's absolute panel inside the viewport. */
+[data-mwp-navbar][data-layout="overlay"] [data-mwp-panel] {
+  position: fixed;
+  inset: 0;
+}
+</style>
+
+<!-- No JavaScript (scripting: none), every page. The menu opens as a small card (it cannot close itself after a link click without JS), the project prev/next arrows (their links are filled in by a script) are removed, and the Instant Estimate (it needs JS to calculate) is replaced by a note: its links are hidden everywhere and the Estimate page shows a message. -->
+<style>
+@media (scripting: none) {
+  .header .mwp-css-nav_inner > nav.mwp-css-nav_panel { position: fixed !important; inset: 7.5rem max(1rem, calc((100vw - 1200px) / 2)) auto auto !important; width: min(20rem, calc(100vw - 2rem)) !important; height: auto !important; min-height: 0 !important; grid-template-rows: auto !important; max-height: calc(100svh - 9rem); overflow-y: auto; display: block !important; background-color: var(--slate, #2b464e); border-radius: 1.25rem; box-shadow: 0 1rem 3rem rgba(0,0,0,0.45); }
+  .header .mwp-css-nav_inner > .mwp-css-nav_menu:not([open]) ~ nav.mwp-css-nav_panel { display: none !important; }
+  .header .mwp-css-nav_inner > .mwp-css-nav_panel > [class^='menu-wipe'] { display: none; }
+  .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_primary { height: auto !important; min-height: 0 !important; width: 100% !important; max-width: 100% !important; padding: 1.5rem 1rem !important; box-sizing: border-box; position: static; gap: 1.5rem; }
+  .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_links { height: auto !important; min-height: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .mwp-css-nav_link { font-size: 1.5em; }
+  [data-portfolio-nav], .project-nav_arrow, .iwa-nav { display: none !important; }
+  .instant-quote-btn, .pricing-cta, a[href='/estimate'] { display: none !important; }
+  .iwa-widget { display: none !important; }
+  .estimate-intro::after { content: 'The instant estimate works out your price as you answer each question, so it needs JavaScript. With JavaScript switched off, please call or email using the buttons at the top of the page and I will price your project directly.'; display: block; max-width: 42rem; margin-top: 2rem; padding: 1.5rem; border-radius: 1rem; background-color: rgba(255,255,255,0.08); font-size: 1.125rem; line-height: 1.5; }
+}
+</style>
+
+<!-- Home folio wall, no JS: flat, still, opaque rows like the parting (one row of big tiles near the top, two more rows peeking out from behind it, each row sitting over the one before). Overrides the Home head block; lives here only to avoid resending the whole Home head. -->
+<style>
+@media (scripting: none) {
+  .folio-wall_stage { top: -13.5svh; transform: none; }
+  .folio-wall_row { height: 28svh; column-gap: 0.8svh; animation: none !important; opacity: 1; }
+  .folio-wall_row + .folio-wall_row { margin-top: -14svh; }
+  .folio-wall_tile { width: 28svh; height: 28svh; box-shadow: 0 0.4svh 1svh rgba(0,0,0,0.25); }
+}
+</style>

@@ -88,9 +88,24 @@
       will-change: transform;
     }
   }
+  /* How far each pair of rows moves apart as the wall parts = Tuning "Testi Front / Middle Move pct" (% of the row's own height; the top row goes up,
+     the bottom row down by the same). The Testimonial Wall interaction animates Animation "Testi Part" from 0 to 1 and back; these rules multiply the two.
+     !important because GSAP writes translate: none inline on rows it animates (it only drives their transform). */
+  .testi-wall_half:first-child > .testi-wall_row:first-child {
+    translate: 0 calc(var(--_animation---testi-part, 0) * var(--_tuning---testi-front-move-pct, 20) * -1%) !important;
+  }
+  .testi-wall_half:last-child > .testi-wall_row:last-child {
+    translate: 0 calc(var(--_animation---testi-part, 0) * var(--_tuning---testi-front-move-pct, 20) * 1%) !important;
+  }
+  .testi-wall_half:first-child > .testi-wall_row:last-child {
+    translate: 0 calc(var(--_animation---testi-part, 0) * var(--_tuning---testi-middle-move-pct, 132) * -1%) !important;
+  }
+  .testi-wall_half:last-child > .testi-wall_row:first-child {
+    translate: 0 calc(var(--_animation---testi-part, 0) * var(--_tuning---testi-middle-move-pct, 132) * 1%) !important;
+  }
   /* Back rows: script-made copies of the inner rows' tiles */
   .testi-wall_backrow {
-    --testi-back-reveal: 50%; /* TUNE: lower = tucked further under */
+    --testi-back-reveal: calc(var(--_tuning---testi-back-move-pct, 50) * 1%); /* Tuning "Testi Back Move pct": lower = tucked further under */
     position: absolute;
     left: 0;
     top: 0;
@@ -722,16 +737,8 @@
   transform: none !important;
 }
 
-/* No JavaScript (scripting: none): the scroll-pinned sections become a plain page. Reuses nothing from the JS build. Browsers without the scripting media feature (before Chrome 120, Safari 17, Firefox 113) skip it. CSS-only animation stands in for the scroll effects. The Instant Estimate needs JavaScript, so its links are hidden. */
+/* No JavaScript (scripting: none): the scroll-pinned sections become a plain page. Reuses nothing from the JS build. Browsers without the scripting media feature (before Chrome 120, Safari 17, Firefox 113) skip it. CSS-only animation stands in for the scroll effects. The menu card and the hidden estimate links are in src/site/index.css (every page). */
 
-  @keyframes mwp-folio-drift {
-    from {
-      translate: 0 0;
-    }
-    to {
-      translate: -35% 0;
-    }
-  }
   @keyframes mwp-logo-scroll {
     from {
       transform: translateY(0);
@@ -751,48 +758,11 @@
     }
   }
   @media (scripting: none) {
-    /* menu: a dropdown, so anchor jumps stay visible (no JS to close a full-screen panel) */
-    .header .mwp-css-nav_inner > nav.mwp-css-nav_panel {
-      position: fixed !important;
-      inset: 7.5rem max(1rem, calc((100vw - 1200px) / 2)) auto auto !important;
-      width: min(20rem, calc(100vw - 2rem)) !important;
-      height: auto !important;
-      min-height: 0 !important;
-      grid-template-rows: auto !important;
-      max-height: calc(100svh - 9rem);
-      overflow-y: auto;
-      display: block !important;
-      background-color: var(--slate, #2b464e);
-      border-radius: 1.25rem;
-      box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
-    }
-    .header .mwp-css-nav_inner > .mwp-css-nav_menu:not([open]) ~ nav.mwp-css-nav_panel {
-      display: none !important;
-    }
-    .header .mwp-css-nav_inner > .mwp-css-nav_panel > [class^='menu-wipe'] {
-      display: none;
-    }
-    .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_primary {
-      height: auto !important;
-      min-height: 0 !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      padding: 1.5rem 1rem !important;
-      box-sizing: border-box;
-      position: static;
-      gap: 1.5rem;
-    }
-    .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_links {
-      height: auto !important;
-      min-height: 0 !important;
-      width: 100% !important;
-      max-width: 100% !important;
-    }
     /* 1. nav top right, clear of the heart */
     .header .mwp-css-nav_inner > .mwp-css-nav_menu {
       margin-left: auto;
     }
-    /* 2. folio wall: one screen, overlapping rows drifting in the top third, heading bottom left */
+    /* 2. folio wall: one screen, flat and still: one row of big tiles near the top, two more peeking out from behind it, heading bottom left */
     .hero {
       position: relative;
     }
@@ -818,39 +788,33 @@
     }
     .folio-wall_stage {
       position: absolute;
-      top: 0;
+      top: -13.5svh;
       left: 0;
       width: 100%;
       height: auto;
       display: flex;
       flex-direction: column;
       row-gap: 0;
-      transform: rotate(-3deg) scale(1.08);
-      transform-origin: 0 0;
+      transform: none;
     }
     .folio-wall_row {
       position: relative;
-      height: 17svh;
-      column-gap: 1.2svh;
+      height: 28svh;
+      column-gap: 0.8svh;
       flex: none;
+      opacity: 1;
     }
     .folio-wall_row + .folio-wall_row {
-      margin-top: -4svh;
+      margin-top: -14svh;
     }
     .folio-wall_row:nth-child(n + 4) {
       display: none;
     }
     .folio-wall_tile {
-      width: 17svh;
-      height: 17svh;
+      width: 28svh;
+      height: 28svh;
       flex: none;
-      box-shadow: 0 0.6svh 1.2svh rgba(0, 0, 0, 0.28);
-    }
-    .folio-wall_row:nth-child(odd) {
-      animation: mwp-folio-drift 70s linear infinite alternate;
-    }
-    .folio-wall_row:nth-child(even) {
-      animation: mwp-folio-drift 70s linear infinite alternate-reverse;
+      box-shadow: 0 0.4svh 1svh rgba(0, 0, 0, 0.25);
     }
     .folio-wall_text {
       position: absolute;
@@ -948,12 +912,6 @@
     .testi-wall_blockquote {
       padding-block: 2rem;
     }
-    /* Instant Estimate needs JavaScript: remove its links and promo */
-    .instant-quote-btn,
-    .pricing-cta,
-    a[href='/estimate'] {
-      display: none !important;
-    }
   }
   /* CSS-only scroll effects */
   @media (scripting: none) and (prefers-reduced-motion: no-preference) {
@@ -970,7 +928,6 @@
     }
   }
   @media (scripting: none) and (prefers-reduced-motion: reduce) {
-    .folio-wall_row,
     .logo-track {
       animation: none;
     }

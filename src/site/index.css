@@ -805,3 +805,105 @@ html[data-mwp-pass='shut']::view-transition-group(mwp-shut-bottom) {
   60% { translate: 0 0; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
   100% { translate: 0 100%; }
 }
+
+/* Terminal pages: "Thanks" (Contact Success, Estimate Success) and the 404. The heading is knocked out of the terminal.
+   Tablet and mobile centring is on the .thanks and ._404 classes in the Designer; these rules are for tall screens of any width, which it can't target. */
+/* 30px characters on desktop, scaling down on narrow screens. Also on Privacy (by page ID: it has the terminal but no Thanks heading).
+   Two rules on purpose: a browser that doesn't know :has() would drop a joined one. The 404 sets its own on the element. */
+body:has(#ft-thanks) [data-faulty-terminal] {
+  --_logo---ft-cell-size: clamp(9px, 2.3vw, 30px);
+}
+html[data-wf-page='6b1ffc35eac86d0e22ce88fc'] [data-faulty-terminal] {
+  --_logo---ft-cell-size: clamp(9px, 2.3vw, 30px);
+}
+@media (orientation: portrait) {
+  #ft-thanks,
+  #ft-404 {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+  #ft-thanks {
+    font-size: 29em;
+    -webkit-text-stroke-width: 0;
+  }
+  #ft-404 {
+    font-size: 48em;
+    -webkit-text-stroke-width: 6px;
+  }
+}
+/* If the terminal can't run (no GPU), the 404 stays as text: keep it readable on slate */
+body:has(.ft-static[data-faulty-terminal='404']) #ft-404 {
+  color: #e2e2e2;
+}
+
+/* No JavaScript (scripting: none), every page. The menu opens as a small card (it can't close itself after a link click), the project arrows are removed
+   (a script fills in their links), and the Instant Estimate is replaced by a note: its links are hidden everywhere and the Estimate page shows a message.
+   Home's own no-JavaScript layout is in src/home/index.css. */
+@media (scripting: none) {
+  .header .mwp-css-nav_inner > nav.mwp-css-nav_panel {
+    position: fixed !important;
+    inset: 7.5rem max(1rem, calc((100vw - 1200px) / 2)) auto auto !important;
+    width: min(20rem, calc(100vw - 2rem)) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    grid-template-rows: auto !important;
+    max-height: calc(100svh - 9rem);
+    overflow-y: auto;
+    display: block !important;
+    background-color: var(--slate, #2b464e);
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
+  }
+  .header .mwp-css-nav_inner > .mwp-css-nav_menu:not([open]) ~ nav.mwp-css-nav_panel {
+    display: none !important;
+  }
+  .header .mwp-css-nav_inner > .mwp-css-nav_panel > [class^='menu-wipe'] {
+    display: none;
+  }
+  .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_primary {
+    height: auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 1.5rem 1rem !important;
+    box-sizing: border-box;
+    position: static;
+    gap: 1.5rem;
+  }
+  .header .mwp-css-nav_inner > .mwp-css-nav_panel .mwp-css-nav_links {
+    height: auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .mwp-css-nav_link {
+    font-size: 1.5em;
+  }
+  [data-portfolio-nav],
+  .project-nav_arrow,
+  .iwa-nav {
+    display: none !important;
+  }
+  .instant-quote-btn,
+  .pricing-cta,
+  a[href='/estimate'] {
+    display: none !important;
+  }
+  .iwa-widget {
+    display: none !important;
+  }
+  .estimate-intro::after {
+    content: 'The instant estimate works out your price as you answer each question, so it needs JavaScript. With JavaScript switched off, please call or email using the buttons at the top of the page and I will price your project directly.';
+    display: block;
+    max-width: 42rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+}

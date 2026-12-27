@@ -1,0 +1,18 @@
+<!-- Testimonial wall row moves, written by Claude 27 Nov 2026. How far each pair of rows moves apart as the wall parts = Tuning "Testi Front / Middle / Back Move pct" (% of the row's own height; top row goes up, bottom row goes down by the same amount; back rows slide out towards the quotes). The Testimonial Wall interaction animates Animation "Testi Part" 0 -> 1 (12-17) and back (188-193); these rules multiply the two. !important because GSAP writes translate: none inline on rows it animates (it only drives their transform). The back value feeds --testi-back-reveal in the Home head. -->
+<style>
+  .testi-wall_half:first-child > .testi-wall_row:first-child {
+    translate: 0 calc(var(--_animation---testi-part, 0) * var(--_tuning---testi-front-move-pct, 20) * -1%) !important;
+  }
+  .testi-wall_half:last-child > .testi-wall_row:last-child {
+    translate: 0 calc(var(--_animation---testi-part, 0) * var(--_tuning---testi-front-move-pct, 20) * 1%) !important;
+  }
+  .testi-wall_half:first-child > .testi-wall_row:last-child {
+    translate: 0 calc(var(--_animation---testi-part, 0) * var(--_tuning---testi-middle-move-pct, 132) * -1%) !important;
+  }
+  .testi-wall_half:last-child > .testi-wall_row:first-child {
+    translate: 0 calc(var(--_animation---testi-part, 0) * var(--_tuning---testi-middle-move-pct, 132) * 1%) !important;
+  }
+  .testi-wall_half .testi-wall_backrow {
+    --testi-back-reveal: calc(var(--_tuning---testi-back-move-pct, 50) * 1%);
+  }
+</style>

@@ -1825,6 +1825,7 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Later, separate:** the animation tool. Stacki's Style panel skips `@keyframes`, and its Apps can read and write project files, so a Stacki App that edits the timings in `folio-wall-timeline.css` is a natural first version. Now R-236.
 **27 December 2026:** Michael on the terminal: "terminal is close enough for now - happy to move forward with your recommendation" (the timeline app, before more Home sections).
 **27 December 2026, evening:** Michael: "build out the home page". Every Home section built. Differences from the live page are listed in `css-only/README.md`.
+**27 December 2026, later:** Michael, on desktop: "that is shockingly close to the GSAP version." Two faults he found (pricing heading, space in Our expertise) fixed.
 
 ### R-236 · CSS Timeline: a Stacki app that shows scroll animation timings as draggable bars
 **State:** in progress (first version built) · **Evidence:** verified (local): driven in the real Stacki 1.4.35 desktop app on Linux, 27 December 2026 · **Acceptance:** pending

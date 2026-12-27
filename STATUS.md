@@ -2,6 +2,16 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 20:38 — Claude with Michael — CSS-only Home: two desktop fixes (R-235)
+
+- **Changed:** Michael, after trying it: "that is shockingly close to the GSAP version. Just two issues I can see on desktop -crunchy text in the pricing card header and unwanted space under trhe content block on about.top".
+- **Crunchy text:** `css-only/` set `-webkit-font-smoothing: antialiased`, which the live site doesn't. Removed, so all text on the page is now the live weight on a Mac.
+- **Space:** the text in Our expertise was centred beside its box; it now sits level with the bottom, as live. The text in Our promise now starts level with its heading, also as live (it was about 20px low).
+- **Outputs:** `css-only/src/styles/base.css`, `promise-and-expertise.css`. Webflow, `src/` and `dist/` not touched.
+- **Checked how:** Michael's Chrome on his Mac, 1988 wide, both fixes tried in the page: the pricing heading compared with the live page, and Our expertise looked at. Then headless Chrome at 1024, 1280, 1440 and 1988 wide. **Not checked:** Safari and Firefox after the change.
+- **Needs Michael:** `git pull`, then another look.
+- **Rollback:** revert this commit.
+
 ## 27 December 2026, 20:22 — Claude with Michael — Hero nav starts at the right in the Designer (R-055)
 
 - **Changed:** Michael: "One of the things we did recently was adjust the position in the structure of elements that have start positions goverened by GSAP [...] we could do that with the main nav which currently sits above the heart logo in the hero", then "it would need moving to the right at desktop and mobile landscape where it would join the contact block".

@@ -184,6 +184,15 @@
   border-radius: calc(var(--border-radius) / 3) calc(var(--border-radius) / 3) calc(var(--border-radius) / 3) 0px;
 }
 
+@media (min-width: 992px) {
+  .promise .content-wrapper {
+    align-self: start; /* level with the top of the heading */
+  }
+  .expertise .content-wrapper {
+    align-self: end; /* its last line level with the bottom of the box */
+  }
+}
+
 @media (min-width: 1280px) {
   .about-top-track {
     padding-bottom: calc(var(--section-padding) * 1.5);

@@ -149,7 +149,7 @@
       measure();
       render();
     }
-    MWP.onScroll(render);
+    MWP.onScroll(render, s); // rests while Pricing is far away; pricing-exit.js must use the same element
     MWP.onResize(refresh);
     refresh();
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(refresh);

@@ -170,9 +170,25 @@
     src ? enter(src) : leave();
   }
 
+  // Only while a list is within a screen of the viewport: finding what's under the pointer is the dearest thing here
+  let near = !('IntersectionObserver' in window);
+  if (!near) {
+    const seen = new Set();
+    const watch = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+        near = seen.size > 0;
+        queue(); // a jump can land the list under a still pointer
+      },
+      { rootMargin: '100% 0px' },
+    );
+    new Set(Array.from(folioItems, (el) => el.closest('.folio-list-container') || el)).forEach((el) => watch.observe(el));
+  }
+
   // What's under the pointer right now (the preview itself ignores the pointer)
   function hitTest() {
     if (!known || paused) return;
+    if (!near) return setActive(null);
     const el = document.elementFromPoint(mouseX, mouseY);
     setActive((el && el.closest('.folio-list-link')) || null);
     if (isShown) positionPreview();

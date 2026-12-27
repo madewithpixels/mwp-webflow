@@ -142,7 +142,7 @@
       resize.observe(heading);
       new MutationObserver((records) => queue(records.some((r) => r.type !== 'attributes'))).observe(heading, { attributes: true, attributeFilter: ['style'], childList: true, characterData: true, subtree: true });
       window.addEventListener('resize', () => queue(true), { passive: true }); // not MWP.onResize: re-measure at once
-      MWP.onScroll(() => queue(false));
+      MWP.onScroll(() => queue(false), sequence || panel); // rests while About is far away
       reducedMotion.addEventListener('change', () => queue(true));
       window.addEventListener('pageshow', () => queue(true));
       if (document.fonts) {

@@ -63,7 +63,7 @@
 | 3 | Phone and tablet | R-039–R-045, R-093, R-113, R-114, R-121, R-122, R-125–R-131, R-136–R-141, R-148, R-149, R-154, R-156–R-163, R-167, R-168, R-175–R-178, R-197, R-198, R-200, R-201, R-203–R-205, R-209, R-215–R-217 |
 | 4 | Estimate page | R-046–R-051, R-106–R-111, R-115, R-116, R-124, R-142, R-171–R-174, R-199 |
 | 5 | Launch prep and launch | R-052–R-063, R-102, R-123, R-143, R-144, R-192–R-194, R-196, R-206, R-231 |
-| 6 | After launch (your Phase 2) | R-064–R-073, R-100, R-228, R-232 |
+| 6 | After launch (your Phase 2) | R-064–R-073, R-100, R-228, R-232–R-234 |
 | 7 | SmashBurger, once it's finished | R-030, R-077, R-078 |
 | — | Already built | R-001–R-028 |
 
@@ -1800,6 +1800,21 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Done when:** every value on that list has been looked at in the Designer, the unreadable ones are re-entered so the panel shows them and they can be edited, the published pages look the same before and after, and the bug is reported to Webflow. (inferred — confirm)
 **Until then:** don't click into a size or spacing field that shows 0, NaN or an ID code; if you do, undo straight away.
 **Method and notes:** `claude/webflow-unreadable-values-2026-12-26.md` in the Claude project. Select the element and read the panel, don't open the field. Re-enter calcs with a variable in the Designer (press `=`, type it, click away). A `min()` written through the API does show properly.
+
+### R-233 · Home scroll animations: change only the section that needs it
+**State:** built · **Evidence:** verified (live): published staging, Chrome on the Mac, 1440 x 900, 820 x 1000, 700 x 390 and 390 x 844, 27 December 2026 · **Acceptance:** pending
+**From:** Michael, 26 December 2026: "look at the script and see ways to improve it" and "make it more efficient? more performant?", then "yes" to trying it on staging.
+**What changed:** the 14 variable actions in "Testimonial Wall", "Folio Wall" and "Hero Nav Slide Desktop" now have a target, so Webflow restyles one section instead of the whole page. Native Webflow settings, no code.
+**Result:** testimonials on desktop, 19-20ms a frame on www and 10ms on staging, tested minutes apart. No visual differences.
+**Michael, 27 December 2026:** "not yet - looks good though" (about publishing to www).
+**Notes:** `claude/script-performance-review-2026-12-26.md` in the Claude project.
+
+### R-234 · Back returns to the right place on phones, and the scripts rest when their section is far away
+**State:** in progress (written, not shipped) · **Evidence:** verified (local): old and new builds compared in headless Chrome, 27 December 2026 · **Acceptance:** pending
+**From:** Michael, 27 December 2026: "Next task", from the review's suggested order; and "there should already be code to handle the link destinations, find it before building anything new".
+**What was wrong:** Home > project > next project > scroll > Back opened Home near the top instead of at the Work list. The code for where Back goes already existed (`page-wipe-click.js`, `page-wipe-core.js`, `back-button.js`) and is unchanged. `opened-scrolled.js` was saving every page's scroll position under Home's name.
+**Done when:** on published staging, that journey at phone width returns to the Work list, and Pricing, About, the folio wall lines and the Work hover preview look and behave as before.
+**Left alone:** `scroll-magnet.js`; remembering its catch points would change where it settles (see `docs/shared-core.md`).
 
 ## Phase 7 · SmashBurger, once it's finished
 *Michael, 24 October 2026: complete the site as far as possible, then finish SmashBurger, then bring its release in.*

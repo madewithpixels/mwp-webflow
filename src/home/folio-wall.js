@@ -117,7 +117,7 @@
     // the sticky line leaves with the wall. At tablet and below, where About has no line of its own, it comes back on About's top edge
     var last = '';
     function handover() {
-      var key = window.scrollY + '/' + window.innerHeight + '/' + document.documentElement.scrollHeight;
+      var key = window.scrollY + '/' + window.innerHeight; // cleared by onLayout below when the page's length changes
       if (key === last) return;
       last = key;
       var top = sep.getBoundingClientRect().top;
@@ -125,6 +125,8 @@
       var asAbout = !(own && own.offsetHeight) && about.getBoundingClientRect().top <= top + 2 * sep.offsetHeight;
       set(sep, 'visibility', handed && !asAbout ? 'hidden' : '');
     }
+
+    MWP.onLayout(function () { last = ''; });
 
     var seen = false;
     var riding = false;

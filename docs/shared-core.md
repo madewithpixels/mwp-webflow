@@ -6,6 +6,8 @@ Written 23 November 2026 by Claude. One small inline script at the top of the Si
 | | Replaces |
 |---|---|
 | `MWP.onScroll(fn)`: one dispatcher, at most once per frame; runs inside Lenis's own scroll callback while Lenis is scrolling (no one-frame lag) | separate `scroll` + `lenis.on('scroll')` listeners and rAF queues in pricing, contents device, folio hover, About sequence |
+| `MWP.onScroll(fn, el)`: the same, but `fn` rests while `el` is more than a screen away (added 27 December 2026). It still runs once each time `el` goes from above to near to below, or straight past in a jump, so the section is always left finished. `el` is measured once, and again after a layout change | measuring and redrawing Pricing and About on every scroll frame, wherever the visitor is |
+| `MWP.onLayout(fn)`: when the page's length changes or ScrollTrigger re-measures (added 27 December 2026) | checking the page's length on every frame (folio wall) |
 | `MWP.onResize(fn)`: one debounced resize (150ms) | per-script resize timers |
 | `MWP.loop(el, fn)`: `fn(now)` every frame only while `el` (or any of an array of elements) is within a screen of the viewport | always-running rAF loops (ticker flick/highlight, contact logo) |
 | `MWP.lenis(fn)`, `MWP.scrollTrigger(fn)`: run once Lenis / ScrollTrigger exist | the 100ms polls in folio hover, scroll magnet, scroll-redraw hook, pricing short-screen switch-off |
@@ -14,6 +16,9 @@ Written 23 November 2026 by Claude. One small inline script at the top of the Si
 ## Rules
 - Restructure, not rewrite: each script keeps its behaviour and its TUNE settings. The tuned fixes (sticky re-measure, `mwpPlayInOrder`, Lenis timing, the scroll magnet's wheel capture) stay as they are.
 - A subscriber that throws is logged and skipped; the others still run.
+- `pricing.js` and `pricing-exit.js` must pass the same element: the exit adjusts the shapes Pricing has just drawn, so they rest and wake together.
+- `scroll-magnet.js` measures its catch points on every wheel frame on purpose: two of them (About top and bottom) are sticky and move with the scroll, so remembered positions would change where it settles.
+- The core is in both `arrive.min.js` and `site.min.js`, so the arrive, site and home script pins move together.
 
 ## Steps (each: test copy in frames, write, publish to staging, hash-check)
 1. Core in the Site head; Site footer folio hover and scroll magnet onto it. **Done 24 November 2026** (staging, `snapshots/2026-11-24/`).

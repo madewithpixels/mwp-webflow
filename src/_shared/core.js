@@ -5,6 +5,7 @@
   if (window.MWP) return; // already set up by the other bundle
   var scrollFns = [],
     resizeFns = [],
+    layoutFns = [],
     lastY = null,
     queued = false,
     rt;
@@ -17,12 +18,48 @@
       }
     }
   }
+  // onScroll(fn, el): fn rests while el is more than a screen away. It still runs once whenever el goes from above to near to below
+  // (or back, or straight past in a jump), so the section is always left in its finished state. el's place on the page is measured
+  // once and again after a layout change, not on every frame.
+  function rests(fn, el) {
+    var top, bottom, side;
+    function run(force) {
+      if (top === undefined) {
+        var p = el.parentElement,
+          r = (p && p.classList.contains('pin-spacer') ? p : el).getBoundingClientRect(); // a pinned section moves; its spacer doesn't
+        top = r.top + window.scrollY;
+        bottom = r.bottom + window.scrollY;
+      }
+      var y = window.scrollY,
+        vh = window.innerHeight;
+      var now = bottom === top ? 0 : y + 2 * vh < top ? -1 : y - vh > bottom ? 1 : 0; // no size (hidden): never rest
+      if (force === true || now === 0 || now !== side) {
+        side = now;
+        fn();
+      }
+    }
+    layoutFns.push(function () {
+      top = undefined;
+      run();
+    });
+    return run;
+  }
+  // the page got longer or shorter, or ScrollTrigger re-measured its pins
+  function layout() {
+    call(layoutFns);
+  }
   // at most once per scroll position; inside Lenis's own callback while it scrolls (no frame of lag)
   function dispatch(force) {
     var y = window.scrollY;
     if (!force && y === lastY) return;
     lastY = y;
-    call(scrollFns);
+    for (var i = 0; i < scrollFns.length; i++) {
+      try {
+        scrollFns[i](force);
+      } catch (e) {
+        console.error(e);
+      }
+    }
   }
   addEventListener(
     'scroll',
@@ -62,11 +99,22 @@
   var M = (window.MWP = {
     desktop: matchMedia('(min-width: 992px)'),
     reduce: matchMedia('(prefers-reduced-motion: reduce)'),
-    onScroll: function (fn) {
-      scrollFns.push(fn);
+    // fn on every scroll frame (and on resize); with an element, only while that element is within a screen of the viewport
+    onScroll: function (fn, el) {
+      scrollFns.push(
+        el
+          ? rests(fn, el)
+          : function () {
+              fn();
+            },
+      );
     },
     onResize: function (fn) {
       resizeFns.push(fn);
+    },
+    // fn when the page's length changes or ScrollTrigger re-measures
+    onLayout: function (fn) {
+      layoutFns.push(fn);
     },
     lenis: function (fn) {
       when(function () {
@@ -133,4 +181,13 @@
       dispatch();
     });
   });
+  M.scrollTrigger(function (ST) {
+    ST.addEventListener('refresh', layout);
+  });
+  // this runs in the head, before there is a body to watch
+  function watch() {
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(document.body);
+  }
+  if (document.body) watch();
+  else addEventListener('DOMContentLoaded', watch);
 })();

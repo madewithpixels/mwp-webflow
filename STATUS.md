@@ -2,6 +2,19 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 12:50 — Claude with Michael — Faster Home animations; Back button fix (R-233, R-234)
+
+- **Changed (R-233, on staging):** Michael: "yes" to targets on three interactions, staging only. "Testimonial Wall" (3 actions), "Folio Wall" (10) and "Hero Nav Slide Desktop" (1) now change their variables on their own section instead of the whole page. Nothing else in them changed, apart from the arrows in three action names now reading `->`. Published to staging by Claude, 12:10. Not on www: "not yet - looks good though".
+- **Changed (R-234, not shipped):** Back on phones no longer loses Home's place. The existing Back code is untouched; `opened-scrolled.js` stops writing other pages' positions over Home's. A visitor who arrives straight on a project page now goes Back to the Work list, as that code intended. Pricing, About and the Work hover preview rest while their section is more than a screen away, and the folio wall no longer checks the page's length on every frame.
+- **Outputs:** `src/_shared/core.js`, `src/arrive/opened-scrolled.js`, `src/home/pricing.js`, `pricing-exit.js`, `about-sequence.js`, `folio-wall.js`, `src/site/folio-preview.js`, `docs/shared-core.md`. Needs three pins moved together: arrive.min.js (Site head), site.min.js (Site footer), home.min.js (Home footer). Stylesheets unchanged.
+- **Checked how (R-233):** published staging, Chrome on the Mac, four breakpoints: 330 elements at nine scroll positions, no differences apart from the header caught mid-slide in the slower "before" run. Testimonials 19-20ms a frame on www, 10ms on staging.
+- **Checked how (R-234):** old and new builds on a stand-in page in headless Chrome, at 1440 x 900 (also reduced motion), 1024 x 760, 760 x 360 and 390 x 760: about 1,100 scroll positions including long jumps and the page changing length, nothing visible different. Back journey: old build loses Home's place, new one keeps it. Layout measurements while scrolling the hero: 315 before, 3 after. The folio wall change was not covered there.
+- **Not checked:** Safari, a real phone or tablet, lite mode. R-234 is not yet tried on staging.
+- **Still open:** LocalDev still loads on every page; the remaining styles from the 26 December audit.
+- **Needs Michael:** try the staging testimonials and folio wall in Safari and on a phone, then say when R-233 can go to www. Approve pushing R-234.
+- **Next useful action:** push R-234, move the three pins on staging, repeat the Back journey at 390 x 760.
+- **Rollback:** R-233: remove the targets from those actions (back to page level), or restore Michael's backup from before 12:00. R-234: put the three pins back (arrive and site to `6e5380f`, home to `1f47ccb`; read the boxes first).
+
 ## 26 December 2026, 23:35 — Claude with Michael — No heart over the headline on tablets and phones
 
 - **Changed:** Michael: "the heart logo firing in the hero is a problem because it can fire here - still technically the hero section" (headline panel, iPhone sideways), then "yes" to shipping. The heart script counts everything before Work as the hero, and the headline panel now sits there. New `src/home/heart-at-top-only.js`: past 0.6 of a screen the intro jumps to its end, both when the page opens there (turn, refresh, Back) and when someone scrolls there while it plays. Desktop has no headline panel and is unchanged. The faulty-terminal copies are untouched.

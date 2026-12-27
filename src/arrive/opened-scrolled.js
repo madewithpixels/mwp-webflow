@@ -1,9 +1,10 @@
 // Opened scrolled (reload, back/forward, #link): the hero menu buttons show at once and the nav sits in its left position,
 // so neither waits for the Hero timeline nor plays the Hero Nav Slide. Sets html[data-mwp-scrolled] / [data-mwp-nav-left] (CSS in src/site/index.css).
-// Remembers the scroll position itself (mwp-home-y) so a reload is known before the browser restores scroll.
+// Remembers the scroll position itself so a reload is known before the browser restores scroll. Home's is mwp-home-y, which is also where
+// Back returns to (site/back-button.js, page-wipe-core.js), so other pages must not write to it: they have a name of their own.
 (function () {
   var root = document.documentElement;
-  var KEY = 'mwp-home-y';
+  var KEY = location.pathname === '/' ? 'mwp-home-y' : 'mwp-page-y';
   var THRESH = MWP.tune('opened-scrolled-threshold', 0.12); // fraction of a screen scrolled that counts as "opened scrolled"
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   var back = nav && (nav.type === 'reload' || nav.type === 'back_forward');
@@ -14,7 +15,8 @@
   var btnClosed = false,
     navClosed = false,
     loaded = false,
-    saving = false;
+    saving = false,
+    timer;
 
   function on() {
     if (!btnClosed) root.setAttribute('data-mwp-scrolled', '');
@@ -28,13 +30,16 @@
   ['DOMContentLoaded', 'load', 'pageshow'].forEach(function (t) {
     addEventListener(t, check);
   });
+  function save() {
+    try {
+      sessionStorage.setItem(KEY, String(window.scrollY));
+    } catch (e) {}
+  }
   MWP.onScroll(function () {
     if (!btnClosed) check();
-    if (saving) {
-      try {
-        sessionStorage.setItem(KEY, String(window.scrollY));
-      } catch (e) {}
-    }
+    if (!saving) return;
+    clearTimeout(timer);
+    timer = setTimeout(save, 150); // once the scroll pauses, not on every frame
   });
 
   // buttons: the Hero timeline has finished by 6s

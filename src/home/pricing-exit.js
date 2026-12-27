@@ -117,8 +117,8 @@
     line.style.opacity = show;
     line.style.visibility = show > 0 && landing.getBoundingClientRect().top > vh - h + 0.5 ? '' : 'hidden';
   }
-  // registered after pricing.js, so each of these runs on top of its redraw
-  MWP.onScroll(render);
+  // registered after pricing.js, so each of these runs on top of its redraw (same element, so they rest and wake together)
+  MWP.onScroll(render, s);
   MWP.onResize(render);
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(render);
   window.addEventListener('load', render);

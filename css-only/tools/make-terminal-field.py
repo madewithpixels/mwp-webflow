@@ -69,6 +69,6 @@ img = Image.fromarray(out, 'P')
 # 0 clear, 1 dim, 2 lit, then raspberry, coral and teal
 img.putpalette([0, 0, 0, 0x36, 0x67, 0x77, 0x4A, 0x8A, 0x9B, 0xE0, 0x3A, 0x5C, 0xF7, 0x7A, 0x58, 0x1C, 0x86, 0x75])
 path = pathlib.Path(__file__).parent.parent / 'public' / 'terminal-field.webp'
-img.info['transparency'] = bytes([0, 120, 200] + [round(200 * LETTER_STRENGTH)] * 3)
+img.info['transparency'] = bytes([0, 230, 225] + [round(200 * LETTER_STRENGTH)] * 3)
 img.convert('RGBA').save(path, lossless=True, quality=100, method=6)
 print(path.name, img.size, f'{path.stat().st_size / 1024:.0f} KB')

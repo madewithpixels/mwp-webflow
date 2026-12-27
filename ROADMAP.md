@@ -1810,7 +1810,7 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Notes:** `claude/script-performance-review-2026-12-26.md` in the Claude project.
 
 ### R-234 · Back returns to the right place on phones, and the scripts rest when their section is far away
-**State:** in progress (written, not shipped) · **Evidence:** verified (local): old and new builds compared in headless Chrome, 27 December 2026 · **Acceptance:** pending
+**State:** built · **Evidence:** verified (live): published staging, Chrome on the Mac, Back journey at 390 x 760, Home compared at four breakpoints, 27 December 2026 · **Acceptance:** pending
 **From:** Michael, 27 December 2026: "Next task", from the review's suggested order; and "there should already be code to handle the link destinations, find it before building anything new".
 **What was wrong:** Home > project > next project > scroll > Back opened Home near the top instead of at the Work list. The code for where Back goes already existed (`page-wipe-click.js`, `page-wipe-core.js`, `back-button.js`) and is unchanged. `opened-scrolled.js` was saving every page's scroll position under Home's name.
 **Done when:** on published staging, that journey at phone width returns to the Work list, and Pricing, About, the folio wall lines and the Work hover preview look and behave as before.

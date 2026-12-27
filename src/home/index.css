@@ -730,6 +730,7 @@
     .folio-wall_row:nth-child(7) { z-index: 5; }
     html:not([data-lite]) .folio-wall_row:nth-child(n + 8) { visibility: hidden; }
     .intro {
+      min-height: 0; /* the Designer's 350svh (tablet 150svh) is scroll room for the animation */
       margin-top: 0;
     }
     .about-section.top,

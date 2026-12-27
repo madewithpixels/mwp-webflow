@@ -70,6 +70,7 @@
       --nj-line: 8.4px; /* the three-colour line, with its 1px edges */
 
       isolation: isolate;
+      background-color: rgb(43 70 78); /* the colour the live terminal paints; the page's own slate is darker */
       timeline-scope: --nj-wall;
     }
     .content-main {

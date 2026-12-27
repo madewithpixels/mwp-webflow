@@ -1821,11 +1821,12 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **From:** Michael, 27 December 2026: "Lets have it in the repo. I'd be interested in having it setup in Stacki too because I also want to start developing a webflow/GSAP animation Ui tool for purely CSS driven animations (maybe even a webflow app eventually)."
 **Where:** `css-only/` (its `README.md` says how to run it). Not loaded by Webflow and not part of `npm run ship`.
 **Done when:** (first test) Michael has tried the folio wall in Safari, Chrome and Firefox and says whether to carry on; (later) the other Home sections are built the same way.
-**Not checked:** Safari, Firefox, a real phone, the real screenshots and Apercu (the test browser can't reach them), smoothness. Phone and tablet layouts not compared with the live page.
+**Not checked:** Safari, Firefox, a real phone, the real screenshots and Apercu (the test browser can't reach them), smoothness. Phone layouts of the wall text, About, pricing and contact compared with the live page; tablet not.
 **Later, separate:** the animation tool. Stacki's Style panel skips `@keyframes`, and its Apps can read and write project files, so a Stacki App that edits the timings in `folio-wall-timeline.css` is a natural first version. Now R-236.
 **27 December 2026:** Michael on the terminal: "terminal is close enough for now - happy to move forward with your recommendation" (the timeline app, before more Home sections).
 **27 December 2026, evening:** Michael: "build out the home page". Every Home section built. Differences from the live page are listed in `css-only/README.md`.
 **27 December 2026, later:** Michael, on desktop: "that is shockingly close to the GSAP version." Two faults he found (pricing heading, space in Our expertise) fixed.
+**27 December 2026, 21:00:** on his iPhone he found six faults, plus HOW? and TECH missing. All worked on; not yet seen again on a real iPhone. He asked for it on Cloudflare, kept out of search engines: set up as `mwp-css-only`, waiting for him to run `npm run deploy` in `css-only`.
 
 ### R-236 · CSS Timeline: a Stacki app that shows scroll animation timings as draggable bars
 **State:** in progress (first version built) · **Evidence:** verified (local): driven in the real Stacki 1.4.35 desktop app on Linux, 27 December 2026 · **Acceptance:** pending

@@ -149,10 +149,20 @@
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.06em;
-  text-box: trim-both cap alphabetic; /* gaps are measured from the letters, not the line's box */
 }
 .folio-heading_line {
   display: block;
+}
+/* Gaps are measured from the letters, not the line's box. Each line is trimmed by itself, and the space between them put back:
+   trimming the heading as a whole makes iPhones draw the first two lines on top of each other. */
+@supports (text-box: trim-both cap alphabetic) {
+  .folio-heading {
+    display: grid;
+    row-gap: calc(0.95em - 1cap);
+  }
+  .folio-heading_line {
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 .folio-strapline {
@@ -196,10 +206,21 @@
   }
 }
 
+/* phones on their side: in line with the text of the other sections */
+@media (min-width: 480px) and (max-width: 767px) {
+  .folio-copy {
+    padding-inline: calc(var(--section-padding) / 2 + 1rem);
+  }
+}
+
 /* short, wide screens: the heading runs on one line, to leave the wall enough room */
 @media (orientation: landscape) and (max-height: 560px), (min-aspect-ratio: 2.1) and (max-height: 680px) {
   .folio-copy {
     --heading: clamp(2.25rem, 6.3vw, 5.6rem);
+  }
+  .folio-heading {
+    display: block;
+    text-box: trim-both cap alphabetic; /* one run of text here, so it can be trimmed whole */
   }
   .folio-heading_line {
     display: inline;

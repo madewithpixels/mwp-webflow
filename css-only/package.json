@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "astro build && npx --yes wrangler@4 deploy",
     "test": "node --test tools/timeline-css.test.mjs"
   },
   "dependencies": {

@@ -8,7 +8,7 @@
   --teal: #1c8675;
   --slate: #223f45;
   --backdrop: #2b464e; /* the page behind everything */
-  --big-word: hsl(195 28.93% 23.73%); /* HOW? and TECH, just off the backdrop */
+  --big-word: hsl(195 27% 26.5%); /* HOW? and TECH. A little lighter than on the live site, because the terminal behind them is too */
   --marquee-sweep: #27434a;
   --keylines: #42595e;
   --offwhite: #e6e6e6;

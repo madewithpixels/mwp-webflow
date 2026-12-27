@@ -303,6 +303,42 @@
   }
 }
 
+/* phones on their side: the heading and the text side by side, a screen tall or more, with their last lines level */
+@media (min-width: 480px) and (max-width: 767px) {
+  .about-top-track {
+    height: auto;
+    min-height: var(--screen);
+    padding-block: 5rem var(--section-padding);
+  }
+  .is-twocol.is-about-stage,
+  .expertise .content-wrapper {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    column-gap: 6%;
+    align-items: last baseline;
+  }
+  .promise .content-wrapper,
+  .expertise .content-wrapper {
+    max-width: none;
+  }
+  .about-h4 {
+    margin-bottom: 0;
+    font-size: 1.5rem;
+  }
+  .expertise {
+    padding-bottom: calc(var(--section-padding) * 1.25);
+  }
+  .expertise_columns {
+    display: block;
+  }
+  .expertise .content-wrapper {
+    align-content: end;
+    min-height: var(--screen);
+    margin: 0;
+    padding-block: 6rem calc(var(--section-padding) - 1.5rem); /* the last paragraph brings the other 1.5rem */
+  }
+}
+
 /* phones: one column, with the giant word at the top of each part */
 @media (max-width: 479px) {
   .promise_sticky > .container,
@@ -315,6 +351,9 @@
     min-height: 0;
     padding-block: 0 calc(var(--section-padding) * 2);
   }
+  .expertise {
+    margin-bottom: calc(var(--section-padding) * 3);
+  }
   .is-twocol.is-about-stage,
   .expertise_columns {
     display: block;
@@ -324,6 +363,8 @@
     display: none;
   }
   .about-phone-big {
+    position: sticky; /* stays at the top of the screen while the text scrolls over it */
+    top: -5vw;
     display: block;
     margin-inline: calc(-1 * var(--section-padding));
     color: var(--big-word);
@@ -340,15 +381,20 @@
     opacity: 0.71;
   }
   .about-stage {
-    padding-block: 10vw 1.5rem;
+    position: relative; /* in front of the giant word */
+    padding-block: 90vw 3rem;
+  }
+  .about-stage.is-expertise {
+    padding-top: 7.5vw;
   }
   .about-stage.is-second {
-    padding-top: 0;
+    padding-block: 0;
   }
   .about-h4 {
     margin-bottom: 0;
   }
   .content-wrapper {
+    position: relative;
     width: 100%;
     max-width: none;
     margin-block: 0 var(--section-padding);

@@ -14,6 +14,16 @@ Needs Node 22.23.4 or newer.
 
 While you work, Astro adds a small script that reloads the page when a file changes. The built page has none. To see that one: `npm run build`, then `npm run preview`.
 
+## Put it online
+
+It has an address of its own on Cloudflare, separate from the live site and from the mirror of its code: `https://mwp-css-only.madewithpixels.workers.dev`. Nothing publishes it automatically.
+
+1. In Terminal, go to this folder inside the repo: `cd css-only`
+2. `npm run deploy`. It builds the page and uploads it.
+3. If it asks you to log in: `npx wrangler login`, then step 2 again.
+
+`public/_headers` tells search engines not to index it. Don't also block it with a robots.txt: a search engine that can't open the page never sees that instruction. The address is still public, so anyone who has it can open it.
+
 ## Open it in Stacki
 
 Open the `css-only` folder itself as the project, not the whole repo. Stacki runs the page for you, so skip the steps above.
@@ -87,12 +97,13 @@ Some things run on the clock but wait for the scroll: the buttons sliding across
 - Reduced motion, and browsers without scroll-driven animation, get a plain page: everything in order, nothing held still.
 
 **Section by section**
-- **Terminal:** a six-second loop of 40 frames. It has no curve, ripple or pointer response.
+- **Terminal:** a six-second loop of 40 frames. It has no curve, ripple or pointer response. After the folio wall it is fainter, so the text over it stays easy to read. HOW? and TECH are a little lighter than on the live site, to show up against it.
 - **Menu:** open while the address ends in `#menu`, so the browser's Back button closes it. Escape doesn't.
 - **Folio wall:** the one-line heading on short screens is chosen by screen size, not by measuring. The strapline leaves as one piece.
 - **We Work With:** the sectors can't be dragged.
 - **Pricing:** held still only on desktop screens at least 750px tall, like the live site. It uses anchor positioning; browsers without it get the cards in a row.
-- **Phones and tablets:** Our promise and Our expertise scroll by instead of being held still. On tablets the sectors are a plain list; upright phones leave them out, as the live site does. On upright phones the pricing cards stack as they do live.
+- **Phones on their side:** Our promise and We Work With are held still, as on the live site. The live site also fits its page to 760px wide on any sideways phone; without a script this one can't, so the largest phones (768px and wider) get the tablet layout.
+- **Upright phones and tablets:** Our promise and Our expertise scroll by. On tablets the sectors are a plain list; upright phones leave them out, as the live site does. On upright phones the pricing cards stack as they do live.
 - **Work:** the preview opens beside its row instead of following the pointer.
 - **Testimonials to Contact:** the bubbles' flight is set in advance, not matched to the bubbles on screen at that moment.
 - **Contact form:** with no script or server it opens the visitor's email app with the answers in it.

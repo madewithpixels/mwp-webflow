@@ -282,7 +282,8 @@
         .pricing-shape.is-teal { --card: 2; --its-card: --card-3; }
 
         /* the line they become, which waits at the bottom of the screen for the next section's */
-        .is-under-pricing {
+        .separator.is-under-pricing {
+          display: grid;
           margin-top: calc(75svh - var(--line));
           margin-bottom: calc(-1 * var(--line));
           animation: shown 1ms step-end both;

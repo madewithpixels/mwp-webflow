@@ -11,6 +11,8 @@
   --dot: 4px; /* size of one dot; a character is 6 dots */
   --loop: 6s; /* time for all 40 frames */
   --strength: 0.55; /* 0 = invisible, 1 = full */
+  --strength-later: 0.18; /* the same, behind the sections after the folio wall, where there is text to read */
+  --corners: 0.22; /* how dark the edges get, which is also what HOW? and TECH show up against */
 
   position: fixed;
   inset: 0;
@@ -35,7 +37,7 @@
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(ellipse at center, transparent 45%, var(--backdrop) 115%),
+    radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / var(--corners))),
     repeating-linear-gradient(to bottom, rgb(from var(--backdrop) r g b / 0.75) 0 1px, transparent 1px var(--dot));
 }
 

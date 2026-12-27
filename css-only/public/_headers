@@ -1,0 +1,7 @@
+# Keeps the page, and every file it loads, out of search engines.
+# Don't also block it in a robots.txt: a search engine that can't open the page never sees this.
+/*
+  X-Robots-Tag: noindex, nofollow
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

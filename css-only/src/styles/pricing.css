@@ -4,8 +4,9 @@
 
   position: relative;
 }
-.pricing-shape {
-  display: none; /* only the moving version draws the colours separately */
+.pricing-shape,
+.separator.is-under-pricing {
+  display: none; /* only the held version uses these: the colours drawn separately, and the line they shrink into */
 }
 .pricing-wrapper {
   display: grid;
@@ -154,8 +155,9 @@
 
 /* Portrait phones: the cards stack. Each one sticks to the top and waits there half a screen, the next slides over it, and Work
    slides over the estimate panel at the end. The screen is measured in em, so with very large text, when a card would be taller
-   than the screen, the cards simply follow each other. */
-@media (max-width: 479px) and (min-height: 40em) and (min-width: 20em) {
+   than the screen, the cards simply follow each other. An iPhone's screen is about 40em tall with its toolbar showing and 46em
+   without, so the limit has to be well under both. */
+@media (max-width: 479px) and (min-height: 34em) and (min-width: 20em) {
   .pricing-wrapper {
     display: contents; /* so every card, and the estimate panel, shares one place to stick in */
   }
@@ -166,15 +168,14 @@
     min-height: 100lvh;
   }
   .pricing-block {
+    gap: clamp(1.25rem, 12.5lvh - 3.8rem, 2rem); /* tighter on small phones, so the whole card fits */
     margin-bottom: 50svh;
+    padding-top: clamp(6rem, 18.75lvh - 1.6rem, 5.3rem + 7.5vw);
   }
   .pricing-cta {
     align-items: end;
     padding-bottom: calc(100lvh - 100svh + 4rem);
-    background-color: var(--backdrop);
-  }
-  .separator.is-under-pricing {
-    display: none; /* Work brings its own line */
+    background-color: var(--slate);
   }
   .pricing_stage::after {
     display: block;

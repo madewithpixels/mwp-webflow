@@ -2,6 +2,19 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 21:00 — Claude with Michael — CSS-only Home: phone fixes, big words, ready for Cloudflare (R-235)
+
+- **Changed:** Michael: "just three issues on mobile portrait and landscape respectively. Portrait 1. collapsed 'hundreds' header 2. double separator 3. Content usage text too close to bottom. Landscape 1. wrong alignment for hundreds header and supporting para 2. About.top layout is crunched 3. Ticker Marquee doesn't work at all", then "you've missed the Big-BG-headers in the about.top and .about.bottom sections", then "Let's get this deployed onto Cloudflare" and "it's needs to be blocked from indexing".
+- **Upright phones:** each line of the heading is trimmed by itself, because trimming the whole heading drew two lines on top of each other on his iPhone. One line above Work, not two. The pricing cards now stack on his iPhone; the height limit was set too high. The content usage link has space under it.
+- **Phones on their side:** the heading and strapline line up with the other sections. Our promise has the live layout, and We Work With is held still and plays.
+- **HOW? and TECH:** the terminal comes back, fainter and with darker edges, after the folio wall, and the words are a little lighter than live. Upright phones have the live spacing, with the words stuck to the top.
+- **Cloudflare:** `css-only/wrangler.jsonc` (a new Worker, `mwp-css-only`), `css-only/public/_headers` (noindex on every file) and `npm run deploy`. **Not deployed yet:** it needs Michael's Cloudflare login.
+- **Not touched:** Webflow, the live site, `src/`, `dist/` and the existing mirror.
+- **Checked how:** live Home measured in Michael's Chrome at 734 x 393, 393 x 743 and 820 x 1060. Ours in headless Chrome at those phone sizes and 1600 x 900, JavaScript off; no sideways scrolling at 16 sizes; reduced motion; 12 of 12 unit tests; CSS Timeline in Stacki. Also in WebKitGTK, Safari's engine on Linux. The overlapping heading didn't happen there even before the fix, so that fix is not proven. We Work With draws correctly there only with graphics acceleration off. The noindex header was seen in a local copy of Cloudflare's server.
+- **Not checked:** a real iPhone, Safari on a Mac, Firefox, smoothness, an old browser.
+- **Needs Michael:** `git pull`, `npm run deploy` in `css-only`, then look on his iPhone, mostly at the Hundreds heading and We Work With sideways.
+- **Rollback:** revert this commit. To take the page offline, delete the `mwp-css-only` Worker in Cloudflare.
+
 ## 27 December 2026, 20:38 — Claude with Michael — CSS-only Home: two desktop fixes (R-235)
 
 - **Changed:** Michael, after trying it: "that is shockingly close to the GSAP version. Just two issues I can see on desktop -crunchy text in the pricing card header and unwanted space under trhe content block on about.top".

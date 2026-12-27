@@ -1,5 +1,6 @@
 /* Our promise, then who we work with: the movement. A beat is one screen of scrolling, counted from the moment the section
-   appears at the bottom of the screen ("cover"). On desktop one screen is held still while all of this happens:
+   appears at the bottom of the screen ("cover"). On desktops, and on phones on their side, one screen is held still while all of
+   this happens:
 
      0 to 1        the panel arrives and its text fades in
      1 to 1.86     time to read it
@@ -32,8 +33,8 @@
   --text-ease: var(--ease-power1-in-out);
 }
 
-/* desktop only: smaller screens have no sweep or big letters */
-@media (min-width: 992px) {
+/* desktops, and phones on their side: other screens have no sweep or big letters */
+@media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
   .promise {
     /* the sheet of colour */
     --sweep-at: 1.16;
@@ -98,8 +99,8 @@
       animation-timing-function: var(--text-ease);
     }
 
-    /* tablets and phones: the panel scrolls by and the sectors are the plain list; only the text moves */
-    @media (max-width: 991px) {
+    /* tablets and upright phones: the panel scrolls by and the sectors are the plain list; only the text moves */
+    @media (min-width: 768px) and (max-width: 991px), (max-width: 479px) {
       .promise {
         --beats: 2.6;
         --letters-at: 0.2;
@@ -109,8 +110,14 @@
         --text-for: 0.3;
       }
     }
+    @media (max-width: 479px) {
+      .promise {
+        --heading-at: 0.85;
+        --text-at: 1;
+      }
+    }
 
-    @media (min-width: 992px) {
+    @media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
       .promise {
         height: var(--scroll-length);
       }
@@ -121,7 +128,8 @@
       }
       .marquee {
         position: absolute;
-        inset: 0;
+        inset: auto 0 0;
+        height: var(--screen);
         z-index: 2;
         display: grid;
         grid-template: 100% / 100%;
@@ -168,7 +176,7 @@
         left: 0;
         width: 220%;
         height: 120%;
-        background-image: linear-gradient(104deg, transparent 0 30svh, var(--marquee-sweep) 42%);
+        background-image: linear-gradient(104deg, transparent 0 calc(0.3 * var(--screen)), var(--marquee-sweep) 42%);
         animation-name: sweep-across;
       }
 
@@ -179,12 +187,12 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 100svh;
-        margin-top: 9.5svh;
+        height: var(--screen);
+        margin-top: calc(0.095 * var(--screen));
         padding: 0;
         color: #1b3942;
         font-family: var(--brand);
-        font-size: 160svh;
+        font-size: calc(1.6 * var(--screen));
         font-weight: 700;
         line-height: 0.9;
         letter-spacing: var(--kern-tight-xxs);
@@ -200,7 +208,7 @@
       .marquee_window {
         display: grid;
         grid-template: 100% / 100%;
-        height: 100svh;
+        height: var(--screen);
         isolation: isolate;
         overflow: hidden;
         background-color: black;
@@ -211,9 +219,9 @@
       }
       .marquee_heading.is-window {
         display: flex;
-        height: calc(100svh + 9.5svh);
+        height: calc(1.095 * var(--screen));
         margin-top: 0;
-        padding-top: 9.5svh;
+        padding-top: calc(0.095 * var(--screen));
         background-color: black;
         color: white;
         mix-blend-mode: multiply;
@@ -227,12 +235,12 @@
         display: block;
       }
       .marquee_row {
-        height: calc(100svh / 7);
+        height: calc(var(--screen) / 7);
         overflow: hidden;
       }
       .marquee_item {
         color: #0a0a0a;
-        font-size: calc(100svh / 7);
+        font-size: calc(var(--screen) / 7);
         line-height: 1;
       }
       .dash {
@@ -260,6 +268,21 @@
         animation: row-slide 1ms linear both;
         animation-timeline: --promise;
         animation-range: cover 0% cover 100%;
+      }
+    }
+
+    /* Phones on their side: with larger text the panel can be taller than the screen. It is held by its bottom edge, so it scrolls
+       to its end first and nothing is cut off. */
+    @media (min-width: 480px) and (max-width: 767px) {
+      .promise {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .promise_sticky {
+        top: auto;
+        bottom: 0;
+        height: auto;
       }
     }
   }

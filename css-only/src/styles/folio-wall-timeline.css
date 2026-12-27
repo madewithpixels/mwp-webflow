@@ -97,7 +97,8 @@
 @keyframes line-drop { to { --ride: 0; } }
 @keyframes copy-in { from { opacity: 0; } }
 @keyframes copy-out { to { opacity: 0; } }
-@keyframes terminal-off { to { visibility: hidden; } }
+@keyframes terminal-off { from, to { visibility: hidden; } }
+@keyframes terminal-quiet { to { --strength: var(--strength-later); } }
 
 @supports (animation-timeline: view()) and (animation-range: contain) {
   @media (prefers-reduced-motion: no-preference) {
@@ -233,15 +234,16 @@
       animation-timing-function: var(--strapline-ease), var(--copy-out-ease);
     }
 
-    /* the terminal stops drawing a fifth of the way in, well after the slate has covered it. It sits outside the wall, so it can't
-       read the slate's timing: if you move the slate later than beat 5, move this too */
+    /* the terminal stops drawing while the slate covers it, from a fifth of the way in until the wall ends; then it is back, fainter,
+       behind the sections that follow. It sits outside the wall, so it can't read the slate's timing: if you move the slate later than
+       beat 5, move this too */
     .terminal {
-      animation-name: terminal-off;
+      animation-name: terminal-off, terminal-quiet;
       animation-duration: 1ms;
       animation-timing-function: linear;
-      animation-fill-mode: forwards;
+      animation-fill-mode: none, forwards;
       animation-timeline: --folio-wall;
-      animation-range: contain 20% contain 20.1%;
+      animation-range: contain 20% contain 99%, contain 20% contain 21%;
     }
   }
 }

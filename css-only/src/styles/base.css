@@ -177,7 +177,7 @@ a {
 
 /* With nothing moving, the terminal shows behind the hero only, so the text after it stays easy to read */
 main {
-  background-color: var(--backdrop);
+  background-color: var(--slate);
 }
 @supports (animation-timeline: view()) and (animation-range: contain) {
   @media (prefers-reduced-motion: no-preference) {

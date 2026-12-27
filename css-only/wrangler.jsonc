@@ -1,0 +1,9 @@
+{
+  // Publishes dist/ as a page of its own on Cloudflare. Separate from the mirror of the live site's code (wrangler.jsonc one folder up).
+  // "npm run deploy" builds and publishes it. It is kept out of search engines by public/_headers.
+  "name": "mwp-css-only",
+  "account_id": "869e7e408b10dce7ee9620c38abbc315",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./dist" }
+}

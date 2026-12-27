@@ -1044,6 +1044,18 @@
     .testi-wall_blockquote {
       padding-block: 2rem;
     }
+    /* opening quote marks line up with the T of "Testimonials" (1px: the T's own side gap) */
+    .testi-wall_blockquote::before {
+      left: 1px;
+      right: auto;
+      margin-right: 0;
+    }
+  }
+  /* portrait phones: the heading sits 12% further left than the quotes (its margin in Webflow) */
+  @media (scripting: none) and (max-width: 479px) {
+    .testi-wall_blockquote::before {
+      left: -12%;
+    }
   }
   /* CSS-only scroll effects */
   @media (scripting: none) and (prefers-reduced-motion: no-preference) {

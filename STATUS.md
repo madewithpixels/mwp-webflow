@@ -14,8 +14,8 @@
 - **Outputs:** `src/home/index.css`, `src/site/index.css`, `src/home/pricing-stack-phone.js`. Commits `65c493b` and `a51710f`. Site head (site.min.css) and Home head (home.min.css) at `a51710f`; Home footer (home.min.js) at `65c493b`. Published to **staging only** by Claude.
 - **Checked how:** published staging, Chrome on the Mac, 1400 x 800, 820 x 1180, 760 x 350 and 390 x 800, plus lite and reduced motion together. Normal version: every element on Home (four sizes), Estimate (two) and the 404 compared with the old stylesheets, no differences; hero and folio wall scrolled and looked at. Reduced motion was simulated in a test frame, not the real system setting. **Not checked:** Safari, a real phone or tablet, Firefox.
 - **Left alone:** desktop Pricing still pins and fills in as you scroll with reduced motion on; "About Header Text" and "Contact Wrapper" have no reduced motion setting. No JavaScript on desktop keeps an empty stretch between the hero and the folio wall, and a change of slate between Testimonials and Contact.
-- **Still open:** the Cloudflare mirror has the older files.
-- **Needs Michael:** `git pull`, update the mirror, try staging in Safari and on a phone, then say when it can go to www. Check and back up.
+- **Mirror:** updated by Michael, 17:03 (version `b671513f`); Claude compared nine files there with the build, all identical.
+- **Needs Michael:** try staging in Safari and on a phone, then say when it can go to www. Check and back up.
 - **Next useful action:** publish to www on Michael's word.
 - **Rollback:** pins back to `8488b26` (both stylesheets) and `9fe8658` (home.min.js); reduced motion on the four interactions back to "skip to end". Copies in `snapshots/2026-12-27-before-plain-versions/`.
 

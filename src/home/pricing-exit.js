@@ -49,7 +49,7 @@
   }
   // scroll catcher (site/scroll-magnet.js): stop a long flick on the cards, halfway through their still screen
   function catcher() {
-    if (desktop.matches) s.setAttribute('data-snap-progress', '0.474');
+    if (desktop.matches) s.setAttribute('data-snap-progress', '0.442');
     else s.removeAttribute('data-snap-progress');
   }
   // t = 0..1 through the exit. `translate` and `filter` don't clash with the transform and opacity the interaction sets.

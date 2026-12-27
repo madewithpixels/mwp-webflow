@@ -662,6 +662,13 @@
       z-index: 0;
     }
 
+    /* tablets and phones: the wall's own line goes with it as Contact arrives */
+    .testi-wall_sticky > .seperator {
+      z-index: 3;
+      animation: nj-out 1ms linear forwards;
+      animation-timeline: --nj-contact;
+      animation-range: cover 0% cover 20%;
+    }
     /* the title and the quotes share one place on the screen */
     .testi-wall_quotes {
       position: relative;

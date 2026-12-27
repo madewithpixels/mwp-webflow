@@ -606,25 +606,25 @@
     }
   }
 
-/* Hero nav (desktop and landscape phones): sits top-right in the hero, slides to the left once the H1 has faded. The "Hero Nav Right" variable (1 = right, 0 = left) is animated by the Hero Nav Slide Desktop interaction; the script measures how far right is. No script = nav stays left. */
+/* Hero nav (desktop and landscape phones): it sits top right in the Designer (SB Header, "Home" variant) and slides to the left once the H1 has faded.
+   The "Hero Nav Right" variable (1 = right, 0 = left) is animated by the Hero Nav Slide Desktop interaction; hero-nav.js measures how far left is.
+   No script = nav stays right. */
 
-  /* Landscape phones (Webflow's Mobile landscape, 24 Dec 2026): the hero uses the desktop layout, so the nav slides there too. The buttons sit together at the left, as on desktop. */
-  @media (min-width: 480px) and (max-width: 767px) {
-    .header .mwp-css-nav_inner {
-      justify-content: flex-start;
-    }
-  }
   @media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
     .header .mwp-css-nav_inner > .mwp-css-nav_menu,
     .header .mwp-css-nav_inner > .nav-block-wrapper {
-      transform: translateX(calc(var(--mwp-nav-shift, 0px) * var(--_animation---hero-nav-right, 0)));
+      transform: translateX(calc(var(--mwp-nav-shift, 0px) * (var(--_animation---hero-nav-right, 1) - 1)));
+    }
+    /* page opened part-way down: at the left from the first paint, before anything is measured (opened-scrolled.js; site/index.css clears the transform) */
+    html[data-mwp-nav-left] .header .mwp-css-nav_inner {
+      justify-content: flex-start;
     }
   }
 
   /* Landscape phones: opened from the hero, the close button would sit on the menu's second column, so it moves to its left position */
   @media (min-width: 480px) and (max-width: 767px) {
     .header .mwp-css-nav_inner > .mwp-css-nav_menu[open] {
-      transform: none;
+      transform: translateX(calc(var(--mwp-nav-shift, 0px) * -1));
       transition: transform 0.3s ease;
     }
   }
@@ -637,9 +637,8 @@
   }
   /* desktop and landscape phones: the nav goes to its left position */
   @media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
-    html[data-lite][data-lite-past] .header .mwp-css-nav_inner > .mwp-css-nav_menu,
-    html[data-lite][data-lite-past] .header .mwp-css-nav_inner > .nav-block-wrapper {
-      transform: none;
+    html[data-lite][data-lite-past] .header .mwp-css-nav_inner {
+      justify-content: flex-start;
     }
   }
 
@@ -882,7 +881,7 @@
     }
   }
   @media (scripting: none) {
-    /* 1. nav top right, clear of the heart */
+    /* 1. nav top right, clear of the heart (tablets and portrait phones: elsewhere the header's Home variant does it) */
     .header .mwp-css-nav_inner > .mwp-css-nav_menu {
       margin-left: auto;
     }

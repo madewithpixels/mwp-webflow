@@ -253,6 +253,19 @@
           }
           if (t < 700) requestAnimationFrame(hold);
         })();
+        // On a slow load a section above can still change height after this. Follow the target for a few seconds, until the visitor scrolls.
+        var at = window.scrollY;
+        (function follow() {
+          if (Math.abs(window.scrollY - at) > 2 || performance.now() - began > 6000) return;
+          var to = Math.min(landing(target), document.documentElement.scrollHeight - window.innerHeight);
+          if (Math.abs(to - at) > 2) {
+            if (window.lenis) window.lenis.scrollTo(to, { immediate: true, force: true });
+            else window.scrollTo(0, to);
+            at = window.scrollY;
+            settleTimelines();
+          }
+          setTimeout(follow, 150);
+        })();
       };
       if (arriving) whenSettled(land);
       else setTimeout(land, Math.round(MWP.tune('back-landing-delay-s', 1.8) * 1000));

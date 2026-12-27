@@ -2,6 +2,19 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 22:55 — Claude with Michael — Line on every project page, circular menu built in, C.V. from 2008, on staging (R-055)
+
+- **Changed:** Michael, 22:37, answering four questions: "1. yes 2. yes 3. change CV to 2008 4. yes" (the line on every project page; build the circular menu in; the C.V. date; remove and re-add the nojs address in the morning if it still shows the error).
+- **Line:** now a Webflow component, "Project Page Line", after Project Wrapper on all 40 project pages and on the draft "Project Page" template. Edit it once and every page follows. The wipe between projects leaves it where it is.
+- **Circular menu:** `src/site/menu-circle.js`, on every page. It still follows the "Menu Wipe" interaction, so timings are changed there. In code because an interaction can't aim a circle at a button that moves. Falls back to the old wave where it can't be drawn. The `?circle` test and `src/menu-circle/` are gone.
+- **C.V.:** "2008-Present". Quba still says 2002-2009, so the two overlap by a year; Michael to say if that is right.
+- **Found on the way:** a menu link from another page (such as Contact) could land in the wrong place on a slow load, because the page was still growing after the landing. `scroll-order-and-menu-jump.js` now keeps to the section until the page has settled, or the visitor touches, scrolls or types.
+- **Pins:** site.min.css and site.min.js at `b030261`; home.min.js at `5739426`; the rest as in the 22:40 entry.
+- **Published:** staging only, by Claude. Not on www.
+- **Checked how:** staging in Chrome on the Mac. Line: on 40 of 40 pages; in place during the wipe, next and previous. Menu: 10 fresh loads at 5 sizes and page types, closing part-way, and reduced motion (simulated). Landing, with four Home pages loading at once to slow them down: 6 of 12 wrong before, 10 of 12 wrong with a first attempt (`4eca4e3`, replaced), 0 of 8 wrong now; 8 of 8 single arrivals right at desktop, tablet and phone sizes; a visitor who scrolls away is left alone. **Not checked:** a real phone or tablet, Safari, Firefox.
+- **Needs Michael:** try it on his phone and a tablet, read the C.V., then publish to www.
+- **Rollback:** Site head and Site footer pins to `3116061` and `1477ec7`, Home footer to `3116061`; delete the "Project Page Line" instances (or hide the component's contents).
+
 ## 27 December 2026, 22:40 — Claude with Michael — Contact in place under Testimonials, C.V. page, tablet fixes, and two experiments, on staging (R-055, R-235)
 
 - **Changed:** Michael sent six jobs at 22:03 and two more at 22:16, quoted in the project note `claude/six-jobs-2026-12-27.md`.

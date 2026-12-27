@@ -94,7 +94,7 @@
       pointer-events: none;
     }
     .site-wrapper::before {
-      background: url('https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@8632552/css-only/public/terminal-field.webp') 0 0 / 1536px 38400px;
+      background: url('https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@40f4223/css-only/public/terminal-field.webp') 0 0 / 1536px 38400px;
       image-rendering: pixelated;
       opacity: 0.14; /* matched to the live terminal's contrast, measured from a screenshot */
       animation: nj-terminal 9s steps(40) infinite, nj-hidden 1ms, nj-terminal-quiet 1ms forwards;

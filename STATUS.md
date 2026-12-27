@@ -2,6 +2,16 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 20:22 — Claude with Michael — Hero nav starts at the right in the Designer (R-055)
+
+- **Changed:** Michael: "One of the things we did recently was adjust the position in the structure of elements that have start positions goverened by GSAP [...] we could do that with the main nav which currently sits above the heart logo in the hero", then "it would need moving to the right at desktop and mobile landscape where it would join the contact block".
+- **In Webflow:** new "Home" variant of SB Header, used on Home only. One property differs: `mwp-css-nav_inner` Justify is End at Desktop and Mobile landscape, and Space between at Tablet and Mobile portrait, as before. The shared header and the other 47 uses are unchanged. No new classes.
+- **In `/src`:** the slide now runs from the natural right position to the left, instead of the code pushing the nav right first. `home/hero-nav.js` measures the free space in the row; `home/index.css` flips the direction, and puts the nav at the left from the first paint when the page opens part-way down. The no-JavaScript nav rule stays: tablets and portrait phones still need it.
+- **These go together:** the variant and `c55a2b3` must be published at the same time.
+- **Outputs:** Home head (home.min.css) and Home footer (home.min.js) at `c55a2b3`. Published to staging only by Claude.
+- **Checked how:** staging, Chrome on the Mac, before and after: nav position at 1988, 1400, 1000, 820, 760 and 390 wide, at the top, scrolled and back at the top, in the normal, lite and no-JavaScript versions, plus Estimate and Privacy at three widths: the same. Also refresh part-way down and arriving by link (left from the first frame, no jump), the slide both ways, resizing, the open menu at 1400 and 760, reduced motion (simulated). **Not checked:** Safari, a real phone, the Designer canvas.
+- **Rollback:** Home's header back to the Base variant, Home head to `82a4014` and Home footer to `2cc5e09`, all together.
+
 ## 27 December 2026, 20:12 — Claude with Michael — All of Home in CSS only (R-235)
 
 - **Changed:** Michael: "build out the home page". `css-only/` now has every Home section: hero, menu, folio wall, introduction, our promise, We Work With, our expertise, pricing, estimate, Work, testimonials and contact. No JavaScript. Timings copied from the Webflow interactions and Tuning variables.

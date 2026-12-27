@@ -1827,6 +1827,7 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **27 December 2026, evening:** Michael: "build out the home page". Every Home section built. Differences from the live page are listed in `css-only/README.md`.
 **27 December 2026, later:** Michael, on desktop: "that is shockingly close to the GSAP version." Two faults he found (pricing heading, space in Our expertise) fixed.
 **27 December 2026, 21:00:** on his iPhone he found six faults, plus HOW? and TECH missing. All worked on; not yet seen again on a real iPhone. He asked for it on Cloudflare, kept out of search engines: set up as `mwp-css-only`, waiting for him to run `npm run deploy` in `css-only`.
+**27 December 2026, 21:20:** he deployed it (workers.dev), then asked for a proper address: moved to Cloudflare Pages for `nojs.madewithpixels.co.uk`, setup not finished. Most of the motion is also in the live Home's no-JavaScript version now (`src/home-nojs/`), on staging only.
 
 ### R-236 · CSS Timeline: a Stacki app that shows scroll animation timings as draggable bars
 **State:** in progress (first version built) · **Evidence:** verified (local): driven in the real Stacki 1.4.35 desktop app on Linux, 27 December 2026 · **Acceptance:** pending

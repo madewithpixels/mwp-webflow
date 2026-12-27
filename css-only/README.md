@@ -22,7 +22,14 @@ It lives at `https://nojs.madewithpixels.co.uk`, on Cloudflare Pages, in a proje
 2. `npm run deploy`. It builds the page and uploads it.
 3. If it asks you to log in: `npx wrangler login`, then step 2 again.
 
-The domain's DNS is at LCN: a CNAME record sends `nojs` to `madewithpixels-nojs.pages.dev`. It is Pages and not a Worker because a Worker can only use a domain whose DNS is at Cloudflare.
+First time only, in this order:
+
+1. `CLOUDFLARE_ACCOUNT_ID=869e7e408b10dce7ee9620c38abbc315 npx --yes wrangler@4 pages project create madewithpixels-nojs --production-branch main`, then `npm run deploy`.
+2. In the Cloudflare dashboard: **Workers & Pages**, **madewithpixels-nojs**, **Custom domains**, **Set up a custom domain**, `nojs.madewithpixels.co.uk`.
+3. At LCN, add a CNAME record: host `nojs`, pointing to `madewithpixels-nojs.pages.dev`. Doing this before step 2 gives a 522 error.
+4. Once it works, delete the first version, the `mwp-css-only` Worker.
+
+It is Pages and not a Worker because a Worker can only use a domain whose DNS is at Cloudflare.
 
 `public/_headers` tells search engines not to index it. Don't also block it with a robots.txt: a search engine that can't open the page never sees that instruction. The address is still public, so anyone who has it can open it.
 

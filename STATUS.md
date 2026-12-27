@@ -2,6 +2,19 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 27 December 2026, 21:20 — Claude with Michael — Home without JavaScript now has the scroll animation, on staging (R-055, R-235)
+
+- **Changed:** Michael: "Cloudflare deployment - on a suitable URL for my social campaign post. Then let's bring what we can from this into the noJS version on the live site". He backed Webflow up first.
+- **No-JavaScript Home:** the terminal, folio wall, introduction, Our promise, We Work With, Our expertise, pricing blocks, the testimonials wall and quotes, and Contact now move with the scroll, in CSS alone. All of it uses the page's own HTML. Upright phones and tablets get the wall, testimonials and text; We Work With is held on desktops and sideways phones; the pricing blocks are desktop only.
+- **In `/src`:** a new bundle, `src/home-nojs/`, built to `dist/home-nojs.min.css` (30 KB, 8 KB zipped). `src/home/index.css` is unchanged, and its "scripting: none" rules are still the fallback for browsers that can't do this and for reduced motion.
+- **In Webflow:** one line added to the Home head, inside `<noscript>`, pinned to `19d21ac`. The link also has `media="(scripting: none)"`: without it Chrome fetched the file for visitors with JavaScript too, though it never applied it. `ship.cjs` now checks this file and mentions the second pin.
+- **Left out:** letter-by-letter headings (nothing can split them, so they arrive whole), bubbles turning into the heart, Work's hover previews, and the estimate panel, whose links were already hidden because the tool needs JavaScript.
+- **Published:** staging only, by Claude, 21:17 and 21:19. Not on www.
+- **Checked how:** staging in Chrome on the Mac with scripts blocked, at 1400 x 800, 820 x 1060, 734 x 393 and 393 x 743 before publishing, and 1400 and 390 wide after. No sideways scroll. Menu links to About, Pricing, Testimonials and Contact land in the right place. Normal version: same page height as before, 19 scroll triggers, hero plays, new file not fetched. **Not checked:** Safari, Firefox, a real phone, reduced motion with JavaScript off, an old browser.
+- **CSS-only page:** `css-only/` now publishes to Cloudflare Pages (`madewithpixels-nojs`) for `nojs.madewithpixels.co.uk`, because a Worker can't use a domain whose DNS is at LCN. It has a share image and text, and is kept out of search engines. The workers.dev version is up. **The new address is not set up yet:** Michael found the Cloudflare dashboard unavailable at 21:12.
+- **Needs Michael:** look at staging with JavaScript off, publish to www if happy, and finish the Cloudflare and LCN steps in `css-only/README.md`.
+- **Rollback:** delete the `<noscript>` line and the comment above it from the Home head, and publish.
+
 ## 27 December 2026, 21:00 — Claude with Michael — CSS-only Home: phone fixes, big words, ready for Cloudflare (R-235)
 
 - **Changed:** Michael: "just three issues on mobile portrait and landscape respectively. Portrait 1. collapsed 'hundreds' header 2. double separator 3. Content usage text too close to bottom. Landscape 1. wrong alignment for hundreds header and supporting para 2. About.top layout is crunched 3. Ticker Marquee doesn't work at all", then "you've missed the Big-BG-headers in the about.top and .about.bottom sections", then "Let's get this deployed onto Cloudflare" and "it's needs to be blocked from indexing".

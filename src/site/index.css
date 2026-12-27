@@ -727,6 +727,41 @@ html[data-mwp-single='prev']::view-transition-group(mwp-bar-3) {
 }
 /* single-pass wipe: end */
 
+/* The three-colour line at the foot of a project page (attribute data-mwp-page-line, Farmer Norton only for now).
+   It takes no room, and the wipe between projects leaves it where it is: single-pass-wipe.js marks both pages, the name lifts it over the screens.
+   If only one of the two pages has it, it fades: out at the end of the wipe, or in at the start. */
+[data-mwp-page-line] {
+  margin-top: calc(-2px - var(--_structure---separator-height));
+}
+html:is([data-mwp-single], [data-mwp-leaving]) [data-mwp-page-line] {
+  view-transition-name: mwp-page-line;
+}
+html[data-mwp-single]::view-transition-group(mwp-page-line) {
+  z-index: 1;
+}
+html[data-mwp-single]::view-transition-old(mwp-page-line) {
+  animation: none;
+  opacity: 0;
+}
+html[data-mwp-single]::view-transition-new(mwp-page-line) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-mwp-single]::view-transition-old(mwp-page-line):only-child {
+  animation: mwp-page-line-off 1350ms linear both;
+}
+html[data-mwp-single]::view-transition-new(mwp-page-line):only-child {
+  animation: mwp-page-line-on 1350ms linear both;
+}
+@keyframes mwp-page-line-off {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes mwp-page-line-on {
+  0% { opacity: 0; }
+  15%, 100% { opacity: 1; }
+}
+
 /* Page passes (src/arrive/index.js adds html[data-mwp-pass] while one runs) */
 html[data-mwp-pass]::view-transition-group(root),
 html[data-mwp-pass]::view-transition-old(root),

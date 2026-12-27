@@ -129,6 +129,8 @@
       var spacer = target.closest('.pin-spacer');
       var base = spacer || target;
       var y = base.getBoundingClientRect().top + window.scrollY;
+      // Contact held in place under the wall (contact-under.js): land where the wall has just gone
+      if (target.hasAttribute('data-mwp-under')) y = target.previousElementSibling.getBoundingClientRect().bottom + window.scrollY;
       var d = target.dataset || {};
       var b = band();
       var progress = parseFloat(d['navProgress' + b]);

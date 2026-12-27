@@ -3,6 +3,7 @@ import './testi-backrows.js';
 import './scroll-order-and-menu-jump.js';
 import './folio-wall.js';
 import './testi-reveal.js';
+import './contact-under.js';
 import './pricing-stacked-switch.js';
 import './scroll-cue.js';
 import './hero-nav.js';

@@ -22,3 +22,10 @@ addEventListener('pagereveal', function (e) {
     root.removeAttribute('data-mwp-single');
   });
 });
+// The page being left: its line at the foot of the page (data-mwp-page-line) is named just before it is photographed, so the wipe leaves it in place.
+addEventListener('pageswap', function (e) {
+  if (e.viewTransition && sessionStorage.getItem('mwp-single')) document.documentElement.setAttribute('data-mwp-leaving', '');
+});
+addEventListener('pageshow', function () {
+  document.documentElement.removeAttribute('data-mwp-leaving');
+});

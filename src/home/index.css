@@ -1206,3 +1206,16 @@
       margin-right: 0;
     }
   }
+
+/* Tablets and phones: Contact waits in place while the testimonials scroll off it (contact-under.js adds the attributes and moves it up).
+   The wall has to be solid for that: its shade is 85% slate over a slate background, so full slate looks the same. */
+.testi-wall[data-mwp-over] {
+  z-index: 1;
+}
+.testi-wall[data-mwp-over] .testi-wall_bg-overlay {
+  background-color: var(--slate);
+}
+.contact[data-mwp-under] {
+  position: sticky;
+  top: 0;
+}

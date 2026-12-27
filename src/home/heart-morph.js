@@ -349,7 +349,8 @@
           layer.innerHTML = '';
           layer.style.display = 'none';
         }
-        var ct = cr.top / vh;
+        // Contact is held in place under the wall (contact-under.js): go by the wall's edge as it leaves
+        var ct = (contact.hasAttribute('data-mwp-under') ? testi.getBoundingClientRect().bottom : cr.top) / vh;
         if (!armed && ct > REARM_AT) armed = true;
         if (armed) {
           if (shape !== 'bubble' || anim) setShape('bubble');

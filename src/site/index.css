@@ -15,9 +15,9 @@
       transform: none !important;
     }
   }
-  /* Landscape phones (26 Dec 2026): the open menu is one column and scrolls, as it is taller than the screen. "safe" keeps the first link reachable;
-     the colour layers are fixed so the background doesn't scroll away with the links.
-     Here rather than in the Designer because these classes share names with the component library's copies, and the Webflow tools edit the library ones. */
+  /* Landscape phones: the open menu's sizes are set in the Designer (Mobile landscape: mwp-css-nav_link, mwp-css-nav_primary, and the Menu variant of the
+     estimate button). This is only the safety net for when it is still taller than the screen: it scrolls, "safe" keeps the first link reachable, and the
+     colour layers are fixed so the background doesn't scroll away with the links. */
   @media (min-width: 480px) and (max-width: 767px) {
     /* Long selector on purpose: it has to beat SmashBurger's own overlay rule, which sets plain "center" */
     .header [data-mwp-navbar][data-mwp-collapsed='true'][data-layout='overlay'] [data-mwp-panel] {
@@ -25,20 +25,6 @@
     }
     .header .mwp-css-nav_panel > [class*='menu-wipe-'] {
       position: fixed;
-    }
-    .header .mwp-css-nav_primary {
-      padding-top: 1.5rem;
-      padding-bottom: 1.5rem;
-    }
-    .header .mwp-css-nav_link {
-      font-size: 5.5em;
-      padding-top: 0.25rem;
-      padding-bottom: 0.25rem;
-    }
-    .header .mwp-css-nav_links .instant-quote-btn {
-      width: auto;
-      margin-top: 0.75rem;
-      font-size: 4.25em;
     }
   }
   /* Menu open: Lenis hides a classic scrollbar, so give its width back (measured by the script below; overlay scrollbars get nothing).

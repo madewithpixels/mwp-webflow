@@ -368,6 +368,9 @@
       color: inherit;
       font-size: calc(100svh / 7);
     }
+    .ticker .dash {
+      color: transparent; /* the line is its background; the typed dash inside it is not meant to show */
+    }
     .ticker__row {
       --nj-drift: 2.5%;
 

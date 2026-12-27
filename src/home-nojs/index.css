@@ -29,7 +29,7 @@
 @keyframes nj-up-out { to { opacity: 0; translate: 0 -100%; } }
 @keyframes nj-pop { from { scale: 0; } }
 @keyframes nj-terminal { to { background-position-y: -38400px; } }
-@keyframes nj-terminal-quiet { to { opacity: 0.18; } }
+@keyframes nj-terminal-quiet { to { opacity: 0.08; } }
 @keyframes nj-camera-in { from { scale: 0.55; rotate: -12deg; } }
 @keyframes nj-camera-out { to { scale: 1.6; rotate: 12deg; } }
 @keyframes nj-fold { to { --nj-fold: 1; } }
@@ -96,13 +96,13 @@
     .site-wrapper::before {
       background: url('https://cdn.jsdelivr.net/gh/madewithpixels/mwp-webflow@72b2a71/css-only/public/terminal-field.webp') 0 0 / 1536px 38400px;
       image-rendering: pixelated;
-      opacity: 0.55;
+      opacity: 0.14; /* matched to the live terminal's contrast, measured from a screenshot */
       animation: nj-terminal 6s steps(40) infinite, nj-hidden 1ms, nj-terminal-quiet 1ms forwards;
       animation-timeline: auto, --nj-wall, --nj-wall; /* not drawn while the wall covers it, then fainter behind the text that follows */
       animation-range: normal, contain 20% contain 99%, contain 20% contain 21%;
     }
     .site-wrapper::after {
-      background-image: radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.22)),
+      background-image: radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.14)),
         repeating-linear-gradient(to bottom, rgb(43 70 78 / 0.75) 0 1px, transparent 1px 4px);
     }
 

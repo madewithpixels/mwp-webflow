@@ -18,6 +18,7 @@ import './contact-bubble.js';
 import './portfolio-arrows.js';
 import './page-wipe-core.js';
 import './page-wipe-click.js';
+import './menu-circle.js'; // before menu-wipe.js: it has to be watching when the interaction starts
 import './menu-wipe.js';
 import './page-pass.js';
 import './project-arrow-grow.js';

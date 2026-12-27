@@ -27,6 +27,12 @@
       position: fixed;
     }
   }
+  /* Menu: the four colour layers open as circles from the burger. menu-circle.js adds the attribute and draws the circles; without it the layers
+     still drop from the top, as the Webflow interaction moves them. */
+  [data-mwp-panel][data-mwp-circle] > [class*='menu-wipe-'] {
+    transform: none !important;
+    clip-path: circle(0 at 50% 50%);
+  }
   /* Menu open: Lenis hides a classic scrollbar, so give its width back (measured by the script below; overlay scrollbars get nothing).
      Don't force overflow here: Lenis watches it and loops (the menu shook). */
   html.lenis.lenis-stopped.mwp-sbw {
@@ -727,9 +733,9 @@ html[data-mwp-single='prev']::view-transition-group(mwp-bar-3) {
 }
 /* single-pass wipe: end */
 
-/* The three-colour line at the foot of a project page (attribute data-mwp-page-line, Farmer Norton only for now).
+/* The three-colour line at the foot of every project page (Webflow component Project Page Line, attribute data-mwp-page-line).
    It takes no room, and the wipe between projects leaves it where it is: single-pass-wipe.js marks both pages, the name lifts it over the screens.
-   If only one of the two pages has it, it fades: out at the end of the wipe, or in at the start. */
+   If only one of the two pages has it (a new page made without it), it fades: out at the end of the wipe, or in at the start. */
 [data-mwp-page-line] {
   margin-top: calc(-2px - var(--_structure---separator-height));
 }

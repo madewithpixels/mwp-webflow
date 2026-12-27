@@ -41,5 +41,5 @@ The loader is about 300 characters, so it fits a registered script (2,000 charac
 
 ## Known limits
 - Hard-coded colours are found by scanning the stylesheets; ones set by script (for example the contact bubbles reading computed colours) follow only if they read the variables at the time.
-- The terminal's own look is set in the Faulty Terminal library (its GRADE controls), not here. The site footer still pins v1.13.6; moving to v1.14.0 is a separate change.
+- The terminal's own look is set in the Faulty Terminal library (its GRADE controls), not here. The site has had the version with those controls (v1.14.0) since December 2026; it is on v1.18.1 as of 27 December 2026.
 - Accessibility: the contrast readout covers text against the background variable only; check real pairings (buttons, the ticker bands, pricing cards) by eye.

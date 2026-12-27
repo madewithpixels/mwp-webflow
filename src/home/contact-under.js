@@ -1,6 +1,6 @@
 /* Testimonials to Contact (tablets and phones): Contact is already in place and the wall scrolls off it.
    Contact is pulled up under the wall's last screen and held there (sticky) while the wall leaves; a spacer after it gives that screen back,
-   so the page is as long as it was. The look of the two attributes is in index.css. "Hello" is retimed to rise as the wall's edge passes it.
+   so the page is as long as it was. The look of the attributes is in index.css. "Hello" is retimed to rise as the wall's edge passes it.
    Desktop has its own version (testi-reveal.js). Off with reduced motion or in lite. */
 (function () {
   var testi = document.querySelector('.testi-wall'),
@@ -38,7 +38,7 @@
   function start() {
     var h = pane.offsetHeight,
       foot = header.getBoundingClientRect().bottom - contact.getBoundingClientRect().top;
-    return Math.min(clear() - foot, end() - 0.4 * h); // the wall's edge has reached the foot of the heading
+    return Math.min(clear() - Math.min(foot, 0.6 * h), end() - 0.4 * h); // the wall's edge has reached the foot of the heading
   }
   function retime(st) {
     var v = st.vars;
@@ -63,6 +63,12 @@
     }
     if (st) retime(st);
     window.ScrollTrigger.refresh();
+    back();
+  }
+  // the wall's shade fades away at the end of its own animation, which would show Contact between the tiles: back it with slate for its last screens
+  function back() {
+    var near = on && testi.getBoundingClientRect().bottom < 2.5 * pane.offsetHeight;
+    if (near !== testi.hasAttribute('data-mwp-solid')) testi.toggleAttribute('data-mwp-solid', near);
   }
   function resized() {
     var now = window.innerWidth + 'x' + pane.offsetHeight; // not the window's height: phone toolbars change it
@@ -84,6 +90,7 @@
       } else if (++tries < 80) setTimeout(wait, 250);
     })();
   });
+  MWP.onScroll(back);
   MWP.onResize(resized);
   if (MWP.reduce.addEventListener) MWP.reduce.addEventListener('change', apply);
   new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-lite'] });

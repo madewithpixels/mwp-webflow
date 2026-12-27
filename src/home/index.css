@@ -1208,11 +1208,11 @@
   }
 
 /* Tablets and phones: Contact waits in place while the testimonials scroll off it (contact-under.js adds the attributes and moves it up).
-   The wall has to be solid for that: its shade is 85% slate over a slate background, so full slate looks the same. */
+   data-mwp-solid is there for the wall's last screens only, so nothing of Contact shows between the tiles. */
 .testi-wall[data-mwp-over] {
   z-index: 1;
 }
-.testi-wall[data-mwp-over] .testi-wall_bg-overlay {
+.testi-wall[data-mwp-solid] .testi-wall_sticky {
   background-color: var(--slate);
 }
 .contact[data-mwp-under] {

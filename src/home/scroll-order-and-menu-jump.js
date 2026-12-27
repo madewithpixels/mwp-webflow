@@ -86,6 +86,11 @@
         })();
       }
       ST.addEventListener('refresh', wrapAll);
+      // Measure in page order. Webflow sets its animations up in its own order, and one measured before a pinned section further up the page
+      // misses the length that pin adds: on tablets, everything after About was 3,975px early after any re-measure (27 Dec 2026).
+      ST.addEventListener('refreshInit', function () {
+        ST.sort();
+      });
       if (document.readyState === 'complete') whenBuilt();
       else window.addEventListener('load', whenBuilt);
     });

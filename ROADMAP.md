@@ -1656,12 +1656,14 @@ So at tablet **landscape** (1024 and up is Webflow's Desktop band) the class doe
 **Note:** you chose a second small set swapped by script, rather than one smaller set for everyone, because a smaller set would look soft on a retina desktop at the wall's 1.6x exit scale. The existing mapping is in the compressed asset map in the project notes (`<name>-wall.webp`). The repo grows by about 100 small images (an estimate of roughly a megabyte or two in all). The workspace can't reach Webflow's CDN, so the source images come through the browser pane or from your own files. Full detail: `docs/perf-and-stability-brief.md`.
 
 ### R-231 · Serve the final faulty-terminal release from Cloudflare, not jsDelivr (licence)
-**State:** planned · **Evidence:** none · **Acceptance:** pending
+**State:** built (28 December 2026) · **Evidence:** verified (live): all 47 pages on www load the terminal from Cloudflare and none from jsDelivr; Home, the 404 and the game checked on staging first, Chrome on the Mac, 1988 wide · **Acceptance:** pending
 **Task:** none in your boss list
 **From:** your message of 10 December 2026: "update the mwp-webflow site roadmap docs with a reminder to serve the final release from cloudflare and keep the repo public".
 **Why:** faulty-terminal is a port of a React Bits component (MIT + Commons Clause). It may be used inside a website, but the component itself may not be redistributed, even as a port. A public repo holding it very likely counts.
 **Done when:** (1) the final faulty-terminal build is served from Cloudflare (static files, free), under a versioned file name, with the CORS header the integrity check needs; (2) the site footer points at it, checked on published staging; (3) the repo question below is settled. (inferred — confirm)
-**Open question for Michael:** you wrote "keep the repo public". Claude's advice is that keeping `madewithpixels/faulty-terminal` public needs David Haz's written permission; without it, make it private once the site no longer loads new files from it through jsDelivr. Not a lawyer's opinion.
+**Settled, 28 December 2026:** the repo is private. Michael: "Our repo shouldb't be public [...] We can't re-distribute the FT due to the reactbits licence - that's why we decided to serve FT via cloudflare". The 10 December wording below was the open question.
+**Address:** `https://faulty-terminal.madewithpixels.workers.dev/<version>/faulty-terminal.min.js`. To release: `npm run release` in the faulty-terminal repo, then paste the tag from its `webflow/faulty-terminal-loader.html` into the Site footer.
+**The question was:** you wrote "keep the repo public". Claude's advice is that keeping `madewithpixels/faulty-terminal` public needs David Haz's written permission; without it, make it private once the site no longer loads new files from it through jsDelivr. Not a lawyer's opinion.
 **Note:** do not put the built file in this repo (`mwp-webflow` is served through jsDelivr, so it is public too): deploy it from the faulty-terminal repo. Webflow's code boxes take 50,000 characters and the file is about 188,000; its assets do not accept `.js`. Related: R-055, R-229.
 
 ### R-057 · Set debugPanel: false in FaultyTerminalConfig

@@ -2,6 +2,16 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 28 December 2026, 00:20 — Claude with Michael — The terminal now comes from Cloudflare, not jsDelivr (R-231)
+
+- **Changed:** the React Bits licence lets the terminal be used in a website but not redistributed, so its GitHub repo is now private and the built file is served from Cloudflare. Same 1.18.1 file, byte for byte, same integrity hash. Nothing looks different.
+- **Pin:** Site footer: `https://faulty-terminal.madewithpixels.workers.dev/1.18.1/faulty-terminal.min.js`. The game file loads from beside it. This repo's own bundles still come from jsDelivr.
+- **Published:** staging, then www at about 00:15, by Claude on Michael's "Get it all done". Michael's own Site head edit of 00:04 (interaction maps and cookie withdrawal) went live with it; he confirmed it was his.
+- **Also moved:** the MWP Component Library, from 1.12.3 to 1.18.1 (its unpublished Webflow edits since 19 November went out with that publish). boss has the new build too, as its own copy.
+- **Checked how:** Chrome on the Mac, 1988 wide. Staging: arriving on Home from a project page, no black frames and no script errors; the 404 text; the game to its title screen. www: all 47 pages point at Cloudflare. **Not checked:** Safari, phones.
+- **Still open:** old copies of the terminal are probably still in jsDelivr's cache. Asking them to remove those would finish the job.
+- **Rollback:** the jsDelivr address no longer has a public repo behind it, so roll back on Cloudflare: change `1.18.1` to `1.18.0` in the footer, with hash `sha384-dfYF1jzRAaPiRQoOwFO2QsoWpZKQJEO6lw6rZ/VECzD20T7ofYCNitKTdQbmisLH`.
+
 ## 27 December 2026, 23:50 — Claude with Michael — Terminal's black flash fixed in faulty-terminal itself, workaround removed, live on www (R-055)
 
 - **Changed:** the fix now lives in the library: faulty-terminal 1.18.1 draws its last frame again whenever a resize wipes the canvas. Michael shipped the removal of `src/home/terminal-start-size.js` as `8176332`.

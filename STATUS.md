@@ -2,6 +2,23 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 28 December 2026, 23:50 — Claude with Michael — faulty-terminal 1.19.1 live on www
+
+- **Changed:** Michael: "just get it live". Fixes the known fault in the entry below (the "Thanks" cut-out after a resize during the game). The soundtrack is 2.4 MB instead of 4.2 MB.
+- **Pin:** Site footer: faulty-terminal `1.19.1` with its new integrity hash. Nothing else changed.
+- **Published:** staging, then www, by Claude.
+- **Checked how:** the resize in a local browser: every letter back to the same pixel as a fresh measure. Staging, Chrome on the Mac: open, title screen, quit; the soundtrack is served and decodes to 149 s. **Not checked:** the resize on the real site, the soundtrack by ear, Safari, Firefox, phones.
+- **Rollback:** footer to `1.19.0` with `sha384-hV6d3FkrkBi5cxnR8t11x9GLvOAuM8ReZZ4i3JQ8uJPaDSjhN/qo8hVZnYGbT3LZ`.
+
+## 28 December 2026, 23:45 — Claude with Michael — Game round 4 live on www, success pages at 20px characters (faulty-terminal 1.19.0)
+
+- **Changed:** Michael: "let's launch that". The hidden game is now faulty-terminal 1.19.0. Contact Success and Estimate Success: terminal characters 20px (was 30px) in `src/site/index.css`, digit size 1.2 (was 1.1) in the component's Advanced options, so the game's opening zoom has somewhere to go. Privacy and the 404 keep their sizes.
+- **Pins:** Site footer: faulty-terminal `1.19.0` with its new integrity hash. Site head: site.min.css `814c759` (was `50f0fb9`). The rest unchanged.
+- **Published:** staging, then www, by Claude.
+- **Checked how:** Chrome on the Mac, 1988 wide. Staging: both success pages, zoom in, title screen, a few seconds of play, quit, page restored; soundtrack loads; about 100 frames a second; Home, 404, Estimate, Privacy and one project page look right. www: both success pages on the new version, game opens. **Not checked:** Safari, Firefox, phones, a real controller, a full run.
+- **Known fault:** if the window changes size (or a phone is turned) during the game, the "Thanks" cut-out comes back about a fifth too big and off centre until the page is reloaded. The heading is measured while the launcher has it scaled up. To fix in faulty-terminal.
+- **Rollback:** footer to `1.18.1` with `sha384-b/RtWEDkSlLJoW/pZTchaJZjsXoFLBKV85IGmb3TVJG3YIplpeqZvWuBBm7yRNPM`; head site.min.css to `50f0fb9`; digit size 1.1 on both pages.
+
 ## 28 December 2026, 00:20 — Claude with Michael — The terminal now comes from Cloudflare, not jsDelivr (R-231)
 
 - **Changed:** the React Bits licence lets the terminal be used in a website but not redistributed, so its GitHub repo is now private and the built file is served from Cloudflare. Same 1.18.1 file, byte for byte, same integrity hash. Nothing looks different.

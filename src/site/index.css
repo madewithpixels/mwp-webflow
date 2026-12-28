@@ -879,10 +879,11 @@ html[data-mwp-pass='shut']::view-transition-group(mwp-shut-bottom) {
 
 /* Terminal pages: "Thanks" (Contact Success, Estimate Success) and the 404. The heading is knocked out of the terminal.
    Tablet and mobile centring is on the .thanks and ._404 classes in the Designer; these rules are for tall screens of any width, which it can't target. */
-/* 30px characters on desktop, scaling down on narrow screens. Also on Privacy (by page ID: it has the terminal but no Thanks heading).
+/* Thanks pages: 20px characters on desktop, scaling down on narrow screens, so the game's opening zoom (20px to 30px) has somewhere to go.
+   Privacy (by page ID: it has the terminal but no Thanks heading) keeps 30px.
    Two rules on purpose: a browser that doesn't know :has() would drop a joined one. The 404 sets its own on the element. */
 body:has(#ft-thanks) [data-faulty-terminal] {
-  --_logo---ft-cell-size: clamp(9px, 2.3vw, 30px);
+  --_logo---ft-cell-size: clamp(8px, 1.55vw, 20px);
 }
 html[data-wf-page='6b1ffc35eac86d0e22ce88fc'] [data-faulty-terminal] {
   --_logo---ft-cell-size: clamp(9px, 2.3vw, 30px);

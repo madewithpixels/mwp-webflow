@@ -1,4 +1,5 @@
 @import '../_shared/arrival-cover.css';
+@import '../_shared/scroll-cue.css';
 
   /* Testimonial Wall: reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -478,76 +479,6 @@
 
 /* Formerly Code Embeds on the page */
 
-  /* Hero scroll cue, one loop on one clock (length: tuning variable Scroll Cue Sweep s, default 2.4):
-     "Scroll" rolls letter by letter (each letter drops out downwards as its copy drops in from above), then a soft white highlight sweeps across "for more".
-     The words, the font and the sweep's gradient (clipped to the text) are on the Scroll Cue Text classes in the Designer; the script below splits "Scroll" into letters and starts both together. */
-  .scroll-cue-text.is-sweep {
-    -webkit-background-clip: text;
-  }
-  .scroll-wrapper.is-running .scroll-cue-text.is-sweep {
-    animation: mwp-cue-sweep calc(var(--_tuning---scroll-cue-sweep-s, 2.4) * 1s) linear infinite;
-  }
-  @keyframes mwp-cue-sweep {
-    0% {
-      background-position: 100% 0;
-    }
-    32% {
-      background-position: 100% 0;
-      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-    }
-    82%,
-    100% {
-      background-position: 0% 0;
-    }
-  }
-  .mwp-roll-l {
-    display: inline-block;
-    height: 1em;
-    overflow: hidden;
-    vertical-align: top;
-  }
-  .mwp-roll-i {
-    display: block;
-    transform: translateY(-50%);
-  }
-  .mwp-roll-i > span {
-    display: block;
-    height: 1em;
-  }
-  .scroll-wrapper.is-running .mwp-roll-i {
-    animation: mwp-cue-roll calc(var(--_tuning---scroll-cue-sweep-s, 2.4) * 1s) linear infinite;
-    animation-delay: calc(var(--i, 0) * 50ms);
-  }
-  /* the letter shown at rest is the lower copy; rolling to the upper copy (identical) makes the loop seamless */
-  @keyframes mwp-cue-roll {
-    0% {
-      transform: translateY(-50%);
-      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-    }
-    18%,
-    100% {
-      transform: translateY(0);
-    }
-  }
-  .mwp-sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-wrapper.is-running .scroll-cue-text.is-sweep,
-    .scroll-wrapper.is-running .mwp-roll-i {
-      animation: none;
-    }
-    .scroll-cue-text.is-sweep {
-      background: none;
-      color: rgba(230, 230, 230, 0.6);
-    }
-  }
   /* cqw fallback for Safari before 16: DO NOT REMOVE (hero text dropped to 16px; vw gives the same sizes) */
   @supports not (font-size: 1cqw) {
     .hero-container,

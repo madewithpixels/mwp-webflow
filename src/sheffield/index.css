@@ -1,4 +1,5 @@
 @import '../_shared/arrival-cover.css'; /* for reload-on-breakpoint.js */
+@import '../_shared/scroll-cue.css'; /* for scroll-cue.js */
 @import './flat.css' (min-width: 992px) and (prefers-reduced-motion: reduce), (min-width: 992px) and (scripting: none);
 
 /* Sheffield page. Everything else is styled in the Designer. */
@@ -41,23 +42,29 @@ html:not([data-sheffield-heart]) .mwp-logo {
   .case-wall_index {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 1.5rem;
-    width: min(26rem, 36vw);
+    column-gap: 1rem;
   }
   .case-wall_label {
     grid-column: 1 / -1;
   }
 }
-@media (min-width: 992px) and (max-height: 700px) {
+@media (min-width: 992px) and (max-height: 700px), (min-width: 992px) and (max-width: 1279px) and (max-height: 920px) {
   .case-wall_name {
     display: none;
   }
 }
 
-/* Tall desktop windows: the page image stops at half the window's width (case-wall_panel), or long titles run over it. It lifts out of its tile,
-   so the tiles stop at the same point: 50vw / 2.85714, the camera's zoom. Here because folio-wall_tile is Home's class too. */
+/* The wall's grid. The page image fills two of the three columns (66.6667vw, up to 1000px) and lifts out of its tile, so a tile is exactly that divided by the
+   camera's zoom, 4.16667. The gap goes with it: the chapters' "gap allowance" moves are worked out from zoom x gap = 22.857px.
+   Here because these are Home's classes too. */
 @media (min-width: 992px) {
   .case-wall .folio-wall_tile {
-    width: min(max(24svh, 14vw), 17.5vw);
+    width: min(16vw, 240px);
+  }
+  .case-wall .folio-wall_row {
+    column-gap: 5.4857px;
+  }
+  .case-wall .folio-wall_stage {
+    row-gap: 5.4857px;
   }
 }

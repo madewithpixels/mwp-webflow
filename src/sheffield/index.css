@@ -8,3 +8,15 @@
     transform: translateX(calc(var(--mwp-nav-shift, 0px) * (var(--_animation---hero-nav-right, 1) - 1)));
   }
 }
+
+/* The heart stays hidden until the terminal has taken it over (opening.js), so it never flashes up first. Shows by itself after 10 seconds if
+   the script never runs. */
+html:not([data-sheffield-heart]) .mwp-logo {
+  visibility: hidden;
+  animation: sheffield-heart-safety 0s linear 10s forwards;
+}
+@keyframes sheffield-heart-safety {
+  to {
+    visibility: visible;
+  }
+}

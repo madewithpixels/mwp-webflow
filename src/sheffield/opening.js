@@ -11,9 +11,15 @@
   var opened = false;
   var ft = null;
 
+  // the heart starts hidden (index.css). In the Designer's preview the page's address is "/", so Home's own hiding (ft-lr) applies there too
+  function show() {
+    document.documentElement.setAttribute('data-sheffield-heart', '');
+    document.documentElement.classList.remove('ft-lr');
+  }
   function open() {
     if (opened) return;
     opened = true;
+    show();
     window.Webflow = window.Webflow || [];
     window.Webflow.push(function () {
       window.Webflow.require('ix3').emit('sheffield-open');
@@ -35,7 +41,8 @@
       requestAnimationFrame(function () {
         var lift = ft.liftTimeline;
         lift.relayout();
-        ft.resolveLogo().then(open, open);
+        ft.resolveLogo().then(open, open); // hides the heart itself until the hand-off
+        show();
         setTimeout(open, LAND_MS);
         // opened part-way down the page: let the field fade in, then skip the heart being built
         if (window.scrollY > window.innerHeight / 2)

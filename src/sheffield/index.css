@@ -1,3 +1,5 @@
+@import './flat.css' (min-width: 992px) and (prefers-reduced-motion: reduce), (min-width: 992px) and (scripting: none);
+
 /* Sheffield page. Everything else is styled in the Designer. */
 
 /* Nav slide, the same rule as Home's (src/home/index.css): "Hero Nav Right" (1 = right, 0 = left) is animated by the Sheffield Nav Slide Desktop
@@ -18,5 +20,35 @@ html:not([data-sheffield-heart]) .mwp-logo {
 @keyframes sheffield-heart-safety {
   to {
     visibility: visible;
+  }
+}
+
+/* No JavaScript: nothing will hand the heart over or wipe the big name away */
+@media (scripting: none) {
+  html:not([data-sheffield-heart]) .mwp-logo {
+    visibility: visible;
+    animation: none;
+  }
+  .hero-wordmark_mask {
+    display: none;
+  }
+}
+
+/* Short desktop windows (most laptops): the chapter list goes into two columns so it stays clear of the words below it, and the names go
+   when there isn't room even for that. The Designer has no breakpoint for height. */
+@media (min-width: 992px) and (max-height: 860px) {
+  .case-wall_index {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+    width: min(26rem, 36vw);
+  }
+  .case-wall_label {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 992px) and (max-height: 700px) {
+  .case-wall_name {
+    display: none;
   }
 }

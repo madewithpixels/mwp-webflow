@@ -1,0 +1,54 @@
+/* The chapters without the scroll animation: desktop only, because tablet and phone are already laid out this way in the Designer.
+   On desktop every chapter sits on top of the last until the interactions move them, so with no animation they need a plain layout.
+   Used three times: reduced motion and no JavaScript (index.css), and Lite (lite.js). Each adds its own media query, so there is none here. */
+.case-wall {
+  height: auto;
+}
+.case-wall_sticky {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  padding-top: 100svh; /* the hero shows through the first screen, then the wall */
+}
+.case-wall_ghost,
+.case-wall_blur {
+  display: none;
+}
+.case-wall_chapter {
+  position: relative;
+  padding: 6rem var(--_structure---section-padding, 7.5vw) 2rem;
+  background-color: var(--slate, #223f45);
+}
+.case-wall_index {
+  position: static;
+  margin-bottom: 2.5rem;
+}
+.case-wall_name {
+  opacity: 1;
+}
+/* one project: words left, its page right */
+.case-wall_item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40vw;
+  column-gap: 4vw;
+  align-items: end;
+  margin-bottom: 6rem;
+}
+.case-wall_panel {
+  position: relative;
+  top: 0;
+  right: 0;
+  order: 2;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.case-wall_mask {
+  height: 100%;
+}
+.case-wall_copy {
+  position: static;
+  width: auto;
+}

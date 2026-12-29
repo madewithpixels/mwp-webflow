@@ -1,0 +1,3 @@
+/* madewithpixels mwp-webflow v0.1.0 - src/sheffield/index.css */
+@media(min-width:992px),(min-width:480px)and (max-width:767px){.header .mwp-css-nav_inner>.mwp-css-nav_menu,.header .mwp-css-nav_inner>.nav-block-wrapper{transform:translate(calc(var(--mwp-nav-shift, 0px) * (var(--_animation---hero-nav-right, 1) - 1)))}}
+/*# sourceMappingURL=sheffield.min.css.map */

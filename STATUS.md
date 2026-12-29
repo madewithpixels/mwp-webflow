@@ -2,6 +2,15 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 28 December 2026, 23:59 — Claude with Michael — The game has a shared high score table, live on www
+
+- **Changed:** Michael: "yes set it up". The hidden game's top 8 is now shared by everyone, kept in Cloudflare (`faulty-terminal-scores`, a Worker and a D1 database; code and commands in the faulty-terminal repo, `scores-worker/`). Its address is `gameScores` in `src/arrive/terminal-settings.js`. If it can't be reached, scores stay in the visitor's browser as before.
+- **Stored:** three initials, score, level, time and a random run number. Nothing else about the player.
+- **Pin:** Site head: arrive.min.js `61d8454` (was `3116061`). Nothing else changed.
+- **Published:** staging, then www, by Claude.
+- **Checked how:** Chrome on the Mac, staging: a real run, initials entered, saved and shown in the table marked WORLD. **Not checked:** a second person's device, Safari, Firefox, phones.
+- **Rollback:** arrive.min.js to `3116061`; the game goes back to scores in each browser.
+
 ## 28 December 2026, 23:50 — Claude with Michael — faulty-terminal 1.19.1 live on www
 
 - **Changed:** Michael: "just get it live". Fixes the known fault in the entry below (the "Thanks" cut-out after a resize during the game). The soundtrack is 2.4 MB instead of 4.2 MB.

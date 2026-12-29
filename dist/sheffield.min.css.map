@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/sheffield/index.css"],
+  "sourcesContent": ["/* Sheffield page. Everything else is styled in the Designer. */\n\n/* Nav slide, the same rule as Home's (src/home/index.css): \"Hero Nav Right\" (1 = right, 0 = left) is animated by the Sheffield Nav Slide Desktop\n   interaction; hero-nav.js measures how far left is. No script = nav stays right. */\n@media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {\n  .header .mwp-css-nav_inner > .mwp-css-nav_menu,\n  .header .mwp-css-nav_inner > .nav-block-wrapper {\n    transform: translateX(calc(var(--mwp-nav-shift, 0px) * (var(--_animation---hero-nav-right, 1) - 1)));\n  }\n}\n"],
+  "mappings": ";AAIA,OAAO,UAAY,QAAQ,UAAY,WAAW,UAAY,OAC5D,CAAC,OAAO,CAAC,iBAAkB,CAAE,CAAC,iBAC9B,CADC,OACO,CADC,iBACkB,CAAE,CAAC,kBAC5B,UAAW,UAAW,KAAK,IAAI,eAAe,EAAE,KAAK,EAAE,CAAC,IAAI,6BAA6B,EAAE,GAAG,EAAE,IAClG,CACF",
+  "names": []
+}

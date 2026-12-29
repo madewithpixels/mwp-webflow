@@ -36,7 +36,7 @@ const common = {
 const banner = (e) => `/* madewithpixels ${pkg.name} v${pkg.version} - src/${e.name}/index.${e.ext} */`;
 // The deployed bundles skip themselves if a copy of the same bundle has already run on the page. That is what lets a local copy
 // (served by `npm run dev`, loaded by the staging-only ?local switch) take over from the pinned jsDelivr copy without running twice.
-const GUARDED = new Set(['site', 'home', 'estimate']);
+const GUARDED = new Set(['site', 'home', 'estimate', 'sheffield']);
 const guardOpen = (e) => `\nif(!(window.__mwpLoaded=window.__mwpLoaded||{}).${e.name}){window.__mwpLoaded.${e.name}=1;`;
 const jsOpts = (e) => ({
   ...common,

@@ -1,0 +1,10 @@
+/* Sheffield page. Everything else is styled in the Designer. */
+
+/* Nav slide, the same rule as Home's (src/home/index.css): "Hero Nav Right" (1 = right, 0 = left) is animated by the Sheffield Nav Slide Desktop
+   interaction; hero-nav.js measures how far left is. No script = nav stays right. */
+@media (min-width: 992px), (min-width: 480px) and (max-width: 767px) {
+  .header .mwp-css-nav_inner > .mwp-css-nav_menu,
+  .header .mwp-css-nav_inner > .nav-block-wrapper {
+    transform: translateX(calc(var(--mwp-nav-shift, 0px) * (var(--_animation---hero-nav-right, 1) - 1)));
+  }
+}

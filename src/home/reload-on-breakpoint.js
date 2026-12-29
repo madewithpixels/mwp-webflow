@@ -1,4 +1,4 @@
-/* Reload in place when a breakpoint is crossed (26 Dec 2026).
+/* Reload in place when a breakpoint is crossed (26 Dec 2026). Used by Home and Sheffield.
    Why: when a phone or tablet is turned, Webflow rebuilds every scroll animation part-way through the page. It sends the page to the
    top, and some sections come back broken (Pricing on a phone: empty colour blocks). A fresh load is always right.
    What it does: notes the section in view and how far through it the visitor is; when the width settles in a different Webflow band,
@@ -193,7 +193,7 @@
     if (place.length)
       window.addEventListener('pagehide', function () {
         try {
-          sessionStorage.setItem('mwp-home-y', String(4 * Math.max(screen.width, screen.height)));
+          sessionStorage.setItem(location.pathname === '/' ? 'mwp-home-y' : 'mwp-page-y', String(4 * Math.max(screen.width, screen.height)));
         } catch (e) {}
       });
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

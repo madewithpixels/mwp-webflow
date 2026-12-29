@@ -1,28 +1,4 @@
-  html.mwp-arriving::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 2147483000;
-    background-color: var(--slate, #2b464e);
-    opacity: 1;
-    transition: opacity 0.3s ease;
-    animation: mwp-arrive-failsafe 1ms linear calc(var(--_tuning---arrival-cover-failsafe-s, 4.5) * 1s) forwards;
-  }
-  html.mwp-arriving.mwp-landed::after {
-    opacity: 0;
-    pointer-events: none;
-  }
-  @keyframes mwp-arrive-failsafe {
-    to {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html.mwp-arriving::after {
-      transition: none;
-    }
-  }
+@import '../_shared/arrival-cover.css';
 
   /* Testimonial Wall: reduced motion */
   @media (prefers-reduced-motion: reduce) {

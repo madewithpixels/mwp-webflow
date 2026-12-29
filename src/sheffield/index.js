@@ -2,3 +2,4 @@
 import '../home/hero-nav.js'; // measures how far left the nav slides, shared with Home
 import './opening.js';
 import './lite.js';
+import '../home/reload-on-breakpoint.js'; // turning a tablet or phone restarts Webflow's animations, which left the opening stuck on its first frame

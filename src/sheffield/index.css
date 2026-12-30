@@ -60,5 +60,23 @@ html:not([data-sheffield-heart]) .mwp-logo {
 @media (min-width: 992px) {
   .case-wall .folio-wall_tile {
     width: min(14vw, 29.4svh);
+    box-shadow: none; /* Home's tile shadow: the page image has none, so it snapped off as a project lifted and back on as it landed */
+  }
+}
+
+/* The mask on each page image. "Case Mask Closed" is animated by the chapters' interactions: 1 = the square, rounded tile on the wall, 0 = open from top to bottom.
+   The page image moves with the mask's top edge, so the page itself never stretches. 17.143px is the tile's 6px corner at the camera's zoom.
+   Not in the Designer because clip-path has no control there. Not used on tablet and phone, or in the plain layout (flat.css). */
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  html:not([data-lite]) .case-wall_mask {
+    --case-mask-inset: calc((100svh - min(40vw, 84svh)) / 2 * var(--_animation---case-mask-closed, 0));
+    clip-path: inset(var(--case-mask-inset) 0 round calc(17.143px * var(--_animation---case-mask-closed, 0)));
+  }
+  html:not([data-lite]) .case-wall_mask > div > * {
+    translate: 0 var(--case-mask-inset);
+  }
+  /* each chapter's first project starts as its tile */
+  html:not([data-lite]) .case-wall_item:not(.case-wall_item ~ .case-wall_item) .case-wall_mask {
+    --_animation---case-mask-closed: 1;
   }
 }

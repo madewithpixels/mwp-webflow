@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 30 December 2026, 19:58 — Claude with Michael — Game round 5 live on www (faulty-terminal 1.20.0)
+
+- **Changed:** Michael: "let's just push it and launch it". The heart folds out into an arrow ship as play begins; black holes can be hidden in (a bomb gets you out; sucked in or too slow and the cannon is gone); high scores by desktop, tablet, mobile, controller and keys as well as everyone's. The shared table was upgraded first and kept its scores.
+- **Pin:** Site footer: faulty-terminal `1.20.0` with its new integrity hash. Nothing else changed.
+- **Published:** staging, then www, by Claude. The draft Sheffield page stayed off www.
+- **Checked how:** Chrome on the Mac, staging: high score tables, start of a run, about 100 frames a second, no errors. The GA4 game events (`src/site/game-events.js`) read the same address and fields as before; checked by reading the code, not in Analytics. **Not checked:** a full run or a black hole on the real site, Safari, Firefox, phones, a real controller.
+- **Rollback:** footer to `1.19.1` with `sha384-4dkbosB2fgYzjKhqWr4gT0H2KgvY02rLmJhqyKtJbrKkW5j2P+1rvsqH/KKGFYVC`. The score table can stay as it is.
+
 ## 28 December 2026, 23:59 — Claude with Michael — The game has a shared high score table, live on www
 
 - **Changed:** Michael: "yes set it up". The hidden game's top 8 is now shared by everyone, kept in Cloudflare (`faulty-terminal-scores`, a Worker and a D1 database; code and commands in the faulty-terminal repo, `scores-worker/`). Its address is `gameScores` in `src/arrive/terminal-settings.js`. If it can't be reached, scores stay in the visitor's browser as before.

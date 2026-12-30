@@ -4,3 +4,4 @@ import './opening.js';
 import './lite.js';
 import '../home/reload-on-breakpoint.js'; // turning a tablet or phone restarts Webflow's animations, which left the opening stuck on its first frame
 import '../home/scroll-cue.js'; // "Scroll to explore", the same as Home's
+import './wall-sizes.js'; // sharp screenshots on the tiles the camera lands on

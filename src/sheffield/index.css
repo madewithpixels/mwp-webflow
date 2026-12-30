@@ -54,17 +54,11 @@ html:not([data-sheffield-heart]) .mwp-logo {
   }
 }
 
-/* The wall's grid. The page image fills two of the three columns (66.6667vw, up to 1000px) and lifts out of its tile, so a tile is exactly that divided by the
-   camera's zoom, 4.16667. The gap goes with it: the chapters' "gap allowance" moves are worked out from zoom x gap = 22.857px.
-   Here because these are Home's classes too. */
+/* The wall's tiles. The page image is min(40vw, 84svh) wide and lifts out of its tile, so a tile is exactly that divided by the camera's zoom, 2.85714.
+   The gap stays at Home's 0.5rem: the chapters' "gap allowance" moves are worked out from zoom x gap = 22.857px.
+   Here because this is Home's class too. */
 @media (min-width: 992px) {
   .case-wall .folio-wall_tile {
-    width: min(16vw, 240px);
-  }
-  .case-wall .folio-wall_row {
-    column-gap: 5.4857px;
-  }
-  .case-wall .folio-wall_stage {
-    row-gap: 5.4857px;
+    width: min(14vw, 29.4svh);
   }
 }

@@ -22,4 +22,5 @@ import './menu-circle.js'; // before menu-wipe.js: it has to be watching when th
 import './menu-wipe.js';
 import './page-pass.js';
 import './project-arrow-grow.js';
+import './game-events.js';
 import './dev-tools.js';

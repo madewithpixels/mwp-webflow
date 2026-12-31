@@ -11,11 +11,17 @@
   var stacked = matchMedia('(min-width: 992px) and (max-height: 749px), (min-width: 992px) and (max-width: 1100px) and (orientation: portrait)').matches,
     lite = document.documentElement.hasAttribute('data-lite');
   if (!stacked && !lite) return;
-  // the interaction's timeline (null when it isn't running: tablets, phones, reduced motion)
+  // the interaction's timeline (null when it isn't running: tablets, phones, reduced motion). "Pricing CTA Arrow Hover" moves the same arrow:
+  // the build is the longer of the two.
   function build() {
-    var move = window.gsap && gsap.getTweensOf(arrow)[0],
-      timeline = move && move.parent;
-    return timeline && timeline !== gsap.globalTimeline && !timeline.scrollTrigger ? timeline : null;
+    var found = null;
+    if (window.gsap)
+      gsap.getTweensOf(arrow).forEach(function (move) {
+        var timeline = move.parent;
+        if (!timeline || timeline === gsap.globalTimeline || timeline.scrollTrigger) return;
+        if (!found || timeline.duration() > found.duration()) found = timeline;
+      });
+    return found;
   }
   var tries = 0,
     wait = setInterval(function () {

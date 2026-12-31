@@ -450,9 +450,9 @@
     .pricing-cta:focus {
       background-color: color-mix(in hsl, var(--offwhite) 5%, var(--transparent) 95%);
     }
-    /* the desktop pricing build (switched off here) leaves the arrow's colour strips shifted up out of view */
-    .pricing-cta .grad-bg-strip {
-      transform: none !important;
+    /* the Designer pulls Work up over the end of the pinned pricing (1280px+): nothing is pinned here, so it covered the estimate panel */
+    .portfolio {
+      margin-top: 0;
     }
     /* not the menu's button (Menu variant): it sizes with the menu links */
     .instant-quote-btn:not(.w-variant-11aecdbc-a782-fe05-9771-bb4e60cdd3fd) {

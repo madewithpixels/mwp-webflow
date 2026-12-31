@@ -9,9 +9,16 @@
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   var back = nav && (nav.type === 'reload' || nav.type === 'back_forward');
   var saved = 0;
+  var known = false; // a position was saved (0 counts: the visitor was at the top)
   try {
-    saved = parseFloat(sessionStorage.getItem(KEY)) || 0;
+    var note = sessionStorage.getItem(KEY);
+    known = note !== null;
+    saved = parseFloat(note) || 0;
   } catch (e) {}
+  // Home refreshed in the hero with a #section still in the address: the browser stays at the top, so the leftover # is dropped before anything
+  // reads it. Otherwise the nav starts at the left and slides back, and the heart skips its intro.
+  if (KEY === 'mwp-home-y' && location.hash && nav && nav.type === 'reload' && known && saved <= window.innerHeight * THRESH)
+    history.replaceState(history.state, '', location.pathname + location.search);
   var btnClosed = false,
     navClosed = false,
     loaded = false,

@@ -88,24 +88,46 @@
         });
       }
       var inner = INNER_VW * vw,
+        below = INNER_X_VW * vw, // under the prices: the same gap as beside them
         tallest = 0;
       kids.forEach(function (list, i) {
         var gap = parseFloat(getComputedStyle(boxes[i]).rowGap) || 0,
           h = 0;
-        list.forEach(function (k) {
+        list.forEach(function (k, n) {
           h += k.offsetHeight;
+          if (n < list.length - 1) h += parseFloat(getComputedStyle(k).marginBottom) || 0; // space under the text counts too
         });
         h += gap * Math.max(0, list.length - 1);
         if (h > tallest) tallest = h;
       });
-      cardH = tallest + inner * 2;
+      // measured to the letters of the last line, not to its line box
+      var last = boxes[0] && boxes[0].querySelector('.price-block > :last-child'),
+        type = last && getComputedStyle(last);
+      if (type) below -= Math.max(0, (parseFloat(type.lineHeight) - parseFloat(type.fontSize) * 0.7) / 2 || 0);
+      cardH = tallest + inner + below;
       insetV = Math.max(vh * MIN_INSET_VH, (vh - cardH) / 2);
       // centred cards that would sit under the menu buttons drop to the bottom (margin = the card gap)
-      var nav = document.querySelector('.mwp-css-nav_summary');
-      if (nav && insetV < nav.getBoundingClientRect().bottom + CLEAR_PX) insetV = vh - Math.min(GAP_VW * vw, MAX_GAP_PX) - cardH;
-      blocks.forEach(function (b) {
+      // (where the buttons rest: they start a little higher while the page loads, and the bar is fixed)
+      var nav = document.querySelector('.mwp-css-nav_summary'),
+        navBottom = nav ? nav.offsetHeight : 0;
+      for (var el = nav; el; el = el.offsetParent) navBottom += el.offsetTop;
+      if (nav && insetV < navBottom + CLEAR_PX) {
+        var margin = Math.min(GAP_VW * vw, MAX_GAP_PX);
+        insetV = vh - margin - cardH;
+        // still too tall (1024 x 768): first less space above the heading, then a smaller margin under the card
+        var over = navBottom + CLEAR_PX / 2 - insetV;
+        if (over > 0) {
+          var trim = Math.min(over, Math.max(0, inner - INNER_X_VW * vw));
+          inner -= trim;
+          cardH -= trim;
+          insetV += trim + Math.min(over - trim, margin / 2);
+        }
+      }
+      blocks.forEach(function (b, i) {
+        var end = kids[i][kids[i].length - 1],
+          spare = end ? parseFloat(getComputedStyle(end).marginBottom) || 0 : 0; // a margin under the prices is part of the gap, not extra
         b.style.paddingTop = insetV + inner + 'px';
-        b.style.paddingBottom = Math.max(0, vh - insetV - cardH) + inner + 'px';
+        b.style.paddingBottom = Math.max(0, Math.max(0, vh - insetV - cardH) + below - spare) + 'px';
       });
     }
     // only remove transforms this script set (below 992px the interactions use transform)
@@ -143,7 +165,7 @@
         var top = b * insetV,
           left = b * sides[i].l,
           right = b * sides[i].r,
-          bottom = (1 - a) * bh + b * Math.max(0, bh - insetV - cardH),
+          bottom = (1 - a) * bh + b * Math.max(0, bh - 2 - insetV - cardH), // the 2px is only for hiding the card
           r = b * RADIUS;
         if (sides[i].d) {
           bl.style.transform = 'translateX(' + b * sides[i].d + 'px)';

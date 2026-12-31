@@ -460,14 +460,21 @@
       font-size: clamp(1rem, 1.1em, 1.25rem);
       bottom: 4rem;
     }
-    .instant-quote-btn.mobile.about-cta {
-      display: none;
+    /* the estimate panel as wide as it is in tall windows, so its text lines up with the menu buttons (the container stopped it at 1400px) */
+    .section-clipping-mask > .container {
+      max-width: none;
     }
     .section-clipping-mask {
       height: auto;
       padding-bottom: var(--_structure---section-padding);
       pointer-events: auto;
       position: static;
+    }
+  }
+  /* very short windows, and narrow ones with this layout: no room for the estimate button (the heading would touch the menu buttons); the arrow is still a link */
+  @media (min-width: 992px) and (max-height: 649px), (min-width: 992px) and (max-width: 1159px) and (max-height: 749px), (min-width: 992px) and (max-width: 1100px) and (orientation: portrait) {
+    .instant-quote-btn.mobile.about-cta {
+      display: none;
     }
   }
   /* reduced motion: About isn't pinned, so there is no reading time to add */

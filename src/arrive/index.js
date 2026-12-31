@@ -7,6 +7,7 @@ import './page-wipe-head.js';
 import './single-pass-wipe.js';
 import './terminal-settings.js';
 import './menu-arrival-cover.js';
+import './home-still.js';
 import './logo-hide.js';
 import './frame-probe.js';
 

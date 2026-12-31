@@ -17,4 +17,5 @@ import './logo-marquee.js';
 import './heart-egg.js';
 import './reload-on-breakpoint.js';
 import './heart-at-top-only.js';
+import './home-still.js';
 import '../_vendor/faulty-terminal/home-logo-resolve-footer.js'; // last: was its own tag after this bundle

@@ -1,4 +1,5 @@
-// Every page except Home: the menu's "#" section links go to those sections on Home (menu closes over a slate layer, then navigates; Home's slate arrival cover takes over)
+// Every page except Home: the menu's "#" section links go to those sections on Home (menu closes over a slate layer, then navigates; Home's slate arrival cover takes over).
+// The menu's Home link leaves the same way, with a note for Home to open with its hero already in place (src/arrive/home-still.js).
 (function () {
   if (location.pathname === '/' || location.pathname === '') return;
   var MAP = { About: '/#about', Pricing: '/#pricing', Work: '/#portfolio', Testimonials: '/#testimonials', Contact: '/#contact' };
@@ -17,11 +18,16 @@
   document.addEventListener(
     'click',
     function (e) {
-      var a = e.target.closest && e.target.closest('a[data-r145]');
+      var a = e.target.closest && e.target.closest('a[data-r145], [data-mwp-panel] .mwp-css-nav_link[href="/"]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault();
       e.stopPropagation();
       var to = a.getAttribute('href');
+      if (to === '/') {
+        try {
+          sessionStorage.setItem('mwp-home-still', String(Date.now()));
+        } catch (err) {}
+      }
       var m = document.querySelector('[data-mwp-menu]');
       var s = m && m.open && m.querySelector('summary');
       if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) {

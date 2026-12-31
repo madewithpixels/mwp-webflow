@@ -8,6 +8,7 @@
    window.mwpReloadInPlace too, so the place is kept there as well.
    A toolbar sliding away or the keyboard opening changes the height only, so neither can set it off.
    The cover on the new page is put up before first paint by src/arrive/keep-place-cover.js. Same key name in both files. */
+import { finishHero } from '../_shared/finish-hero.js';
 (function () {
   var KEY = 'mwp-keep-place';
   var SETTLE_MS = 350; // the width must hold still this long (phone-landscape.js changes it just after the phone turns)
@@ -91,21 +92,7 @@
 
   // The hero is sticky, so its opening animation would show through further down the page. Once back at a place below it, finish
   // Webflow's page-load timeline (logo, heading, menu buttons) at once; the redraw that follows puts the scrolled state back on top.
-  var heroDone = false;
-  function finishHero() {
-    var g = window.gsap;
-    var mark = document.querySelector('.hero .hero-h1');
-    if (heroDone || !g || !mark) return;
-    g.globalTimeline.getChildren(false, false, true).forEach(function (t) {
-      if (t.scrollTrigger || t.totalDuration() > 60) return;
-      var inIt = t.getChildren(true, true, false).some(function (k) {
-        return k.targets().indexOf(mark) > -1;
-      });
-      if (!inIt) return;
-      heroDone = true;
-      t.progress(1);
-    });
-  }
+  // (finishHero, in _shared)
 
   // go back to the place once the page has stopped changing, redraw the scroll animations there, then lift the cover
   function restore(place, done) {
@@ -263,7 +250,7 @@
       start();
     });
   } else {
-    if (root.classList.contains('mwp-arriving') && !location.hash) uncover();
+    if (root.classList.contains('mwp-arriving') && !location.hash && !window.mwpHomeStill) uncover(); // home-still.js lifts its own
     if (document.readyState === 'complete') setTimeout(start, 500);
     else
       window.addEventListener('load', function () {

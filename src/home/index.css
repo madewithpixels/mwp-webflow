@@ -1035,6 +1035,10 @@
     }
   }
   @media (max-width: 991px) and (prefers-reduced-motion: reduce) {
+    /* the Designer takes the space above the logos away, for the marquee to run to the top edge */
+    .brands {
+      padding-top: 5vw;
+    }
     .logo-track {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -1056,10 +1060,14 @@
     }
   }
   @media (max-width: 479px) and (prefers-reduced-motion: reduce) {
+    .brands {
+      padding-top: 10vw;
+    }
     .logo-mask {
       height: 8.5rem;
     }
     .logo-track {
+      padding-block: 1.5rem;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-template-rows: repeat(2, minmax(0, 1fr));
       gap: 1.25rem 1.75rem;

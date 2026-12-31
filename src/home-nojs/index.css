@@ -722,6 +722,9 @@
       background: none;
       view-timeline: --nj-contact block;
     }
+    .contact > .seperator.has-bg-slate {
+      display: none; /* it goes with the solid Contact of the normal version */
+    }
     .contact-header {
       animation: nj-rise 1ms var(--ease-back-out) both;
       animation-timeline: --nj-contact;

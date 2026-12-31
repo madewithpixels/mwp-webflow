@@ -1132,15 +1132,23 @@
     }
   }
 
-/* Tablets and phones: Contact waits in place while the testimonials scroll off it (contact-under.js adds the attributes and moves it up).
-   data-mwp-solid is there for the wall's last screens only, so nothing of Contact shows between the tiles. */
-.testi-wall[data-mwp-over] {
-  z-index: 1;
+/* Contact comes up over the held testimonial wall on tablets and phones (all in the Designer: testi-wall, contact and the line at the top of Contact).
+   The versions without scroll animation have no held wall, so there Contact follows it as normal, clear, and without the line. */
+@media (max-width: 991px) {
+  html[data-lite] .contact {
+    margin-top: 0;
+    background-color: transparent;
+  }
+  html[data-lite] .contact > .seperator {
+    display: none;
+  }
 }
-.testi-wall[data-mwp-solid] .testi-wall_sticky {
-  background-color: var(--slate);
-}
-.contact[data-mwp-under] {
-  position: sticky;
-  top: 0;
+@media (max-width: 991px) and (prefers-reduced-motion: reduce), (max-width: 991px) and (scripting: none) {
+  .contact {
+    margin-top: 0;
+    background-color: transparent;
+  }
+  .contact > .seperator.has-bg-slate {
+    display: none;
+  }
 }

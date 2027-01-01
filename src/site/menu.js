@@ -25,7 +25,8 @@
     },
   });
 
-  // the close button sits exactly over the burger, wherever the header has put it
+  // the close button sits exactly over the burger, wherever the header has put it. Also while the menu closes: it stays drawn on top for a second
+  // (index.css) as a link to or from the hero slides the burger across, and has to slide with it.
   function place() {
     const r = burger.getBoundingClientRect();
     cross.style.left = r.left + 'px';
@@ -35,7 +36,7 @@
   }
   function follow(until) {
     place();
-    if (open && performance.now() < until) requestAnimationFrame(() => follow(until));
+    if (performance.now() < until) requestAnimationFrame(() => follow(until));
   }
 
   // an open popover sits above everything, so the cookie banner becomes one too while the menu is open
@@ -59,8 +60,8 @@
     open = now;
     menu.toggleAttribute('open', open);
     root.dataset.state = open ? 'open' : 'closed';
-    if (open) follow(performance.now() + 600);
-    else banner(false);
+    follow(performance.now() + (open ? 600 : 1100));
+    if (!open) banner(false);
     root.dispatchEvent(
       new CustomEvent('mwp-nav:' + (open ? 'open' : 'close'), { bubbles: true, detail: { root, menu, trigger: burger, panel } }),
     );

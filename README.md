@@ -35,7 +35,7 @@ src/
   home/        Home page             -> dist/home.min.js
   estimate/    Estimate page         -> dist/estimate.min.js   (not used yet: the Estimate tool is its own repo)
   portfolio/   project pages         -> dist/portfolio.min.css (not used yet)
-  workbench/   SmashBurger page      -> dist/workbench.min.js and .css (/smashburger; built from the Smashburger-Webflow-Navbar repo)
+  workbench/   SmashBurger page      -> dist/workbench.min.js and .css (/lab/smashburger; built from the Smashburger-Webflow-Navbar repo)
   lab/         colour lab            -> dist/lab.min.js        (only loaded by ?lab on staging)
   _shared/     used by more than one bundle (the shared core)
   _vendor/     unchanged copies from other repos: Lenis, cookie banner, the terminal's Home logo resolve

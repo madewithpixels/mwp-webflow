@@ -2,6 +2,21 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027, 16:25 — Claude with Michael — The burger slides again when a menu link crosses the hero, ready to ship (R-030)
+
+- **Reported:** Michael: going from About to Home and back with the menu, the burger "stays in place then jumps as soon as the menu closes".
+- **Cause:** the new menu has a second button, the cross, drawn over the burger. The closing menu stays drawn for a second, and the cross stood still in it while the burger slid across underneath.
+- **Changed:** `src/site/menu.js`: the cross follows the burger until the menu has gone.
+- **Pin to move:** Site footer site.min.js, from `ad2e874` to the new commit. Nothing else.
+- **Checked how:** www in Chrome on the Mac with the fix added in Claude's own tab: cross and burger in the same place in every frame sampled, 1577px to 194px and back. The built file passes the menu checks on the local replica, popovers on and off. **Not checked:** staging, Safari, landscape phones.
+- **Rollback:** the pin back to `ad2e874`.
+
+## 1 January 2027, 15:45 — Claude with Michael — SmashBurger page has its code, ready for staging (R-030)
+
+- **Pins:** SmashBurger page head workbench.min.css and footer workbench.min.js, both `ac1d300` (shipped by Michael; the files match the tested ones).
+- **In Webflow:** Michael put the page in a new Lab folder (`/lab/smashburger`) and made it a draft for now, so no publish includes it. Nothing links to it. Site code not touched.
+- **Needs Michael:** when he wants it up, take it off draft and publish staging only. Claude then checks the page before www.
+
 ## 1 January 2027, 15:40 — Claude with Michael — SmashBurger workbench page, draft, ready to ship (R-030)
 
 - **Asked for:** Michael, of moving the workbench here and updating the Component Library: "you can do both".

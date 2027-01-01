@@ -2,6 +2,25 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027, 10:15 — Claude with Michael — Round dots in the hero strapline, no wordmark wait on a # refresh, ready to ship (R-055)
+
+- **Changed:** Michael: "remove the scrip that makes the dots in the home page apps-web-social into squares". The CSS that drew the squares is out of `src/home/index.css`; the dots are the text's own middle dots again.
+- **Changed:** Michael: "there's a delay to the wordmark coming in [...] can we remove that pause for this specific refresh case?" When Home is refreshed part-way down the hero with a #section in the address, the heart skips its animation but the wordmark still waited for it. New `src/home/hero-no-wait.js` starts the wordmark at once, with its usual fade. At the very top the heart still plays and the wait stays.
+- **Also touched:** `src/_shared/finish-hero.js` (the timeline lookup is shared by both helpers; finishHero does the same as before), so `dist/sheffield.min.js` rebuilds too. Its pin does not move.
+- **Pins to move:** Home head home.min.css (from `b768106`) and Home footer home.min.js (from `f37e5da`) to the new commit.
+- **Checked how:** the built code run during real refreshes on staging in Chrome, 1988px, a third of a screen down with #pricing: wordmark fully in at 1.25s (was 4.6s). Round dots previewed the same way. **Not checked:** the shipped files on staging, Safari, Firefox, phones.
+- **Rollback:** home.min.css to `b768106`, home.min.js to `f37e5da`.
+
+## 1 January 2027, 09:45 — Claude with Michael — SmashBurger menu built into SB Header, on staging (R-030)
+
+- **Changed in Webflow:** SB Header (50 instances, all three variants kept): the menu is now a native popover opened by a button, with a second button over the burger to close it. The Offscreen embed holds the new menu code in place of the Navbar Light 0.2.9 CDN loader. The old hidden settings block is gone. No new classes.
+- **Pin:** Site footer: site.min.js `aa5552d` (was `f57209d`). Nothing else changed.
+- **Also:** the temporary script on New Menu Test is removed; the site script covers it.
+- **Published:** staging, by Michael. Not on www.
+- **Checked how:** Chrome on the Mac, staging: all 47 published pages carry the new header and script and none of the old loader; Home, Halstead Glass and Estimate at 1988px, Home in a 390px frame. Opening, closing by cross and Escape, scroll lock, cookie banner and preferences, leaving a project page for Pricing. Five menu section links on Home land on the same pixel as www with the old menu. Michael on staging: "looks good". **Not checked:** Firefox, a screen reader.
+- **Before publishing to www:** set New Menu Test to draft, or delete it and its trial component.
+- **Rollback:** the Webflow backup "Grace" of 1 January 2027, 09:39. To undo by hand, site.min.js alone can go back to `f57209d` only with the old header.
+
 ## 1 January 2027 — Claude with Michael — Scripts ready for the new SmashBurger menu (R-030)
 
 - **Changed:** `src/site/menu-circle.js` and `src/site/menu-links-off-home.js` find the burger by `[data-mwp-trigger]` as well as `summary`, because the new menu's burger is a button. Both work with the old menu and the new one.

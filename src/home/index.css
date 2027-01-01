@@ -543,24 +543,6 @@
     }
   }
 
-/* Hero strapline: square dots between apps, web and social. The text is still a middle dot, drawn over with a square (Apercu has no square character,
-   and iPhones can turn the usual ones into emoji). The square goes on the split word, so it moves with it; the :not(:has()) is for before the split. */
-  .hero-strapline .is-t-offwhite .gsap_split_word,
-  .hero-strapline .is-t-offwhite:not(:has(.gsap_split_word)) {
-    color: transparent;
-  }
-  .hero-strapline .is-t-offwhite .gsap_split_word::before,
-  .hero-strapline .is-t-offwhite:not(:has(.gsap_split_word))::before {
-    content: '';
-    display: inline-block;
-    width: round(0.2em, 1px);
-    aspect-ratio: 1;
-    margin-left: 0.065em; /* together with the right margin: takes up no room, so the words stay put */
-    margin-right: calc(-0.065em - round(0.2em, 1px));
-    vertical-align: 0.265em;
-    background: var(--offwhite);
-  }
-
 /* Lite hero (24 Dec 2026; was in src/perf-low, and dead since the hero redesign renamed .hero-container). Lite has no scroll animation, so MWPPerf
    fades .hero-content-wrapper out as the Folio wall comes up, sets --lite-p (0 to 1) on it over the scroll before that, and data-lite-past on <html> once the wall has covered the hero. */
   /* tablets and phones: the logo fades out as the H1 panel arrives (Hero Fade Out Tablet). The H1 lines are in .hero-panel now, always visible, so they need no rule here. */

@@ -2,6 +2,29 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027, 11:20 — Claude with Michael — The menu opens in browsers without popovers, ready to ship (R-030)
+
+- **Changed:** Michael: "Yes let's build the fallback". Safari 16 (iPhone 8 and X can't go further), Chrome 113, Firefox 124 and older don't know popovers, so the burger did nothing there. `src/site/menu.js` now opens and closes the panel itself in those browsers; the CSS in `src/site/index.css` reads `data-mwp-open` where it reads `:popover-open`. Newer browsers run as before.
+- **Pins to move:** Site head site.min.css and Site footer site.min.js, both from `ff3676c` to the new commit.
+- **Checked how:** local replica in a real Chrome 112 and in current Chrome: same behaviour in both (scroll lock, Lenis, Escape, section jumps, reopening, leaving for Home, reduced motion) and the same look by eye. Current Chrome against the last release: no visible difference. **Not checked:** staging, a real iOS 16 device.
+- **Rollback:** both pins to `ff3676c`.
+
+## 1 January 2027, 10:45 — Claude with Michael — New menu and hero fixes live on www (R-030, R-055)
+
+- **Published:** staging and www, by Michael, 10:39. He took a Webflow backup too.
+- **Live pins:** site.min.css and site.min.js `ff3676c`; arrive.min.js `31f074a`; home.min.css and home.min.js `edc899b`; home-nojs.min.css `3529d2f`.
+- **Checked how:** Chrome on the Mac, www: all 47 published pages have the new menu and these files, with no embed; the menu opens, Pricing lands in place, and a refresh a third of a screen down keeps the nav at the right with the wordmark in straight away. New Menu Test, Sheffield and CV all give a 404. **Not checked:** Firefox, a screen reader.
+- **Left over:** the component "SB Header - new menu test" and the draft page New Menu Test.
+- **Rollback:** the Webflow backup "Grace" of 09:39 is the site before today's work.
+
+## 1 January 2027, 10:40 — Claude with Michael — Menu code runs from src, embed removed, on staging (R-030)
+
+- **Pins:** Site head site.min.css `ff3676c` (was `6f86224`); Site footer site.min.js `ff3676c` (was `aa5552d`). Both blocks read back: nothing else changed.
+- **Changed in Webflow:** the Offscreen embed is out of SB Header. The small style embed inside the menu panel is an older one and stays.
+- **Published:** staging, by Michael. Not on www yet.
+- **Checked how:** Chrome on the Mac, staging: all 47 published pages have the new files, the new menu and no embed. Home, Halstead Glass and Estimate at 1645px, Home in a 390px frame: circles, cross over the burger, Escape, scroll lock, cookie banner, links to Home sections, no script errors. **Not checked:** Safari and phones since the move, Firefox, a screen reader.
+- **Rollback:** as in the entry below.
+
 ## 1 January 2027, 10:45 — Claude with Michael — SmashBurger menu code moved into src, ready to ship (R-030)
 
 - **Changed:** Michael: "the CSS and script for the new menu go in the /src deploy". The script is the new `src/site/menu.js` (site.min.js); the CSS is at the end of `src/site/index.css` (site.min.css). Same code as the embed, laid out for reading.

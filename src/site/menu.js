@@ -5,11 +5,13 @@
   const root = document.querySelector('[data-mwp-navbar]');
   const menu = root && root.querySelector('[data-mwp-menu]');
   const panel = root && root.querySelector('[data-mwp-panel]');
-  if (!menu || !panel || !panel.showPopover || root.sbMenu) return;
+  if (!menu || !panel || root.sbMenu) return;
   root.sbMenu = true;
   const burger = root.querySelector('[data-mwp-trigger]');
   const cross = panel.querySelector('[data-mwp-close]');
   if (!burger || !cross) return;
+  // Browsers from before popovers (Safari 16, Chrome 113, Firefox 124 and older): this script opens and closes the panel itself, see "Older browsers" below
+  const native = !!panel.showPopover;
   let open = false;
 
   // the other scripts read and set menu.open, as they would on a details element
@@ -18,8 +20,8 @@
     get: () => open,
     set: (v) => {
       if (!!v === open) return;
-      if (v) panel.showPopover();
-      else panel.hidePopover();
+      if (v) show();
+      else hide();
     },
   });
 
@@ -39,7 +41,7 @@
   // an open popover sits above everything, so the cookie banner becomes one too while the menu is open
   function banner(on) {
     const b = document.getElementById('cc-banner');
-    if (!b || on === b.hasAttribute('popover')) return;
+    if (!native || !b || on === b.hasAttribute('popover')) return; // without popovers the banner is on top anyway
     if (on) {
       b.setAttribute('popover', 'manual');
       b.showPopover();
@@ -50,11 +52,11 @@
   }
 
   // opened before this script arrived: closed again, then opened properly once the page is ready, so it gets its background and circles
-  const early = panel.matches(':popover-open');
+  const early = native && panel.matches(':popover-open');
   if (early) panel.hidePopover();
 
-  panel.addEventListener('beforetoggle', (e) => {
-    open = e.newState === 'open';
+  function change(now) {
+    open = now;
     menu.toggleAttribute('open', open);
     root.dataset.state = open ? 'open' : 'closed';
     if (open) follow(performance.now() + 600);
@@ -62,10 +64,39 @@
     root.dispatchEvent(
       new CustomEvent('mwp-nav:' + (open ? 'open' : 'close'), { bubbles: true, detail: { root, menu, trigger: burger, panel } }),
     );
-  });
-  panel.addEventListener('toggle', () => banner(open));
+  }
+  function show() {
+    if (native) return panel.showPopover();
+    if (open) return;
+    panel.setAttribute('data-mwp-open', '');
+    change(true);
+    document.documentElement.style.overflow = 'hidden';
+    if (window.lenis) window.lenis.checkOverflow(); // it only notices a locked page by itself in newer browsers
+    cross.focus({ preventScroll: true });
+  }
+  function hide() {
+    if (native) return panel.hidePopover();
+    if (!open) return;
+    const inside = panel.contains(document.activeElement);
+    panel.removeAttribute('data-mwp-open');
+    change(false);
+    document.documentElement.style.overflow = '';
+    if (window.lenis) window.lenis.checkOverflow();
+    if (inside) burger.focus({ preventScroll: true });
+  }
+  if (native) {
+    panel.addEventListener('beforetoggle', (e) => change(e.newState === 'open'));
+    panel.addEventListener('toggle', () => banner(open));
+  } else {
+    // Older browsers: what the popover would have done. The CSS reads data-mwp-open where it reads :popover-open.
+    root.setAttribute('data-mwp-fallback', '');
+    [burger, cross].forEach((b) => b.addEventListener('click', () => (open ? hide() : show())));
+    addEventListener('keydown', (e) => {
+      if (open && e.key === 'Escape') hide();
+    });
+  }
   panel.addEventListener('click', (e) => {
-    if (open && e.target.closest('a')) panel.hidePopover();
+    if (open && e.target.closest('a')) hide();
   });
   addEventListener('resize', () => {
     if (open) place();

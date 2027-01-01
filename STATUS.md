@@ -2,6 +2,22 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027, 16:50 — Claude with Michael — Landscape phones: the burger stays put when the menu opens, ready to ship (R-030)
+
+- **Reported:** Michael, on landscape: "opening the nav from the hero moves the button left immediately. clicking a link moves it again."
+- **Cause:** a rule from 24 December moved the button to the left while the menu was open, to keep it off the menu's second column. The new menu lets go of it as soon as it starts to close, so it snapped back right and then slid left with the page. The landscape menu is one column now, so the rule has no job.
+- **Changed:** the rule is out of `src/home/index.css`. Nothing else.
+- **Pin to move:** Home head home.min.css, from `edc899b` to the new commit.
+- **Checked how:** staging Home in Chrome on the Mac, in frames of 756 x 340, 667 x 375 and 568 x 320, with the rule cancelled: no move on opening or closing, one slide to About and one back, button clear of the words. **Not checked:** a real phone.
+- **Rollback:** the pin back to `edc899b`.
+
+## 1 January 2027, 16:30 — Claude with Michael — Burger slide fix on staging (R-030)
+
+- **Pin:** Site footer site.min.js `6effbde` (was `ad2e874`). Read back: nothing else changed.
+- **Published:** staging only, by Claude, at Michael's instruction ("publish it", "staging only"). Not on www yet.
+- **Checked how:** Chrome on the Mac, staging Home at desktop width: About, Home and Contact from the menu, the cross and burger in the same place in every frame, no script errors. **Not checked:** Safari, landscape phones.
+- **Rollback:** the pin back to `ad2e874`.
+
 ## 1 January 2027, 16:25 — Claude with Michael — The burger slides again when a menu link crosses the hero, ready to ship (R-030)
 
 - **Reported:** Michael: going from About to Home and back with the menu, the burger "stays in place then jumps as soon as the menu closes".

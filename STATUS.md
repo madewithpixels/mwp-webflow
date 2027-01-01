@@ -2,6 +2,16 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027, 10:25 — Claude with Michael — Refreshed in the hero, the nav stays at the right, ready to ship (R-055)
+
+- **Since the last entry:** Home's two pins moved to `edc899b` and Michael published staging: "the delay is gone but now the nav opens over the top of the heart on the left again, an issue we fixed yesterday".
+- **Why:** the nav moves left at 1.7 screens (2.7 on phones held sideways), as the hero fades. `src/arrive/opened-scrolled.js` took it as left from 0.12 of a screen, or whenever the address had a #. Yesterday's fix only covered the top 0.12.
+- **Changed:** on Home the nav counts as left only past the point where the Hero Nav Slide moves it, and a refresh or Back goes by the saved position, not the #. Opening a # link fresh still starts at the left. Other pages are unchanged.
+- **If the Hero Nav Slide's trigger changes,** change the two numbers in `navLeft` with it.
+- **Pin to move:** Site head arrive.min.js from `4f8d409` to the new commit.
+- **Checked how:** the slide points measured on staging in Chrome; old and new script run against 16 simulated page loads. **Not checked:** staging.
+- **Rollback:** arrive.min.js to `4f8d409`.
+
 ## 1 January 2027, 10:15 — Claude with Michael — Round dots in the hero strapline, no wordmark wait on a # refresh, ready to ship (R-055)
 
 - **Changed:** Michael: "remove the scrip that makes the dots in the home page apps-web-social into squares". The CSS that drew the squares is out of `src/home/index.css`; the dots are the text's own middle dots again.

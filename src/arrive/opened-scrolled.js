@@ -1,5 +1,7 @@
 // Opened scrolled (reload, back/forward, #link): the hero menu buttons show at once and the nav sits in its left position,
-// so neither waits for the Hero timeline nor plays the Hero Nav Slide. Sets html[data-mwp-scrolled] / [data-mwp-nav-left] (CSS in src/site/index.css).
+// so neither waits for the Hero timeline nor plays the Hero Nav Slide. On Home the nav only counts as left once the page is past the point where
+// the Hero Nav Slide moves it, as the hero fades: above that it belongs at the right, clear of the heart.
+// Sets html[data-mwp-scrolled] / [data-mwp-nav-left] (CSS in src/site/index.css).
 // Remembers the scroll position itself so a reload is known before the browser restores scroll. Home's is mwp-home-y, which is also where
 // Back returns to (site/back-button.js, page-wipe-core.js), so other pages must not write to it: they have a name of their own.
 (function () {
@@ -19,21 +21,27 @@
   // reads it. Otherwise the nav starts at the left and slides back, and the heart skips its intro.
   if (KEY === 'mwp-home-y' && location.hash && nav && nav.type === 'reload' && known && saved <= window.innerHeight * THRESH)
     history.replaceState(history.state, '', location.pathname + location.search);
+  // Where the Hero Nav Slide starts, in screens: "top -10%" of the block after the hero, which is 1.6 screens down on desktop and 2.6 on phones
+  // held sideways (the headline has a screen of its own there). Nothing slides at the widths in between. Change it with the interaction.
+  function navLeft(y) {
+    return y > window.innerHeight * (KEY !== 'mwp-home-y' ? THRESH : window.innerWidth < 992 ? 2.7 : 1.7);
+  }
+  // A refresh or Back goes to where the visitor was, not to the #section in the address; otherwise the # says where the page opens
+  var toSection = location.hash && !(KEY === 'mwp-home-y' && back && known);
   var btnClosed = false,
     navClosed = false,
     loaded = false,
     saving = false,
     timer;
 
-  function on() {
-    if (!btnClosed) root.setAttribute('data-mwp-scrolled', '');
-    if (!navClosed) root.setAttribute('data-mwp-nav-left', '');
+  function on(y) {
+    if (!btnClosed && (location.hash || y > window.innerHeight * THRESH)) root.setAttribute('data-mwp-scrolled', '');
+    if (!navClosed && (toSection || navLeft(y))) root.setAttribute('data-mwp-nav-left', '');
   }
   function check() {
-    if (window.scrollY > window.innerHeight * THRESH || location.hash) on();
+    on(window.scrollY);
   }
-  if (back && saved > window.innerHeight * THRESH) on(); // as early as possible
-  if (location.hash) on(); // parse time: no scrollY read here (it forces a layout); DOMContentLoaded, load and pageshow run the full check
+  on(back ? saved : 0); // as early as possible. Parse time: no scrollY read here (it forces a layout); DOMContentLoaded, load and pageshow run the full check
   ['DOMContentLoaded', 'load', 'pageshow'].forEach(function (t) {
     addEventListener(t, check);
   });

@@ -2,6 +2,23 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027, 17:05 — Claude with Michael — Without JavaScript the nav slides left too, ready to ship (R-030)
+
+- **Asked:** Michael, on landscape: "better". Then, on the no-JavaScript page: "the nav button can't move. Is there a CSS only fix?"
+- **Changed:** `src/home-nojs/index.css`. Past the hero the buttons slide to the left, and back again at the top, at the widths where they do with JavaScript. The menu's card hangs from the burger on either side. Visitors with JavaScript never load this file.
+- **Pin to move:** Home head, the home-nojs.min.css line inside noscript, from `3529d2f` to the new commit.
+- **Checked how:** staging Home in Chrome on the Mac in a frame with scripts off, at 1280 x 760 and 756 x 340: slide both ways, a menu link, the card on both sides. **Not checked:** Safari.
+- **Stays still (top right):** browsers that can't tie an animation to the scroll, such as Firefox; visitors who ask for reduced motion; tablets and upright phones, as with JavaScript.
+- **Rollback:** the pin back to `3529d2f`.
+
+## 1 January 2027, 16:55 — Claude with Michael — Landscape burger fix on staging (R-030)
+
+- **Pin:** Home head home.min.css `b21f97e` (was `edc899b`). Nothing else changed in that box.
+- **Published:** staging only, by Claude, with Michael's go-ahead. www still has `ad2e874` (site.min.js) and `edc899b` (home.min.css).
+- **Checked how:** Chrome on the Mac, staging Home in a 756 x 340 frame: no move when the menu opens or the cross closes it, one slide to About, one back to Home. **Not checked:** a real phone.
+- **Needs Michael:** try staging on a phone held sideways, then a yes for www.
+- **Rollback:** the pin back to `edc899b`.
+
 ## 1 January 2027, 16:50 — Claude with Michael — Landscape phones: the burger stays put when the menu opens, ready to ship (R-030)
 
 - **Reported:** Michael, on landscape: "opening the nav from the hero moves the button left immediately. clicking a link moves it again."

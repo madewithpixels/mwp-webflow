@@ -2,6 +2,14 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027 — Claude with Michael — Scripts ready for the new SmashBurger menu (R-030)
+
+- **Changed:** `src/site/menu-circle.js` and `src/site/menu-links-off-home.js` find the burger by `[data-mwp-trigger]` as well as `summary`, because the new menu's burger is a button. Both work with the old menu and the new one.
+- **Pin:** Site footer: site.min.js moves from `f57209d` to this commit. Nothing else changes.
+- **Checked how:** both menus on a local replica in Chrome, with the built site bundle: same pixels for the colour circles, and the same behaviour when leaving for a Home section. **Not checked:** this build on staging.
+- **Next:** change the open and close parts inside SB Header, then check staging. The trial is at /new-menu-test on staging.
+- **Rollback:** site.min.js to `f57209d`.
+
 ## 30 December 2026, 19:58 — Claude with Michael — Game round 5 live on www (faulty-terminal 1.20.0)
 
 - **Changed:** Michael: "let's just push it and launch it". The heart folds out into an arrow ship as play begins; black holes can be hidden in (a bomb gets you out; sucked in or too slow and the cannon is gone); high scores by desktop, tablet, mobile, controller and keys as well as everyone's. The shared table was upgraded first and kept its scores.

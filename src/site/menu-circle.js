@@ -5,7 +5,7 @@
   var bar = document.querySelector('[data-mwp-navbar]'),
     panel = bar && bar.querySelector('[data-mwp-panel]'),
     menu = bar && bar.querySelector('[data-mwp-menu]'),
-    burger = menu && menu.querySelector('summary'),
+    burger = menu && menu.querySelector('summary, [data-mwp-trigger]'),
     layers = panel ? [].slice.call(panel.querySelectorAll('[class*="menu-wipe-"]')) : [];
   if (!burger || !layers.length || !window.CSS || !CSS.supports('clip-path', 'circle(1px at 1px 1px)')) return;
   var REST = 90, // frames with nothing moving before it stops watching: the close waits for the links to leave first

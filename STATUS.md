@@ -2,6 +2,24 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027, 17:30 — Claude with Michael — Hero H1 comes back after the nav, on staging (R-030)
+
+- **Reported:** Michael: scrolling back up, the hero H1 "jumps back into place. Let's time that animation so it comes back in after the nav has moved back to the right".
+- **Cause:** the H1's fade followed the scroll (Hero Fade Out Desktop), while the nav's return is a timed slide, so the H1 was back before the nav had left its place.
+- **Changed (Webflow Interactions only, no code):** the H1's fade and its "hidden once faded" step moved from Hero Fade Out Desktop (i-7bbab732) to the start of Hero Nav Slide Desktop (i-bb6058e4). Down: H1 fades over 0.2s, then the nav slides over 0.6s. Up: the same in reverse. Everything else in both read back unchanged.
+- **Also changes:** the nav starts its slide left 0.2s later than before, on landscape phones too. The H1 starts to fade slightly further down the page than it did.
+- **Published:** staging only.
+- **Checked how:** Chrome on the Mac, staging Home: slow scroll and instant jumps both ways, menu to a section and Home, Home opened from another page, scrolling before the intro ends, page load, and a 756 x 340 frame (H1 not shown there; nav slides as before). **Not checked:** Safari, Firefox.
+- **Needs Michael:** a look on staging, then a yes for www.
+- **Rollback:** Webflow backup "Before hero H1 return timing - 1 Jan 2027".
+
+## 1 January 2027, 17:10 — Claude with Michael — No-JavaScript nav slide on staging (R-030)
+
+- **Pin:** Home head home-nojs.min.css `b716aa2` (was `3529d2f`). Nothing else changed in that box.
+- **Published:** staging only, by Claude, with Michael's go-ahead. Not on www: `6effbde` (site.min.js), `b21f97e` (home.min.css), `b716aa2` (home-nojs.min.css).
+- **Checked how:** Chrome on the Mac, staging Home with scripts off at 1280, 756 and 820px: slides both ways at the first two, still at the third, Pricing link and the menu's card. **Not checked:** Safari.
+- **Needs Michael:** a yes for www.
+
 ## 1 January 2027, 17:05 — Claude with Michael — Without JavaScript the nav slides left too, ready to ship (R-030)
 
 - **Asked:** Michael, on landscape: "better". Then, on the no-JavaScript page: "the nav button can't move. Is there a CSS only fix?"

@@ -3,6 +3,7 @@
 // Early code (before first paint) is in src/arrive. Still inline in Webflow: the cookie settings, the held-back Google tags, the terminal's own tag and the heatmap loader.
 import './cookie-consent.js';
 import '../_shared/core.js'; // skips itself when arrive.min.js has already set it up
+import './menu.js'; // before the other menu scripts: it defines menu.open and sends their events
 import './terminal-cell-size.js';
 import './scrollbar-width.js';
 import './lenis.js';

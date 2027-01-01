@@ -2,6 +2,23 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027, 10:45 — Claude with Michael — SmashBurger menu code moved into src, ready to ship (R-030)
+
+- **Changed:** Michael: "the CSS and script for the new menu go in the /src deploy". The script is the new `src/site/menu.js` (site.min.js); the CSS is at the end of `src/site/index.css` (site.min.css). Same code as the embed, laid out for reading.
+- **Added:** if the menu is opened before the script has arrived, it is opened again properly once the page is ready. It needed this because the code no longer sits beside the menu.
+- **Removed:** the two rules that hid Safari's triangle on the old `<summary>` burger.
+- **Pins to move:** Site head site.min.css (from `6f86224`) and Site footer site.min.js (from `aa5552d`) to the new commit. Site CSS had not changed since `6f86224`, so nothing else comes along.
+- **Then:** take the Offscreen embed out of SB Header. If both are there, the first to run wins and the other does nothing.
+- **Checked how:** local replica in Chrome, embed against bundle: same pixels opening, open and closed at 1440, 820, 740 and 390px, same behaviour, cookie banner and no-JavaScript. **Not checked:** staging.
+- **Rollback:** put the embed back (code in the SmashBurger repo, Claude outputs/MWP menu trial/header-embed.html), site.min.css `6f86224`, site.min.js `aa5552d`.
+
+## 1 January 2027, 10:30 — Claude with Michael — Menu, round dots, wordmark and nav fixes all on staging (R-030, R-055)
+
+- **Pins now:** Site head arrive.min.js `31f074a`; Site footer site.min.js `aa5552d`; Home head home.min.css and Home footer home.min.js `edc899b`. Nothing else moved.
+- **Published:** staging, by Michael: "looks good". Not on www yet. New Menu Test is a draft and gives a 404 on staging.
+- **Checked how:** Chrome on the Mac, staging, real refreshes with #pricing in the address. At 1440px in a frame: nav stays at the right at 0, 0.3, 1 and 1.6 screens, and at the left at 1.8. At full window: wordmark in by 1.4s at 0.3 screens; at the top the heart plays and the wordmark follows it. Round dots, menu opens. **Not checked:** Safari and phones for these refreshes, Firefox, a screen reader.
+- **Rollback:** arrive.min.js `4f8d409`, home.min.css `b768106`, home.min.js `f37e5da`. Menu: the Webflow backup "Grace" of 09:39, which also puts all four pins back.
+
 ## 1 January 2027, 10:25 — Claude with Michael — Refreshed in the hero, the nav stays at the right, ready to ship (R-055)
 
 - **Since the last entry:** Home's two pins moved to `edc899b` and Michael published staging: "the delay is gone but now the nav opens over the top of the heart on the left again, an issue we fixed yesterday".

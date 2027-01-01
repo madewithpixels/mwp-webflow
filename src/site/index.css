@@ -168,15 +168,6 @@
     }
   }
 
-/* Burger button: hide Safari's disclosure triangle on the <summary> */
-
-  .mwp-css-nav_summary::-webkit-details-marker {
-    display: none;
-  }
-  .mwp-css-nav_summary::marker {
-    content: '';
-  }
-
 /* Safari split-text line height: DO NOT REMOVE (Safari aligns the clipping split wrappers by their bottom edge, which stretches every line) */
 
   [class*='gsap_split'] {
@@ -991,5 +982,127 @@ html[data-wf-page='6b1ffc35eac86d0e22ce88fc'] [data-faulty-terminal] {
 @media (max-width: 991px) {
   html[data-wf-page='6a36e521f139279efd8a6a96'] .mwp-full {
     bottom: calc(73px + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* SmashBurger menu: the open and closed states of the popover, and how they join. The look is on the classes in Webflow (SB Header); src/site/menu.js runs it. */
+[data-mwp-panel][popover] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  box-sizing: border-box;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  align-content: center;
+  justify-items: center;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 1s; /* stays drawn while the circles close */
+}
+[data-mwp-panel][popover]:popover-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+[data-mwp-panel][popover]::backdrop {
+  background: none;
+}
+html:has([data-mwp-panel]:popover-open) {
+  overflow: hidden;
+}
+/* the burger, and the button that lies over it while the menu is open */
+[data-mwp-navbar] button.menu-button {
+  margin: 0;
+  font: inherit;
+}
+[data-mwp-close] {
+  position: fixed;
+  z-index: 1;
+  pointer-events: auto;
+}
+[data-mwp-line] {
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms;
+}
+:popover-open > [data-mwp-close] [data-mwp-line]:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+:popover-open > [data-mwp-close] [data-mwp-line]:nth-child(2) {
+  opacity: 0;
+}
+:popover-open > [data-mwp-close] [data-mwp-line]:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+/* links fade in one after another; the Menu Wipe interaction moves their text at the same time */
+[data-mwp-panel][popover] [data-mwp-item] {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-mwp-panel][popover]:popover-open [data-mwp-item] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 1.45s;
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.mwp-css-nav_link:nth-child(2) {
+  --i: 1;
+}
+.mwp-css-nav_link:nth-child(3) {
+  --i: 2;
+}
+.mwp-css-nav_link:nth-child(4) {
+  --i: 3;
+}
+.mwp-css-nav_link:nth-child(5) {
+  --i: 4;
+}
+.mwp-css-nav_link:nth-child(6) {
+  --i: 5;
+}
+.mwp-css-nav_secondary-link {
+  --i: 7;
+}
+.mwp-css-nav_secondary-link:nth-child(2) {
+  --i: 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mwp-panel][popover],
+  [data-mwp-line],
+  [data-mwp-panel][popover] [data-mwp-item] {
+    transition: none !important;
+  }
+}
+/* the cookie banner stays above the open menu */
+#cc-banner[popover] {
+  top: auto;
+  padding: 0;
+}
+/* No JavaScript: the small card (see "No JavaScript" above) opens and closes from the burger, whose lines make the cross */
+@media (scripting: none) {
+  [data-mwp-close] {
+    display: none !important;
+  }
+  .header .mwp-css-nav_inner > .mwp-css-nav_menu:not([open]) ~ nav.mwp-css-nav_panel:popover-open {
+    display: block !important;
+  }
+  .mwp-css-nav_menu:has(~ :popover-open) [data-mwp-line]:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .mwp-css-nav_menu:has(~ :popover-open) [data-mwp-line]:nth-child(2) {
+    opacity: 0;
+  }
+  .mwp-css-nav_menu:has(~ :popover-open) [data-mwp-line]:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
   }
 }

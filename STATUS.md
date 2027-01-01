@@ -2,6 +2,28 @@
 
 **Reviewed at commit:** 16fe86f (10 November 2026). Docs match the log up to R-142; the ROADMAP's duplicate items are folded (see the entry below).
 
+## 1 January 2027, 15:40 — Claude with Michael — SmashBurger workbench page, draft, ready to ship (R-030)
+
+- **Asked for:** Michael, of moving the workbench here and updating the Component Library: "you can do both".
+- **Added in Webflow:** a draft page, SmashBurger (`/smashburger`), pasted from the public workbench. 85 new classes, all `wb-` or `sb-nav`, none numbered, all used on this page only. It keeps its own plain header, because the site's floating menu would cover the controls; "Made by madewithpixels" goes to Home. Eleven `wb-` classes have their own font, colour and spacing so the site's H1, H2 and paragraph styles don't apply.
+- **Added in the repo:** `src/workbench/` (script and CSS for that page), and a line in README. Nothing else changed.
+- **Checked how:** the public workbench in Chrome with this site's CSS and scripts added: same positions as the original at 1440, 1100, 800 and 390px, scroll lock and section links work with Lenis, no script errors. The built script passes the workbench's tests. **Not checked:** the page itself, as it isn't published.
+- **Needs Michael:** ship, then send the commit id. Claude adds the two page tags and takes the page off draft; Michael publishes staging.
+- **Rollback:** delete the page, or the Webflow backup "Before SmashBurger workbench page", 15:25.
+
+## 1 January 2027, 11:35 — Claude with Michael — Menu fallback live on www (R-030)
+
+- **Published:** www, by Michael, 11:33. Live pins: site.min.css and site.min.js `ad2e874`; the rest as in the 10:45 "live on www" entry.
+- **Checked how:** Chrome on the Mac, www: all 47 published pages have the new files, and the menu opens. **Not checked:** a real iOS 16 device, Firefox, a screen reader.
+- **Rollback:** both pins to `ff3676c`.
+
+## 1 January 2027, 11:30 — Claude with Michael — Menu fallback on staging (R-030)
+
+- **Pins:** Site head site.min.css and Site footer site.min.js `ad2e874` (both were `ff3676c`). Read back: nothing else changed.
+- **Published:** staging, by Michael, 11:25. Not on www yet.
+- **Checked how:** Chrome on the Mac, staging: all 47 pages have the new files. Home at 1400px as normal, and at 1400 and 390px with popovers switched off: opens, close button over the burger, Escape, scroll lock with Lenis, section links, no script errors. **Not checked:** a real iOS 16 device.
+- **Rollback:** both pins to `ff3676c`.
+
 ## 1 January 2027, 11:20 — Claude with Michael — The menu opens in browsers without popovers, ready to ship (R-030)
 
 - **Changed:** Michael: "Yes let's build the fallback". Safari 16 (iPhone 8 and X can't go further), Chrome 113, Firefox 124 and older don't know popovers, so the burger did nothing there. `src/site/menu.js` now opens and closes the panel itself in those browsers; the CSS in `src/site/index.css` reads `data-mwp-open` where it reads `:popover-open`. Newer browsers run as before.

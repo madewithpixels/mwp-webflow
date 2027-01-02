@@ -50,7 +50,7 @@ import { finishHero } from '../_shared/finish-hero.js';
     steady = now - last < 40 ? steady + 1 : 0;
     last = now;
     var hero = finishHero();
-    if (!slide && !lifted && (slide = navSlide())) slide.progress(1).pause();
+    if (!slide && !lifted && !window.mwpMove && (slide = navSlide())) slide.progress(1).pause(); // mwpMove: the big heart lands where the nav would start from, so the nav is at the right already
     if (!lifted && ((hero && heart && steady > 5 && !window.mwpMoving) || late > CAP_MS)) lift(); // mwpMoving: the big heart is on its way from Sheffield (src/arrive/sheffield-move.js)
     if (!(lifted && hero) && late < 15000) requestAnimationFrame(wait);
   })();

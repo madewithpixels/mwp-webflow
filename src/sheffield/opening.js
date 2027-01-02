@@ -30,6 +30,20 @@
     play();
   }
 
+  // The terminal notes where the heart is once, as it starts. On a slow load Webflow puts the heart in its starting place just after that, and the
+  // pixels flew to its resting place, top left, then jumped. So it is told whenever the heart moves, until the opening takes over.
+  function follow(lift) {
+    var was = '';
+    (function look() {
+      if (opened) return;
+      var r = logo.getBoundingClientRect();
+      var at = [r.left, r.top, r.width].map(Math.round).join();
+      if (was && at !== was) lift.relayout();
+      was = at;
+      requestAnimationFrame(look);
+    })();
+  }
+
   // Arriving from another page of this site, or Back (src/arrive/sheffield-move.js, which has a slate sheet in front): the heart doesn't build
   // itself again. It is put in place with the word "Sheffield", and the opening is joined where the wall starts to come in.
   var arrival = window.mwpSheffieldArrival;
@@ -58,6 +72,7 @@
         var lift = ft.liftTimeline;
         lift.relayout();
         ft.resolveLogo().then(open, open); // hides the heart itself until the hand-off
+        follow(lift);
         show();
         setTimeout(open, LAND_MS);
         // opened part-way down the page: let the field fade in, then skip the heart being built

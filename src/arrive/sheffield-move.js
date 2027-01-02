@@ -77,6 +77,21 @@
     if (document.fonts) document.fonts.ready.then(place);
   }
 
+  // The big heart's flight, as one picture moved and scaled. The browser's own way changes its width and height, which needs the page's main thread:
+  // that is busy starting Home at this moment, so the heart stuck and jumped. This runs on the graphics chip. from = [left, top, width, height]
+  function flight(from, copy) {
+    if (!from || !copy || !from[2] || !from[3]) return;
+    var r = copy.getBoundingClientRect();
+    var set = {
+      w: from[2] + 'px',
+      h: from[3] + 'px',
+      from: 'translate(' + from[0] + 'px,' + from[1] + 'px) scale(1)',
+      to: 'translate(' + r.left + 'px,' + r.top + 'px) scale(' + r.width / from[2] + ',' + r.height / from[3] + ')',
+    };
+    for (var k in set) root.style.setProperty('--mwp-heart-' + k, set[k]);
+    root.setAttribute('data-mwp-flight', '');
+  }
+
   var sheet = null;
   // settled when the browser has finished carrying things across; home-still.js reads the flag, opening.js the promise
   var arrived;
@@ -110,10 +125,12 @@
     if (!vt || !move) return arrived();
     if (page === '/') sheet = box('mwp-move mwp-move--bare'); // Home has its own cover (home-still.js): only the heart goes in front of it
     copyHeart(sheet);
+    if (page === '/') flight(move.heart, sheet.querySelector('.mwp-move_heart'));
     if (page === '/sheffield') copyWord(sheet);
     root.setAttribute('data-mwp-move', page === '/' ? 'home' : 'sheffield');
     vt.finished.catch(function () {}).then(function () {
       root.removeAttribute('data-mwp-move');
+      root.removeAttribute('data-mwp-flight');
       arrived();
     });
     if (page !== '/') return;

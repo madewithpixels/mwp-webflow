@@ -68,6 +68,12 @@
       copy.appendChild(i);
     });
     document.documentElement.appendChild(copy);
+    // where it leaves from, for Home (src/arrive/sheffield-move.js)
+    try {
+      var note = JSON.parse(sessionStorage.getItem('mwp-move'));
+      note.heart = [l, t, right - l, bottom - t];
+      sessionStorage.setItem('mwp-move', JSON.stringify(note));
+    } catch (e) {}
     undo.push(function () {
       copy.remove();
     });

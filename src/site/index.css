@@ -1171,6 +1171,27 @@ html[data-mwp-move]::view-transition-new(mwp-heart) {
   width: 100%;
   height: 100%;
 }
+/* Sheffield to Home: the picture of the big heart, moved and scaled only, so the page being busy can't hold it up (flight, in src/arrive/sheffield-move.js) */
+html[data-mwp-flight]::view-transition-group(mwp-heart) {
+  width: var(--mwp-heart-w);
+  height: var(--mwp-heart-h);
+  transform: var(--mwp-heart-to);
+  transform-origin: 0 0;
+  animation-name: mwp-heart-flight;
+  animation-fill-mode: both;
+}
+html[data-mwp-flight]::view-transition-old(mwp-heart) {
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+}
+html[data-mwp-flight]::view-transition-new(mwp-heart) {
+  opacity: 0;
+}
+@keyframes mwp-heart-flight {
+  from { transform: var(--mwp-heart-from); }
+  to { transform: var(--mwp-heart-to); }
+}
 /* the word changes from the strapline's serif to the title's as it grows */
 html[data-mwp-move]::view-transition-old(mwp-word),
 html[data-mwp-move]::view-transition-new(mwp-word) {

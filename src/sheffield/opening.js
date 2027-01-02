@@ -16,13 +16,29 @@
     document.documentElement.setAttribute('data-sheffield-heart', '');
     document.documentElement.classList.remove('ft-lr');
   }
+  function play(then) {
+    window.Webflow = window.Webflow || [];
+    window.Webflow.push(function () {
+      if (then) then();
+      else window.Webflow.require('ix3').emit('sheffield-open');
+    });
+  }
   function open() {
     if (opened) return;
     opened = true;
     show();
-    window.Webflow = window.Webflow || [];
-    window.Webflow.push(function () {
-      window.Webflow.require('ix3').emit('sheffield-open');
+    play();
+  }
+
+  // Arriving from another page of this site, or Back (src/arrive/sheffield-move.js, which has a slate sheet in front): the heart doesn't build
+  // itself again. It is put in place with the word "Sheffield", and the opening is joined where the wall starts to come in.
+  var arrival = window.mwpSheffieldArrival;
+  if (arrival) {
+    if (term) term.setAttribute('data-ft-origin', '.mwp-logo');
+    opened = true;
+    show();
+    return play(function () {
+      joinOpening(logo, arrival);
     });
   }
   if (!logo || !term) return open();
@@ -59,3 +75,68 @@
     if (!ft) open();
   }, WAIT_MS);
 })();
+
+function joinOpening(logo, arrival) {
+  var JOIN_S = 2.42; // seconds into the "Sheffield Hero Opening" interactions: "Wall tilts from flat" starts here. Change it with them
+  var FIND_MS = 1000; // phones held sideways have no opening
+  var CAP_MS = 3500; // the sheet goes by now, whatever has loaded (it has its own failsafe at 5s)
+  var place = document.querySelector('.mwp-logo_place');
+  var word = [].filter.call(document.querySelectorAll('h1 span'), function (s) {
+    return s.textContent.trim() === 'Sheffield';
+  })[0];
+  var began = performance.now();
+  var steady = 0; // smooth frames in a row: the page is busy as it starts, and the wall would jump in
+  var last = began;
+  var moved = false;
+  arrival.ready().then(function () {
+    moved = true;
+  });
+
+  function find() {
+    return (
+      window.gsap &&
+      window.gsap.globalTimeline.getChildren(false, false, true).filter(function (t) {
+        return (
+          !t.scrollTrigger &&
+          t.getChildren(true, true, false).some(function (k) {
+            return k.targets().indexOf(logo) > -1;
+          })
+        );
+      })[0]
+    );
+  }
+  function settle(tween) {
+    tween.progress(1);
+    tween.kill();
+  }
+  function join(tl) {
+    tl.pause();
+    if (arrival.whole) return tl.progress(1);
+    tl.time(JOIN_S);
+    tl.getChildren(true, true, false).forEach(function (k) {
+      var on = k.targets();
+      if (on.indexOf(logo) > -1 || on.indexOf(place) > -1) return settle(k);
+      // the title comes in letter by letter: only the letters of "Sheffield" are settled
+      if (!word || !k.timeline || !on.some(function (el) { return word.contains(el); })) return;
+      k.timeline.getChildren(true, true, false).forEach(function (letter) {
+        if (letter.targets().every(function (el) { return word.contains(el); })) settle(letter);
+      });
+    });
+  }
+
+  var tl = null;
+  (function wait() {
+    var now = performance.now();
+    var late = now - began;
+    steady = now - last < 40 ? steady + 1 : 0;
+    last = now;
+    if (!tl && logo && (tl = find())) join(tl);
+    if ((moved && steady > 5 && (tl || late > FIND_MS)) || late > CAP_MS) {
+      arrival.lift();
+      if (tl && !arrival.whole) tl.play();
+      dispatchEvent(new Event('cc:show')); // the cookie banner waits for the intro
+      return;
+    }
+    requestAnimationFrame(wait);
+  })();
+}

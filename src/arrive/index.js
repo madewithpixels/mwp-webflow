@@ -9,6 +9,7 @@ import './terminal-settings.js';
 import './menu-arrival-cover.js';
 import './home-still.js';
 import './logo-hide.js';
+import './sheffield-move.js'; // after home-still.js
 import './frame-probe.js';
 
 // Big phones held sideways (24 Dec 2026): iPhone Air, Pro Max and most Androids are wider than 767px in landscape, so they got

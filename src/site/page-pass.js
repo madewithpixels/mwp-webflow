@@ -1,5 +1,5 @@
 // Page passes, leaving half (the arrival half is src/arrive/index.js):
-//   the menu's Instant Estimate button and the pricing call-to-action zoom through their slate arrow into /estimate;
+//   the menu's Instant Estimate button (also at the end of Sheffield) and the pricing call-to-action zoom through their slate arrow into /estimate;
 //   sending the contact form closes the two separators and parts them on /contact-success.
 // Browsers without cross-page view transitions (Firefox) and reduced motion just change page.
 (function () {
@@ -93,7 +93,7 @@
       if (!a) return;
       var wrapper = null;
       var pricing = a.closest('.pricing');
-      if (a.closest('[data-mwp-panel]')) wrapper = a.querySelector('.grad-arrow-wrapper');
+      if (a.closest('[data-mwp-panel], .case-wall')) wrapper = a.querySelector('.grad-arrow-wrapper'); // .case-wall: the same button at the end of Sheffield
       // pricing: the big arrow where it is on screen, else the button's own
       else if (pricing) {
         var big = pricing.querySelector('.grad-arrow-wrapper.xxl');

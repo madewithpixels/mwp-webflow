@@ -1110,3 +1110,80 @@ html:has([data-mwp-panel]:popover-open) {
     transform: translateY(-7px) rotate(-45deg);
   }
 }
+
+/* Home and Sheffield (src/arrive/sheffield-move.js and src/site/sheffield-move.js). The sheet sits just under the header, so the menu buttons
+   never leave the screen; the copies on it are of the heart and the word "Sheffield". */
+.mwp-move {
+  position: fixed;
+  inset: 0;
+  z-index: 997;
+  pointer-events: none;
+  background-color: var(--slate, #2b464e);
+  transition: opacity 0.3s ease;
+  animation: mwp-move-failsafe 0s linear 5s forwards;
+}
+.mwp-move.is-gone {
+  opacity: 0;
+}
+/* Home: in front of its own arrival cover */
+.mwp-move--bare {
+  z-index: 2147483001;
+  background: none;
+}
+@keyframes mwp-move-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+.mwp-move_heart,
+.mwp-move_word {
+  position: fixed;
+  white-space: nowrap;
+}
+.mwp-move_heart {
+  z-index: 996;
+  view-transition-name: mwp-heart;
+}
+.mwp-move_heart i {
+  position: absolute;
+}
+.mwp-move_word {
+  view-transition-name: mwp-word;
+}
+html[data-mwp-move]::view-transition-group(mwp-heart),
+html[data-mwp-move]::view-transition-group(mwp-word) {
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+}
+html[data-mwp-move]::view-transition-old(root) {
+  animation-duration: 0.35s;
+}
+html[data-mwp-move]::view-transition-new(root) {
+  animation: none;
+}
+/* the heart is the same on both sides, so there is nothing to fade */
+html[data-mwp-move]::view-transition-old(mwp-heart) {
+  animation: none;
+  opacity: 0;
+}
+html[data-mwp-move]::view-transition-new(mwp-heart) {
+  animation: none;
+  width: 100%;
+  height: 100%;
+}
+/* the word changes from the strapline's serif to the title's as it grows */
+html[data-mwp-move]::view-transition-old(mwp-word),
+html[data-mwp-move]::view-transition-new(mwp-word) {
+  height: 100%;
+  object-fit: fill;
+  animation-duration: 0.3s;
+  animation-delay: 0.1s;
+}
+/* madewithpixels closes towards the left */
+html[data-mwp-move]::view-transition-old(mwp-wordmark) {
+  animation: mwp-wordmark-shut 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes mwp-wordmark-shut {
+  from { clip-path: inset(-20% 0 -20% 0); }
+  to { clip-path: inset(-20% 100% -20% 0); }
+}

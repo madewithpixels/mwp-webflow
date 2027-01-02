@@ -37,6 +37,7 @@
     if (!e.viewTransition) return;
     if (sessionStorage.getItem('mwp-single') || sessionStorage.getItem('mwp-pass')) return; // project arrows (the single-pass wipe below) and page passes (arrive.min.js)
     const to = e.activation && e.activation.entry && e.activation.entry.url;
+    if (to && window.mwpLeaving && window.mwpLeaving === pathOf(to)) return; // Home and Sheffield (src/site/sheffield-move.js)
     if (to && navRoute(here(), pathOf(to)) && navNeedsMove()) {
       try {
         sessionStorage.setItem(NAV_KEY, '1');
@@ -51,6 +52,7 @@
   window.addEventListener('pagereveal', (e) => {
     if (!e.viewTransition) return;
     if (sessionStorage.getItem('mwp-single') || sessionStorage.getItem('mwp-pass')) return; // project arrows (the single-pass wipe below) and page passes (arrive.min.js)
+    if (window.mwpMove) return; // Home and Sheffield (sheffield-move.js)
     let navMove = false;
     try {
       navMove = sessionStorage.getItem(NAV_KEY) === '1';

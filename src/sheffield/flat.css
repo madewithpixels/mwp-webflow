@@ -11,7 +11,8 @@
   padding-top: 100svh; /* the hero shows through the first screen, then the wall */
 }
 .case-wall_ghost,
-.case-wall_blur {
+.case-wall_blur,
+.case-wall_home {
   display: none;
 }
 .case-wall_chapter {

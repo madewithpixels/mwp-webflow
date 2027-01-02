@@ -22,6 +22,7 @@ import './page-wipe-click.js';
 import './menu-circle.js'; // before menu-wipe.js: it has to be watching when the interaction starts
 import './menu-wipe.js';
 import './page-pass.js';
+import './sheffield-move.js';
 import './project-arrow-grow.js';
 import './game-events.js';
 import './dev-tools.js';

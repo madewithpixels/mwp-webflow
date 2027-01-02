@@ -51,7 +51,7 @@ import { finishHero } from '../_shared/finish-hero.js';
     last = now;
     var hero = finishHero();
     if (!slide && !lifted && (slide = navSlide())) slide.progress(1).pause();
-    if (!lifted && ((hero && heart && steady > 5) || late > CAP_MS)) lift();
+    if (!lifted && ((hero && heart && steady > 5 && !window.mwpMoving) || late > CAP_MS)) lift(); // mwpMoving: the big heart is on its way from Sheffield (src/arrive/sheffield-move.js)
     if (!(lifted && hero) && late < 15000) requestAnimationFrame(wait);
   })();
 })();

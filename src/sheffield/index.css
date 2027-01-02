@@ -13,6 +13,18 @@
   }
 }
 
+/* The nav's bar is invisible but runs the full width of the page, over the top half of the logo's link to Home. Only its buttons and menu take clicks. */
+@media (min-width: 992px) {
+  .header,
+  .header .mwp-css-nav,
+  .header .mwp-css-nav_inner {
+    pointer-events: none;
+  }
+  .header .mwp-css-nav_inner > * {
+    pointer-events: auto;
+  }
+}
+
 /* The heart stays hidden until the terminal has taken it over (opening.js), so it never flashes up first. Shows by itself after 10 seconds if
    the script never runs. */
 html:not([data-sheffield-heart]) .mwp-logo {

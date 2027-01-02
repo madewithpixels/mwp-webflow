@@ -3,6 +3,11 @@
    cover lifts and the nav slides from the left, where it sits on the other pages, to its place on the right (the Hero Nav Slide interaction, reversed). */
 import { finishHero } from '../_shared/finish-hero.js';
 (function () {
+  var navRight = !!window.mwpMove; // from the big heart on Sheffield (src/arrive/sheffield-move.js), or from the logo at the top of it (src/sheffield/faded-links.js)
+  try {
+    if (Date.now() - (+sessionStorage.getItem('mwp-nav-right') || 0) < 15000) navRight = true;
+    sessionStorage.removeItem('mwp-nav-right');
+  } catch (e) {}
   if (!window.mwpHomeStill) return;
   var CAP_MS = 4000; // lift the cover by now whatever has loaded (the cover has its own failsafe at 4.5s)
   var root = document.documentElement;
@@ -41,8 +46,8 @@ import { finishHero } from '../_shared/finish-hero.js';
     setTimeout(function () {
       root.classList.remove('mwp-arriving', 'mwp-landed');
     }, 600);
-    // from the big heart on Sheffield (mwpMove) the heart lands where the nav would slide from, so the nav goes straight to the right, unseen
-    if (slide && window.scrollY < 2) window.mwpMove ? slide.progress(0).pause() : slide.reverse();
+    // navRight: the heart is already where the nav would slide from, so the nav goes straight to the right, unseen
+    if (slide && window.scrollY < 2) navRight ? slide.progress(0).pause() : slide.reverse();
     dispatchEvent(new Event('cc:show')); // the cookie banner waits for the intro
   }
   (function wait() {
